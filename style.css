@@ -565,6 +565,42 @@ main { padding-top: var(--header-h); }
 .promo-note { grid-column: 1 / -1; margin: 1.5rem 0 0; font-size: 0.95rem; }
 
 /* ── Galería ── */
+/* ── Precios ── */
+.prices { padding: 7rem 0 6rem; background: var(--surface); }
+.price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.price-card { display: flex; flex-direction: column; padding: 2rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; background: var(--bg); }
+.price-card--featured { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.price-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; }
+.price-card-head .h-card { margin: 0; }
+.price-badge { padding: 0.25rem 0.7rem; border-radius: 999px; background: rgba(56,176,0,0.15); color: var(--accent-text); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.price-card-desc { margin: 0.8rem 0 1.4rem; color: var(--muted); }
+.price-list { margin: 0 0 1.6rem; }
+.price-list > div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.price-list dt { color: var(--text, #e8edf2); }
+.price-list dd { margin: 0; font-weight: 800; font-size: 1.15rem; white-space: nowrap; }
+.price-card-note { margin: -0.6rem 0 1.4rem; font-size: 0.9rem; color: var(--muted); }
+.price-card .btn { margin-top: auto; }
+.price-foot { margin: 1.8rem 0 0; font-size: 0.9rem; color: var(--muted); }
+.promo-note a { color: inherit; font-weight: 700; }
+.sim-price { margin: 1rem 0 0; font-size: 1.05rem; }
+.sim-price strong { color: var(--accent-text); font-size: 1.35rem; }
+.sim-price span { color: var(--muted); font-size: 0.9rem; }
+
+/* ── Horario ── */
+.hours { margin: 0 0 2rem; }
+.hours-title { margin: 0 0 0.6rem; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.hours-list { margin: 0; }
+.hours-list > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.45rem 0.6rem; border-radius: 8px; }
+.hours-list dt { color: var(--muted); white-space: nowrap; }
+.hours-list dd { margin: 0; text-align: right; font-weight: 600; white-space: nowrap; }
+.hours-list dd small { display: block; white-space: normal; font-weight: 400; font-size: 0.8rem; color: var(--muted); }
+.hours-list > .is-today { background: rgba(56,176,0,0.14); }
+.hours-list > .is-today dt { color: var(--accent-text); font-weight: 700; }
+.holiday { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1); }
+.holiday-title { margin: 0 0 0.4rem; font-weight: 700; color: var(--accent-text); }
+.visit-book { margin-bottom: 0.8rem; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+
 .gallery { padding: 7rem 0 6rem; background: var(--bg); }
 .gallery .h-display { margin-bottom: 1.8rem; }
 
@@ -1155,6 +1191,8 @@ main { padding-top: var(--header-h); }
   .visit { padding-bottom: 4.5rem; }
   .visit-grid { grid-template-columns: 1fr; }
   .visit-card { padding: 2rem 1.6rem 2.2rem; }
+  .price-grid { grid-template-columns: 1fr; }
+  .prices { padding: 5rem 0 4rem; }
   .visit-map iframe { min-height: 280px; }
 
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 2.4rem; }

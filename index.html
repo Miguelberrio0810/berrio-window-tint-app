@@ -32,8 +32,24 @@
        "@type": "AggregateRating",
        "ratingValue": "5.0",
        "bestRating": "5",
-       "reviewCount": "50"
+       "reviewCount": "101"
      },
+     "openingHoursSpecification": [
+       { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "18:00" },
+       { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "17:00" },
+       { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "14:00" }
+     ],
+     "specialOpeningHoursSpecification": [
+       { "@type": "OpeningHoursSpecification", "validFrom": "2026-12-24", "validThrough": "2026-12-24", "opens": "08:00", "closes": "18:00" },
+       { "@type": "OpeningHoursSpecification", "validFrom": "2026-12-25", "validThrough": "2026-12-25", "opens": "09:00", "closes": "17:00" },
+       { "@type": "OpeningHoursSpecification", "validFrom": "2026-12-31", "validThrough": "2026-12-31", "opens": "08:00", "closes": "18:00" },
+       { "@type": "OpeningHoursSpecification", "validFrom": "2027-01-01", "validThrough": "2027-01-01", "opens": "00:00", "closes": "00:00" }
+     ],
+     "sameAs": [
+       "https://www.tiktok.com/@berriowindowtint2",
+       "https://www.facebook.com/share/1HMnb6ZbDD",
+       "https://www.instagram.com/berriowindowtint"
+     ],
      "review": [
        { "@type": "Review", "author": { "@type": "Person", "name": "Frank Carvajal" }, "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "Tuve una excelente experiencia con esta compañía. Desde el principio fueron muy profesionales, puntuales y muy atentos. Me explicaron todo el proceso claramente." },
        { "@type": "Review", "author": { "@type": "Person", "name": "J M" }, "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }, "reviewBody": "I was very impressed with your professionalism and the efficiency with which the work was completed. The quality of the installation is excellent." },
@@ -77,7 +93,7 @@
       <ul>
         <li><a href="#servicios" data-i18n="navServices">Servicios</a></li>
         <li><a href="#simulador" data-i18n="navSimulator">Simulador</a></li>
-        <li><a href="#promo" data-i18n="navPromo">Promoción</a></li>
+        <li><a href="#precios" data-i18n="navPrices">Precios</a></li>
         <li><a href="#galeria" data-i18n="navGallery">Galería</a></li>
         <li><a href="#testimonios" data-i18n="navReviews">Reseñas</a></li>
         <li><a href="#contacto" data-i18n="navContact">Contacto</a></li>
@@ -293,6 +309,7 @@
             <button type="button" role="radio" data-film="Nanocarbon" aria-checked="false" data-i18n="filmNano">Nano carbón</button>
           </div>
           <p class="film-desc" id="film-desc" data-i18n="filmCeramicDesc">Máximo rechazo de calor y UV, sin interferencia de señal. El tono se ve igual; la diferencia es el calor que sientes.</p>
+          <p class="sim-price" id="sim-price"></p>
         </div>
 
         <a href="#cita" class="btn btn-primary btn-block btn-lg" id="sim-quote" data-i18n="simCta">Cotizar esta combinación</a>
@@ -349,7 +366,63 @@
       <h3 data-i18n="promoTruckTitle">Pick-up, SUV y van</h3>
       <p data-i18n="promoTruckDesc">Ventanas laterales y vidrios traseros.</p>
     </div>
-    <p class="promo-note" data-i18n="promoNote">Parabrisas, franja y remoción tienen costo adicional.</p>
+    <p class="promo-note"><strong data-i18n="promoFilm">Precio con película Nano Carbon.</strong> <span data-i18n="promoNote">Parabrisas, franja y remoción tienen costo adicional.</span> <a href="#precios" data-i18n="promoAllPrices">Ver todos los precios</a></p>
+  </div>
+</section>
+
+<!-- Precios -->
+<section class="prices" id="precios">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="h-display" data-i18n="priceTitle">Precios</h2>
+      <p class="section-lead" data-i18n="priceLead">Instalación en nuestro taller de Gainesville. Elige la película y el vehículo.</p>
+    </div>
+    <div class="price-grid">
+      <article class="price-card">
+        <div class="price-card-head">
+          <h3 class="h-card">Nano Carbon</h3>
+          <span class="price-badge" data-i18n="priceBadgePromo">Precio de la promoción</span>
+        </div>
+        <p class="price-card-desc" data-i18n="nanocarbonDesc">Excelente durabilidad y tonos profundos de alta calidad.</p>
+        <dl class="price-list">
+          <div><dt data-i18n="pSedan">Sedán</dt><dd>$200</dd></div>
+          <div><dt data-i18n="pSuv">SUV / Pickup</dt><dd>$250</dd></div>
+          <div><dt data-i18n="pWindshield">Parabrisas completo</dt><dd>$120</dd></div>
+          <div><dt data-i18n="pStrip">Franja del parabrisas</dt><dd>$50</dd></div>
+          <div><dt data-i18n="pTwo">2 ventanas</dt><dd>$120</dd></div>
+        </dl>
+        <a href="#cita" class="btn btn-outline btn-block" data-quote="Automotriz" data-film="Nanocarbon" data-i18n="priceCtaCarbon">Cotizar con Nano Carbon</a>
+      </article>
+      <article class="price-card price-card--featured">
+        <div class="price-card-head">
+          <h3 class="h-card">Nano Ceramic</h3>
+          <span class="price-badge" data-i18n="priceBadgeBest">Máximo rechazo de calor</span>
+        </div>
+        <p class="price-card-desc" data-i18n="ceramicoDesc">Máximo rechazo de calor y UV. Sin interferencia de señal.</p>
+        <dl class="price-list">
+          <div><dt data-i18n="pSedan">Sedán</dt><dd>$280</dd></div>
+          <div><dt data-i18n="pSuv">SUV / Pickup</dt><dd>$350</dd></div>
+          <div><dt data-i18n="pWindshield">Parabrisas completo</dt><dd>$160</dd></div>
+          <div><dt data-i18n="pStrip">Franja del parabrisas</dt><dd>$70</dd></div>
+          <div><dt data-i18n="pTwo">2 ventanas</dt><dd>$150</dd></div>
+        </dl>
+        <a href="#cita" class="btn btn-primary btn-block" data-quote="Automotriz" data-film="Ceramico" data-i18n="priceCtaCeramic">Cotizar con Nano Ceramic</a>
+      </article>
+      <article class="price-card">
+        <div class="price-card-head">
+          <h3 class="h-card" data-i18n="priceRemovalTitle">Remoción de tinte viejo</h3>
+        </div>
+        <p class="price-card-desc" data-i18n="priceRemovalDesc">Retiramos la película vieja y el pegamento sin dañar el vidrio ni el desempañador.</p>
+        <dl class="price-list">
+          <div><dt data-i18n="pFull">Completa</dt><dd>$120</dd></div>
+          <div><dt data-i18n="pTwo">2 ventanas</dt><dd>$50</dd></div>
+          <div><dt data-i18n="pRear">Vidrio trasero</dt><dd>$60</dd></div>
+        </dl>
+        <p class="price-card-note" data-i18n="priceRemovalNote">La remoción se confirma después de inspeccionar el vehículo.</p>
+        <a href="#cita" class="btn btn-outline btn-block" data-quote="Remoción" data-i18n="priceCtaRemoval">Cotizar remoción</a>
+      </article>
+    </div>
+    <p class="price-foot" data-i18n="priceFoot">Sedán: cuatro ventanas laterales y vidrio trasero. SUV / Pickup: ventanas laterales y vidrios traseros. Precios en dólares (USD).</p>
   </div>
 </section>
 
@@ -367,23 +440,22 @@
 
     <div class="g-grid" id="g-grid">
       <figure class="g-item g-big" data-cat="sedan"><button type="button" class="g-open" aria-label="Ampliar foto: Nissan Z polarizado por Berrio Window Tint"><img src="img/car21.jpeg" alt="Nissan Z polarizado por Berrio Window Tint" loading="lazy" width="1200" height="1600"></button><figcaption>Nissan Z</figcaption></figure>
-      <figure class="g-item g-tall" data-cat="suv"><button type="button" class="g-open" aria-label="Ampliar foto: GMC Yukon Denali polarizado por Berrio Window Tint"><img src="img/car14.jpeg" alt="GMC Yukon Denali polarizado por Berrio Window Tint" loading="lazy" width="1200" height="1600"></button><figcaption>GMC Yukon Denali</figcaption></figure>
+      <figure class="g-item g-tall" data-cat="sedan"><button type="button" class="g-open" aria-label="Ampliar foto: Acura TLX polarizado por Berrio Window Tint"><img src="img/car23.jpeg" alt="Acura TLX polarizado por Berrio Window Tint" loading="lazy" width="768" height="1024"></button><figcaption>Acura TLX</figcaption></figure>
       <figure class="g-item g-tall" data-cat="truck"><button type="button" class="g-open" aria-label="Ampliar foto: GMC Sierra polarizado por Berrio Window Tint"><img src="img/car17.jpeg" alt="GMC Sierra polarizado por Berrio Window Tint" loading="lazy" width="1200" height="1600"></button><figcaption>GMC Sierra</figcaption></figure>
-      <figure class="g-item" data-cat="suv"><button type="button" class="g-open" aria-label="Ampliar foto: Ford Bronco Raptor polarizado por Berrio Window Tint"><img src="img/carro6.4.jpeg" alt="Ford Bronco Raptor polarizado por Berrio Window Tint" loading="lazy" width="1600" height="1200"></button><figcaption>Ford Bronco Raptor</figcaption></figure>
+      <figure class="g-item" data-cat="sedan"><button type="button" class="g-open" aria-label="Ampliar foto: Ford Mustang polarizado por Berrio Window Tint"><img src="img/car22.jpeg" alt="Ford Mustang polarizado por Berrio Window Tint" loading="lazy" width="1600" height="1200"></button><figcaption>Ford Mustang</figcaption></figure>
+      <figure class="g-item" data-cat="sedan"><button type="button" class="g-open" aria-label="Ampliar foto: Kia Forte polarizado por Berrio Window Tint"><img src="img/car24.jpeg" alt="Kia Forte polarizado por Berrio Window Tint" loading="lazy" width="768" height="1024"></button><figcaption>Kia Forte</figcaption></figure>
+      <figure class="g-item g-tall" data-cat="sedan"><button type="button" class="g-open" aria-label="Ampliar foto: BMW polarizado por Berrio Window Tint"><img src="img/car25.jpeg" alt="BMW polarizado por Berrio Window Tint" loading="lazy" width="768" height="1024"></button><figcaption>BMW</figcaption></figure>
       <figure class="g-item g-tall" data-cat="sedan"><button type="button" class="g-open" aria-label="Ampliar foto: Kia Optima polarizado por Berrio Window Tint"><img src="img/Imgnueva2.jpeg" alt="Kia Optima polarizado por Berrio Window Tint" loading="lazy" width="1200" height="1600"></button><figcaption>Kia Optima</figcaption></figure>
       <figure class="g-item g-tall" data-cat="suv"><button type="button" class="g-open" aria-label="Ampliar foto: Ford Explorer polarizado por Berrio Window Tint"><img src="img/car15.jpeg" alt="Ford Explorer polarizado por Berrio Window Tint" loading="lazy" width="900" height="1600"></button><figcaption>Ford Explorer</figcaption></figure>
       <figure class="g-item g-tall" data-cat="sedan"><button type="button" class="g-open" aria-label="Ampliar foto: Toyota Corolla polarizado por Berrio Window Tint"><img src="img/car20.jpeg" alt="Toyota Corolla polarizado por Berrio Window Tint" loading="lazy" width="1200" height="1600"></button><figcaption>Toyota Corolla</figcaption></figure>
+      <figure class="g-item g-tall" data-cat="suv"><button type="button" class="g-open" aria-label="Ampliar foto: Ford Bronco Raptor polarizado por Berrio Window Tint"><img src="img/carro6.3.jpeg" alt="Ford Bronco Raptor polarizado por Berrio Window Tint" loading="lazy" width="1200" height="1600"></button><figcaption>Ford Bronco Raptor</figcaption></figure>
       <figure class="g-item g-tall" data-cat="suv"><button type="button" class="g-open" aria-label="Ampliar foto: Ford Bronco polarizado por Berrio Window Tint"><img src="img/car18.jpeg" alt="Ford Bronco polarizado por Berrio Window Tint" loading="lazy" width="1200" height="1600"></button><figcaption>Ford Bronco</figcaption></figure>
-      <figure class="g-item g-tall" data-cat="truck"><button type="button" class="g-open" aria-label="Ampliar foto: RAM 2500 polarizado por Berrio Window Tint"><img src="img/Imgnueva1.jpeg" alt="RAM 2500 polarizado por Berrio Window Tint" loading="lazy" width="1200" height="1600"></button><figcaption>RAM 2500</figcaption></figure>
-      <figure class="g-item" data-cat="sedan"><button type="button" class="g-open" aria-label="Ampliar foto: Ford Mustang polarizado por Berrio Window Tint"><img src="img/car22.jpeg" alt="Ford Mustang polarizado por Berrio Window Tint" loading="lazy" width="1600" height="1200"></button><figcaption>Ford Mustang</figcaption></figure>
-      <figure class="g-item g-tall" data-cat="sedan" data-ba="before"><button type="button" class="g-open" aria-label="Ampliar foto: Ford Fusion antes del polarizado"><img src="img/carro1.3.jpeg" alt="Ford Fusion antes del polarizado" loading="lazy" width="768" height="1024"></button><figcaption>Ford Fusion <span class="g-ba" data-i18n="galBefore">Antes</span></figcaption></figure>
+      <figure class="g-item g-tall" data-cat="sedan" data-ba="before"><button type="button" class="g-open" aria-label="Ampliar foto: Ford Fusion antes del polarizado"><img src="img/carro1.2.jpeg" alt="Ford Fusion antes del polarizado" loading="lazy" width="768" height="1024"></button><figcaption>Ford Fusion <span class="g-ba" data-i18n="galBefore">Antes</span></figcaption></figure>
       <figure class="g-item g-tall" data-cat="sedan" data-ba="after"><button type="button" class="g-open" aria-label="Ampliar foto: Ford Fusion después del polarizado"><img src="img/carro1.jpeg" alt="Ford Fusion después del polarizado" loading="lazy" width="768" height="1024"></button><figcaption>Ford Fusion <span class="g-ba" data-i18n="galAfter">Después</span></figcaption></figure>
-      <figure class="g-item g-tall" data-cat="truck" data-ba="before"><button type="button" class="g-open" aria-label="Ampliar foto: Nissan Frontier antes del polarizado"><img src="img/carro3.3.jpeg" alt="Nissan Frontier antes del polarizado" loading="lazy" width="768" height="1024"></button><figcaption>Nissan Frontier <span class="g-ba" data-i18n="galBefore">Antes</span></figcaption></figure>
-      <figure class="g-item g-tall" data-cat="truck" data-ba="after"><button type="button" class="g-open" aria-label="Ampliar foto: Nissan Frontier después del polarizado"><img src="img/carro3.1.jpeg" alt="Nissan Frontier después del polarizado" loading="lazy" width="1024" height="768"></button><figcaption>Nissan Frontier <span class="g-ba" data-i18n="galAfter">Después</span></figcaption></figure>
+      <figure class="g-item" data-cat="truck"><button type="button" class="g-open" aria-label="Ampliar foto: RAM 2500 polarizado por Berrio Window Tint"><img src="img/Imgnueva1.jpeg" alt="RAM 2500 polarizado por Berrio Window Tint" loading="lazy" width="1200" height="1600"></button><figcaption>RAM 2500</figcaption></figure>
+      <figure class="g-item" data-cat="suv"><button type="button" class="g-open" aria-label="Ampliar foto: Toyota Highlander polarizado por Berrio Window Tint"><img src="img/car19.jpeg" alt="Toyota Highlander polarizado por Berrio Window Tint" loading="lazy" width="1200" height="1600"></button><figcaption>Toyota Highlander</figcaption></figure>
       <figure class="g-item g-tall is-extra" data-cat="truck"><button type="button" class="g-open" aria-label="Ampliar foto: GMC Sierra polarizado por Berrio Window Tint"><img src="img/car17.1.jpeg" alt="GMC Sierra polarizado por Berrio Window Tint" loading="lazy" width="900" height="1600"></button><figcaption>GMC Sierra</figcaption></figure>
-      <figure class="g-item g-tall is-extra" data-cat="suv"><button type="button" class="g-open" aria-label="Ampliar foto: Ford Bronco Raptor polarizado por Berrio Window Tint"><img src="img/carro6.3.jpeg" alt="Ford Bronco Raptor polarizado por Berrio Window Tint" loading="lazy" width="1200" height="1600"></button><figcaption>Ford Bronco Raptor</figcaption></figure>
       <figure class="g-item g-tall is-extra" data-cat="sedan"><button type="button" class="g-open" aria-label="Ampliar foto: Kia Optima polarizado por Berrio Window Tint"><img src="img/Imgnueva2.1.jpeg" alt="Kia Optima polarizado por Berrio Window Tint" loading="lazy" width="1200" height="1600"></button><figcaption>Kia Optima</figcaption></figure>
-      <figure class="g-item g-tall is-extra" data-cat="suv"><button type="button" class="g-open" aria-label="Ampliar foto: Toyota Highlander polarizado por Berrio Window Tint"><img src="img/car19.jpeg" alt="Toyota Highlander polarizado por Berrio Window Tint" loading="lazy" width="1200" height="1600"></button><figcaption>Toyota Highlander</figcaption></figure>
       <figure class="g-item g-tall is-extra" data-cat="truck"><button type="button" class="g-open" aria-label="Ampliar foto: Chevrolet Colorado polarizado por Berrio Window Tint"><img src="img/car13.jpeg" alt="Chevrolet Colorado polarizado por Berrio Window Tint" loading="lazy" width="1200" height="1600"></button><figcaption>Chevrolet Colorado</figcaption></figure>
       <figure class="g-item g-tall is-extra" data-cat="sedan"><button type="button" class="g-open" aria-label="Ampliar foto: Vehículo polarizado por Berrio Window Tint"><img src="img/car16.jpeg" alt="Vehículo polarizado por Berrio Window Tint" loading="lazy" width="1200" height="1600"></button></figure>
       <figure class="g-item g-tall is-extra" data-cat="sedan"><button type="button" class="g-open" aria-label="Ampliar foto: Honda Civic polarizado por Berrio Window Tint"><img src="img/car16.1.jpeg" alt="Honda Civic polarizado por Berrio Window Tint" loading="lazy" width="1200" height="1600"></button><figcaption>Honda Civic</figcaption></figure>
@@ -435,6 +507,11 @@
         <video class="v-video" muted playsinline preload="none" poster="img/posters/Video19.jpg" data-src="img/Video19.mp4"></video>
         <button type="button" class="v-play" aria-label="Reproducir video"><i class="fas fa-play"></i></button>
         <p class="v-cap" data-i18n="vcapSilverado"></p>
+      </article>
+      <article class="v-card">
+        <video class="v-video" muted playsinline preload="none" poster="img/posters/video25.jpg" data-src="img/video25.mp4"></video>
+        <button type="button" class="v-play" aria-label="Reproducir video"><i class="fas fa-play"></i></button>
+        <p class="v-cap" data-i18n="vcapCivic"></p>
       </article>
       <article class="v-card">
         <video class="v-video" muted playsinline preload="none" poster="img/posters/video15.jpg" data-src="img/video15.mp4"></video>
@@ -547,7 +624,7 @@
       <div class="rating">
         <p class="rating-num">5.0</p>
         <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
-        <p class="rating-count">50 <span data-i18n="revCount">reseñas en Google</span></p>
+        <p class="rating-count">101 <span data-i18n="revCount">reseñas en Google</span></p>
       </div>
       <div class="reviews-title">
         <h2 class="h-display" data-i18n="revTitle">Lo dicen quienes ya nos eligieron</h2>
@@ -765,7 +842,10 @@
       <h2 class="h-display" data-i18n="formTitle">Tu cotización, en un par de minutos</h2>
       <p class="section-lead" data-i18n="formLead">Cuéntanos qué quieres polarizar y te respondemos con un precio para tu caso. Tiempo estimado de respuesta: 24 horas.</p>
       <p class="quote-talk" data-i18n="formTalk">¿Prefieres hablar?</p>
-      <a href="tel:+13522144948" class="btn btn-outline btn-lg">(352) 214-4948</a>
+      <div class="btn-row">
+        <a href="tel:+13522144948" class="btn btn-outline btn-lg">(352) 214-4948</a>
+        <a href="#" class="btn btn-primary btn-lg" data-square target="_blank" rel="noopener noreferrer" hidden><i class="far fa-calendar-check"></i> <span data-i18n="bookSquare">Reservar cita</span></a>
+      </div>
     </div>
 
     <form class="quote-form wizard" id="quote-form" novalidate>
@@ -979,6 +1059,24 @@
       <h2 class="h-section" data-i18n="locationTitle">Visítanos</h2>
       <p class="visit-address">2625 N Main St, Gainesville, FL 32609</p>
       <p class="visit-phone"><a href="tel:+13522144948">(352) 214-4948</a></p>
+      <div class="hours">
+        <h3 class="hours-title" data-i18n="hoursTitle">Horario</h3>
+        <dl class="hours-list">
+          <div data-days="1,2,3,4,5"><dt data-i18n="hMonFri">Lunes a viernes</dt><dd>8:00 AM – 6:00 PM</dd></div>
+          <div data-days="6"><dt data-i18n="hSat">Sábado</dt><dd>9:00 AM – 5:00 PM</dd></div>
+          <div data-days="0"><dt data-i18n="hSun">Domingo</dt><dd>9:00 AM – 2:00 PM</dd></div>
+        </dl>
+        <div class="holiday" id="holiday-hours" data-until="2027-01-02">
+          <p class="holiday-title" data-i18n="hHolidayTitle">Horario de fiestas</p>
+          <dl class="hours-list">
+            <div data-date="2026-12-24"><dt data-i18n="h1224">24 de diciembre</dt><dd>8:00 AM – 6:00 PM</dd></div>
+            <div data-date="2026-12-25"><dt data-i18n="h1225">25 de diciembre</dt><dd>9:00 AM – 5:00 PM<small data-i18n="h1225note">Solo con cita confirmada. Confírmala antes de venir.</small></dd></div>
+            <div data-date="2026-12-31"><dt data-i18n="h1231">31 de diciembre</dt><dd>8:00 AM – 6:00 PM</dd></div>
+            <div data-date="2027-01-01"><dt data-i18n="h0101">1 de enero</dt><dd data-i18n="hClosed">Cerrado</dd></div>
+          </dl>
+        </div>
+      </div>
+      <a href="#" class="btn btn-primary btn-block visit-book" data-square target="_blank" rel="noopener noreferrer" hidden><i class="far fa-calendar-check"></i> <span data-i18n="bookSquare">Reservar cita</span></a>
       <div class="btn-row">
         <a href="https://www.google.com/maps/dir/?api=1&destination=2625+N+Main+St,+Gainesville,+FL+32609" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
           <i class="fas fa-directions"></i> <span data-i18n="getDirections">Cómo llegar</span>
@@ -1001,7 +1099,7 @@
       <img src="img/logo-berrio.png" alt="Berrio Window Tint" class="footer-logo" width="520" height="294" loading="lazy">
       <p data-i18n="footerDesc">Berrío Window Tint, empresa en Gainesville, Florida, dedicada al tinte profesional de ventanas para vehículos, residencias y espacios comerciales.</p>
       <nav class="social-icons" aria-label="Redes sociales">
-        <a href="https://www.tiktok.com/@berriowindowtint" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="https://www.tiktok.com/@berriowindowtint2" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
         <a href="https://www.facebook.com/share/1HMnb6ZbDD" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
         <a href="https://www.instagram.com/berriowindowtint" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
       </nav>
@@ -1014,7 +1112,7 @@
         <li><a href="#simulador" data-i18n="navSimulator">Simulador</a></li>
         <li><a href="#galeria" data-i18n="navGallery">Galería</a></li>
         <li><a href="#testimonios" data-i18n="navReviews">Reseñas</a></li>
-        <li><a href="#cita" data-i18n="schedule">Programar una cita</a></li>
+        <li><a href="#cita" data-square-link data-i18n="schedule">Programar una cita</a></li>
       </ul>
     </div>
 
@@ -1032,6 +1130,7 @@
       <h3 data-i18n="contactInfo">Información de contacto</h3>
       <p id="numberphone"><a href="tel:+13522144948"><i class="fas fa-phone"></i> (352) 214-4948</a></p>
       <p><a href="https://maps.google.com/?q=2625+N+Main+St,+Gainesville,+FL" target="_blank" rel="noopener noreferrer"><i class="fas fa-map-marker-alt"></i> 2625 N Main St, Gainesville, FL</a></p>
+      <p><i class="far fa-clock"></i> <span data-i18n="footerHours">Lun–Vie 8–6 · Sáb 9–5 · Dom 9–2</span></p>
       <p><a href="mailto:BerrioWindowtintautoservice@gmail.com" class="footer-email"><i class="fas fa-envelope"></i> BerrioWindowtintautoservice@gmail.com</a></p>
     </address>
   </div>

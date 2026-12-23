@@ -8,6 +8,42 @@ const translations = {
     navServices: "Servicios",
     navSimulator: "Simulador",
     navPromo: "Promoción",
+    navPrices: "Precios",
+    promoFilm: "Precio con película Nano Carbon.",
+    promoAllPrices: "Ver todos los precios",
+    priceTitle: "Precios",
+    priceLead: "Instalación en nuestro taller de Gainesville. Elige la película y el vehículo.",
+    priceBadgePromo: "Precio de la promoción",
+    priceBadgeBest: "Máximo rechazo de calor",
+    pSedan: "Sedán",
+    pSuv: "SUV / Pickup",
+    pWindshield: "Parabrisas completo",
+    pStrip: "Franja del parabrisas",
+    pTwo: "2 ventanas",
+    pFull: "Completa",
+    pRear: "Vidrio trasero",
+    priceCtaCarbon: "Cotizar con Nano Carbon",
+    priceCtaCeramic: "Cotizar con Nano Ceramic",
+    priceRemovalTitle: "Remoción de tinte viejo",
+    priceRemovalDesc: "Retiramos la película vieja y el pegamento sin dañar el vidrio ni el desempañador.",
+    priceRemovalNote: "La remoción se confirma después de inspeccionar el vehículo.",
+    priceCtaRemoval: "Cotizar remoción",
+    priceFoot: "Sedán y SUV / Pickup incluyen ventanas laterales y vidrio trasero. Precios en dólares (USD).",
+    simPriceLabel: "Precio",
+    bookSquare: "Reservar cita",
+    hoursTitle: "Horario",
+    hMonFri: "Lunes a viernes",
+    hSat: "Sábado",
+    hSun: "Domingo",
+    hHolidayTitle: "Horario de fiestas",
+    h1224: "24 de diciembre",
+    h1225: "25 de diciembre",
+    h1225note: "Solo con cita confirmada. Confírmala antes de venir.",
+    h1231: "31 de diciembre",
+    h0101: "1 de enero",
+    hClosed: "Cerrado",
+    footerHours: "Lun–Vie 8–6 · Sáb 9–5 · Dom 9–2",
+    vcapCivic: "Honda Civic en nuestro taller",
     navGallery: "Galería",
     navReviews: "Reseñas",
     navContact: "Contacto",
@@ -55,7 +91,7 @@ const translations = {
     simSedan: "Sedán",
     simSuv: "SUV o van",
     simFilm: "Lámina",
-    filmCeramic: "Cerámica",
+    filmCeramic: "Nano cerámica",
     filmNano: "Nano carbón",
     filmCeramicDesc: "Máximo rechazo de calor y UV, sin interferencia de señal. El tono se ve igual; la diferencia es el calor que sientes.",
     filmNanoDesc: "Excelente durabilidad y tonos profundos de alta calidad, a un precio más accesible.",
@@ -268,6 +304,42 @@ const translations = {
     navServices: "Services",
     navSimulator: "Simulator",
     navPromo: "Promotion",
+    navPrices: "Prices",
+    promoFilm: "Price with Nano Carbon film.",
+    promoAllPrices: "See all prices",
+    priceTitle: "Prices",
+    priceLead: "Installed at our Gainesville shop. Pick your film and your vehicle.",
+    priceBadgePromo: "Promo price",
+    priceBadgeBest: "Maximum heat rejection",
+    pSedan: "Sedan",
+    pSuv: "SUV / Pickup",
+    pWindshield: "Full windshield",
+    pStrip: "Windshield sun strip",
+    pTwo: "2 windows",
+    pFull: "Full vehicle",
+    pRear: "Rear glass",
+    priceCtaCarbon: "Quote with Nano Carbon",
+    priceCtaCeramic: "Quote with Nano Ceramic",
+    priceRemovalTitle: "Old tint removal",
+    priceRemovalDesc: "We remove the old film and adhesive without damaging the glass or the defroster.",
+    priceRemovalNote: "Removal is confirmed after we inspect the vehicle.",
+    priceCtaRemoval: "Quote removal",
+    priceFoot: "Sedan and SUV / Pickup include side windows and rear glass. Prices in US dollars.",
+    simPriceLabel: "Price",
+    bookSquare: "Book an appointment",
+    hoursTitle: "Hours",
+    hMonFri: "Monday to Friday",
+    hSat: "Saturday",
+    hSun: "Sunday",
+    hHolidayTitle: "Holiday hours",
+    h1224: "December 24",
+    h1225: "December 25",
+    h1225note: "Confirmed appointments only. Please confirm before coming in.",
+    h1231: "December 31",
+    h0101: "January 1",
+    hClosed: "Closed",
+    footerHours: "Mon–Fri 8–6 · Sat 9–5 · Sun 9–2",
+    vcapCivic: "Honda Civic at our shop",
     navGallery: "Gallery",
     navReviews: "Reviews",
     navContact: "Contact",
@@ -315,7 +387,7 @@ const translations = {
     simSedan: "Sedan",
     simSuv: "SUV or van",
     simFilm: "Film",
-    filmCeramic: "Ceramic",
+    filmCeramic: "Nano ceramic",
     filmNano: "Nano carbon",
     filmCeramicDesc: "Maximum heat and UV rejection, no signal interference. The shade looks the same; the difference is the heat you feel.",
     filmNanoDesc: "Great durability and deep, high-quality shades at a more affordable price.",
@@ -529,6 +601,46 @@ function t(key) {
   return (translations[currentLang] && translations[currentLang][key]) || translations.es[key] || '';
 }
 
+// ── Reservas en Square ──
+// Pega aquí el enlace de reservas de Square (ej. https://book.squareup.com/appointments/...).
+// Mientras esté vacío, los botones "Reservar cita" se quedan ocultos y el
+// enlace del pie sigue llevando al formulario de cotización.
+const SQUARE_BOOKING_URL = '';
+
+(function () {
+  if (!SQUARE_BOOKING_URL) return;
+  document.querySelectorAll('[data-square]').forEach(el => {
+    el.href = SQUARE_BOOKING_URL;
+    el.hidden = false;
+  });
+  document.querySelectorAll('[data-square-link]').forEach(el => {
+    el.href = SQUARE_BOOKING_URL;
+    el.target = '_blank';
+    el.rel = 'noopener noreferrer';
+  });
+})();
+
+// ── Horario: marca el día de hoy y oculta las fechas de fiestas ya pasadas ──
+(function () {
+  const now = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  const holiday = document.getElementById('holiday-hours');
+  let specialToday = false;
+  if (holiday) {
+    if (today >= holiday.dataset.until) holiday.hidden = true;
+    holiday.querySelectorAll('[data-date]').forEach(row => {
+      if (row.dataset.date < today) row.hidden = true;
+      if (row.dataset.date === today) { row.classList.add('is-today'); specialToday = true; }
+    });
+  }
+  if (!specialToday) {
+    document.querySelectorAll('.hours-list [data-days]').forEach(row => {
+      if (row.dataset.days.split(',').includes(String(now.getDay()))) row.classList.add('is-today');
+    });
+  }
+})();
+
 // ── Idioma ──
 let currentLang = 'en';
 try {
@@ -669,7 +781,11 @@ const simState = { front: 35, rear: 15, body: 'sedan', film: 'Ceramico' };
   const legal = document.getElementById('sim-legal');
   const legalMsg = document.getElementById('sim-legal-msg');
   const filmDesc = document.getElementById('film-desc');
+  const simPrice = document.getElementById('sim-price');
   if (!front || !rear) return;
+
+  // Mismos precios que la tabla de la sección #precios
+  const PRICES = { Ceramico: { sedan: 280, suv: 350 }, Nanocarbon: { sedan: 200, suv: 250 } };
 
   // Qué tan oscuro se ve cada VLT sobre la foto (aproximado)
   const OPACITY = { 0: 0, 50: 0.38, 35: 0.52, 30: 0.58, 20: 0.7, 15: 0.78, 5: 0.9 };
@@ -694,6 +810,11 @@ const simState = { front: 35, rear: 15, body: 'sedan', film: 'Ceramico' };
     legalMsg.textContent = t(key);
     filmDesc.setAttribute('data-i18n', simState.film === 'Ceramico' ? 'filmCeramicDesc' : 'filmNanoDesc');
     filmDesc.textContent = t(filmDesc.getAttribute('data-i18n'));
+    if (simPrice) {
+      const filmName = simState.film === 'Ceramico' ? 'Nano Ceramic' : 'Nano Carbon';
+      const bodyName = t(simState.body === 'suv' ? 'pSuv' : 'pSedan');
+      simPrice.innerHTML = `${t('simPriceLabel')}: <strong>$${PRICES[simState.film][simState.body]}</strong> <span>${filmName} · ${bodyName}</span>`;
+    }
   }
 
   document.querySelectorAll('.sim-controls .vlt-seg').forEach(seg => {
@@ -1165,7 +1286,13 @@ const quoteWizard = (function () {
 
   // Botones "Cotizar mi..." de la página
   document.querySelectorAll('[data-quote]').forEach(link => {
-    link.addEventListener('click', () => selectService(link.dataset.quote));
+    link.addEventListener('click', () => {
+      selectService(link.dataset.quote);
+      if (link.dataset.film) {
+        const film = form.querySelector(`input[name="tipo-lamina"][value="${link.dataset.film}"]`);
+        if (film) film.checked = true;
+      }
+    });
   });
 
   document.addEventListener('languagechange', () => {
@@ -1240,7 +1367,7 @@ function resetQuoteWizard() { quoteWizard?.reset(); }
 (function () {
   if (!('IntersectionObserver' in window)) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const els = document.querySelectorAll('.section-head, .svc-auto-body, .svc-card, .sim-grid, .compare-grid, .promo-grid, .gallery .h-display, .row-head, .reviews-head, .quote-grid, .visit-grid');
+  const els = document.querySelectorAll('.section-head, .price-card, .svc-auto-body, .svc-card, .sim-grid, .compare-grid, .promo-grid, .gallery .h-display, .row-head, .reviews-head, .quote-grid, .visit-grid');
   const obs = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
