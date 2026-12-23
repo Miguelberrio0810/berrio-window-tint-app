@@ -443,7 +443,15 @@ const translations = {
     testimonial21Text: "Berrío Window Tint es el mejor de Gainesville. Trabajo nítido, limpio y profesional, un polarizado increíble. El Sr. Franklin es el mejor del negocio del polarizado de autos. Muy satisfecho con su trabajo, ¡gracias! 👍",
     testimonial22Text: "Franklin es un duro tiñando vidrios. Trabajó en mi Toyota Camry 2026, excelente, dedicado, cuidadoso y limpio. Lo recomiendo al 100%. Muy satisfecha.",
     testimonial23Text: "Son los mejores, me encantó cómo luce mi carrito. Los recomiendo 💯 y los precios súper económicos. ¡Muchas gracias!",
-    testimonial24Text: "Fue rápido, la comunicación fue excelente y muy amable. 10/10 lo recomiendo."
+    testimonial24Text: "Fue rápido, la comunicación fue excelente y muy amable. 10/10 lo recomiendo.",
+    testimonial25Text: "Mejoró mucho el confort que siento al conducir mi vehículo, especialmente a las horas del mediodía, cuando el sol es muy brillante y caliente.",
+    testimonial26Text: "¡Berrio Tint fue fantástico! Franklin es un experto polarizando vidrios. Fue rápido, cortés y profesional. El resultado se ve espectacular. ¡Mi más alta recomendación!",
+    testimonial27Text: "Excelente calidad y precio, servicio rápido.",
+    testimonial28Text: "Amable y muy trabajador. Franklin estuvo dispuesto a dar más de lo esperado para terminar el trabajo el mismo día.",
+    testimonial29Text: "Le volví a polarizar el carro a mi esposa, ¡hizo un gran trabajo y a un precio razonable! Sin duda volveré con él en el futuro.",
+    testimonial30Text: "Franklin fue muy atento, amable y profesional. Retiró el polarizado viejo de mi vidrio trasero y luego aplicó el nuevo con el máximo cuidado. Solo tardó un par de horas y el resultado se ve fantástico. ¡Y a un precio súper razonable! De ahora en adelante solo iré a Berrio para polarizar. ✨",
+    testimonial31Text: "Trabajo de muy alta calidad por una fracción del costo de otros lugares. Definitivamente traeré mis otros vehículos aquí cuando llegue el momento.",
+    testimonial32Text: "Los más profesionales en todo North Central Florida. Si quieren un trabajo de calidad con materiales premium no tienen que buscar ningún otro sitio; los conocimientos de Franklin y las atenciones de su personal les harán sentirse completamente seguros con su inversión."
   },
   en: {
     promoNav: "Promo",
@@ -632,7 +640,15 @@ const translations = {
     testimonial21Text: "Berrio Window Tint is the best in Gainesville. Sharp, clean and professional work, awesome tinting. Mr Franklin is the best in the business of tinting cars. Very satisfied with his work, thanks 👍",
     testimonial22Text: "Franklin is the best when it comes to tinting car windows. He did an excellent job on my Toyota Camry 2026, clean, dedicated, careful. I recommend him 100%, number one. Very pleasant person.",
     testimonial23Text: "They are the best, I loved how my car looks. I recommend them 💯 and the prices are super affordable. Thank you so much!",
-    testimonial24Text: "Was quick, communication was on point, and very kind. 10/10 would recommend."
+    testimonial24Text: "Was quick, communication was on point, and very kind. 10/10 would recommend.",
+    testimonial25Text: "It greatly improved my comfort while driving, especially around midday when the sun is very bright and hot.",
+    testimonial26Text: "Berrio tint was fantastic! Franklin is an expert at tinting windows. He was fast, courteous, and professional. The results look outstanding. Highest recommendation!",
+    testimonial27Text: "Excellent quality and price, quick service.",
+    testimonial28Text: "Friendly and hard working. Franklin was willing to go above and beyond to get the job done the same day.",
+    testimonial29Text: "I had my wife’s tint redone, he did a great job & at a reasonable price!! I will be using him in the future for sure!",
+    testimonial30Text: "Franklin was so responsive, kind, and professional. He removed the old tint on my rear window, then applied new tint with the utmost care. He only took a couple hours, and the finished product looks fantastic! Super reasonable price as well. I am only going to Berrio for window tinting from here on out! ✨",
+    testimonial31Text: "Very high quality of work for a fraction of the cost of some of these other places. I am definitely going to bring my other vehicles here when the time comes.",
+    testimonial32Text: "The most professional in all of North Central Florida. If you want quality work with premium materials, look no further — Franklin's expertise and his team's attention will make you feel completely confident in your investment."
   }
 };
 
@@ -1057,7 +1073,7 @@ window.addEventListener('scroll', () => {
   document.addEventListener('languagechange', () => setTimeout(checkOverflow, 0));
 })();
 
-// Testimonios: carrusel 3D, 3 reseñas a la vez en abanico (pétalos de una flor)
+// Testimonios: carrusel de 3 reseñas a la vez, apiladas en columna (diseño plano)
 (function () {
   const stage = document.querySelector('.testimonials-stage');
   const cards = stage ? Array.from(stage.querySelectorAll('.testimonial-card')) : [];
@@ -1093,6 +1109,7 @@ window.addEventListener('scroll', () => {
         card.style.transitionDelay = '';
         card.classList.remove('petal-0', 'petal-1', 'petal-2');
         card.classList.add('is-leaving');
+        fan.classList.remove('has-expanded');
         setTimeout(() => {
           if (card.classList.contains('is-leaving')) {
             card.classList.add('no-anim');
@@ -1126,53 +1143,22 @@ window.addEventListener('scroll', () => {
   stage.querySelector('.t-next')?.addEventListener('click', () => step(1));
   addSwipe(stage.querySelector('.testimonials-fan'), () => step(-1), () => step(1));
 
-  // Pausa mientras el usuario lee. El abanico se inclina poco y con calma:
-  // espera un momento antes de reaccionar y sigue al mouse de forma suavizada.
+  // Pausa mientras el usuario lee
   const fan = stage.querySelector('.testimonials-fan');
-  const TILT_Y = 5, TILT_X = 3;     // grados máximos (antes 12 y 8)
-  const EASE = 0.035;               // qué tan rápido alcanza al mouse (más bajo = más calmado)
-  const HOVER_DELAY = 450;          // ms antes de empezar a inclinarse
-  let target = { x: 0, y: 0 }, current = { x: 0, y: 0 };
-  let tiltEnabled = false, hoverTimer = null, rafId = null;
+  stage.addEventListener('mouseenter', () => clearInterval(timer));
+  stage.addEventListener('mouseleave', restart);
 
-  function animateTilt() {
-    current.x += (target.x - current.x) * EASE;
-    current.y += (target.y - current.y) * EASE;
-    stage.style.setProperty('--tilt-y', current.y.toFixed(2) + 'deg');
-    stage.style.setProperty('--tilt-x', current.x.toFixed(2) + 'deg');
-    const settled = Math.abs(target.x - current.x) < 0.01 && Math.abs(target.y - current.y) < 0.01;
-    rafId = settled ? null : requestAnimationFrame(animateTilt);
+  // Atenúa las demás reseñas mientras una está abierta
+  function syncExpanded() {
+    fan.classList.toggle('has-expanded', cards.some(c => c.classList.contains('expanded')));
   }
-
-  function kickTilt() {
-    if (!rafId) rafId = requestAnimationFrame(animateTilt);
-  }
-
-  stage.addEventListener('mouseenter', () => {
-    clearInterval(timer);
-    hoverTimer = setTimeout(() => { tiltEnabled = true; }, HOVER_DELAY);
-  });
-  stage.addEventListener('mouseleave', () => {
-    restart();
-    clearTimeout(hoverTimer);
-    tiltEnabled = false;
-    target = { x: 0, y: 0 };
-    kickTilt();
-  });
-  stage.addEventListener('mousemove', (e) => {
-    if (!tiltEnabled) return;
-    const r = fan.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    target = { x: -y * TILT_X * 2, y: x * TILT_Y * 2 };
-    kickTilt();
-  });
 
   // Al expandir una reseña, las demás de la página se cierran
   cards.forEach(card => {
     card.querySelector('.testimonial-toggle')?.addEventListener('click', () => {
       clearInterval(timer);
       pageCards(page).forEach(c => { if (c !== card) collapse(c); });
+      syncExpanded();
     });
   });
 
@@ -1187,6 +1173,7 @@ window.addEventListener('scroll', () => {
 
   fan.addEventListener('click', (e) => {
     if (!e.target.closest('.testimonial-card')) pageCards(page).forEach(collapse);
+    syncExpanded();
   });
 
   show(0, true);

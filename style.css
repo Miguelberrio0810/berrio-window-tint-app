@@ -959,29 +959,21 @@ nav ul li a:hover { color: var(--accent-light); }
   margin: 0;
 }
 
-/* Derecha: escenario 3D con las reseñas en abanico (como pétalos de una flor) */
+/* Derecha: las reseñas apiladas en columna (tres a la vez), diseño plano */
 .testimonials-stage {
-  --tilt-x: 0deg;
-  --tilt-y: 0deg;
   position: relative;
-  perspective: 1300px;
 }
 
 .testimonials-fan {
   position: relative;
-  height: 600px;
-  transform-style: preserve-3d;
-  transform: rotateY(calc(-10deg + var(--tilt-y))) rotateX(calc(4deg + var(--tilt-x)));
+  height: 620px;
 }
 
-/* Cada tarjeta se posiciona con variables; el JS asigna la clase del pétalo (arriba / centro / abajo) */
+/* Cada tarjeta se posiciona con variables; el JS asigna la posición (arriba / centro / abajo) */
 .testimonial-card {
-  /* Estado oculto: esperando entrar desde la izquierda, girado */
+  /* Estado oculto: esperando entrar desde la izquierda */
   --ty: 0%;
-  --tx: -40px;
-  --tz: 0px;
-  --rot: 0deg;
-  --ry: 70deg;
+  --tx: -32px;
   position: absolute;
   top: 50%;
   left: 50%;
@@ -994,63 +986,48 @@ nav ul li a:hover { color: var(--accent-light); }
   text-align: left;
   background: linear-gradient(145deg, #151b22 0%, #0f141a 100%);
   border: 1px solid var(--border);
-  border-radius: 18px;
-  box-shadow: 0 18px 40px rgba(0,0,0,0.55);
-  transform-origin: -30% 50%;
-  transform:
-    translateX(var(--tx)) translateY(var(--ty)) translateZ(var(--tz))
-    rotateZ(var(--rot)) rotateY(var(--ry));
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+  transform: translate(var(--tx), var(--ty));
   opacity: 0;
   pointer-events: none;
   transition:
-    transform 0.75s cubic-bezier(.2,.8,.2,1),
-    opacity 0.5s ease,
-    box-shadow 0.4s ease,
-    border-color 0.4s ease;
+    transform 0.6s cubic-bezier(.2,.8,.2,1),
+    opacity 0.45s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
 
-/* Pétalo superior */
+/* Tarjeta superior */
 .testimonial-card.petal-0 {
-  --ty: -84%;
+  --ty: -108%;
   --tx: 0px;
-  --tz: 0px;
-  --rot: -9deg;
-  --ry: 0deg;
-  opacity: 0.92;
-  pointer-events: auto;
-  z-index: 1;
-}
-
-/* Pétalo central: al frente */
-.testimonial-card.petal-1 {
-  --ty: 0%;
-  --tx: 34px;
-  --tz: 70px;
-  --rot: 0deg;
-  --ry: 0deg;
   opacity: 1;
   pointer-events: auto;
-  z-index: 3;
-  border-color: var(--border-accent);
-  box-shadow: 0 28px 60px rgba(0,0,0,0.65), 0 0 40px rgba(56,176,0,0.2);
+  z-index: 1;
 }
 
-/* Pétalo inferior */
-.testimonial-card.petal-2 {
-  --ty: 84%;
+/* Tarjeta central */
+.testimonial-card.petal-1 {
+  --ty: 0%;
   --tx: 0px;
-  --tz: 0px;
-  --rot: 9deg;
-  --ry: 0deg;
-  opacity: 0.92;
+  opacity: 1;
   pointer-events: auto;
   z-index: 1;
 }
 
-/* Salida: se van girando hacia la derecha */
+/* Tarjeta inferior */
+.testimonial-card.petal-2 {
+  --ty: 108%;
+  --tx: 0px;
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 1;
+}
+
+/* Salida: se desvanecen hacia la derecha */
 .testimonial-card.is-leaving {
-  --tx: 90px;
-  --ry: -75deg;
+  --tx: 32px;
   opacity: 0;
   pointer-events: none;
 }
@@ -1061,26 +1038,29 @@ nav ul li a:hover { color: var(--accent-light); }
 .testimonial-card.petal-1,
 .testimonial-card.petal-2 { cursor: pointer; }
 
-/* Al pasar el mouse por un pétalo lateral solo se ilumina un poco (sin saltar hacia adelante) */
 .testimonial-card.petal-0:hover,
+.testimonial-card.petal-1:hover,
 .testimonial-card.petal-2:hover {
-  opacity: 1;
   border-color: var(--border-accent);
+  box-shadow: 0 14px 34px rgba(0,0,0,0.55);
 }
 
-/* "Leer más": la tarjeta sale al frente y se endereza */
+/* Mientras una reseña está abierta, las demás se atenúan */
+.testimonials-fan.has-expanded .testimonial-card:not(.expanded) {
+  opacity: 0.25;
+}
+
+/* "Leer más" o clic: la tarjeta se abre en grande, centrada y al frente */
 .testimonial-card.expanded {
-  /* se centra en el abanico (el alto crece hacia abajo desde margin-top) */
+  /* se centra en la columna (el alto crece hacia abajo desde margin-top) */
   --ty: calc(95px - 50%);
-  --tx: 20px;
-  --tz: 150px;
-  --rot: 0deg;
+  --tx: 0px;
   height: auto;
   min-height: 190px;
   z-index: 10;
   opacity: 1;
   border-color: var(--accent);
-  box-shadow: 0 40px 80px rgba(0,0,0,0.75), 0 0 50px rgba(56,176,0,0.3);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.7), 0 0 0 1px rgba(56,176,0,0.25);
 }
 
 .testimonials-controls {
@@ -1126,22 +1106,17 @@ nav ul li a:hover { color: var(--accent-light); }
 
 @media (max-width: 560px) {
   .testimonials-section { padding: 4.5rem 1rem 5rem; }
-  .testimonials-fan {
-    height: 580px;
-    transform: rotateY(calc(-4deg + var(--tilt-y))) rotateX(calc(3deg + var(--tilt-x)));
-  }
+  .testimonials-fan { height: 600px; }
   .testimonial-card {
     width: 88%;
     margin-left: -44%;
     height: 178px;
     margin-top: -89px;
     padding: 1.1rem 1.15rem;
-    transform-origin: -15% 50%;
   }
-  .testimonial-card.petal-0 { --ty: -92%; --rot: -5deg; }
-  .testimonial-card.petal-1 { --tx: 14px; --tz: 50px; }
-  .testimonial-card.petal-2 { --ty: 92%; --rot: 5deg; }
-  .testimonial-card.expanded { --ty: calc(89px - 50%); --tx: 0px; }
+  .testimonial-card.petal-0 { --ty: -110%; }
+  .testimonial-card.petal-2 { --ty: 110%; }
+  .testimonial-card.expanded { --ty: calc(89px - 50%); }
   .t-stat { padding: 0.8rem 0.5rem; }
 }
 
