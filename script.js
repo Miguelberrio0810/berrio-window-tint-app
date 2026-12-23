@@ -605,7 +605,7 @@ function t(key) {
 // Pega aquí el enlace de reservas de Square (ej. https://book.squareup.com/appointments/...).
 // Mientras esté vacío, los botones "Reservar cita" se quedan ocultos y el
 // enlace del pie sigue llevando al formulario de cotización.
-const SQUARE_BOOKING_URL = '';
+const SQUARE_BOOKING_URL = 'https://squareup.com/appointments/book/LPN5BWRQ1P165';
 
 (function () {
   if (!SQUARE_BOOKING_URL) return;
