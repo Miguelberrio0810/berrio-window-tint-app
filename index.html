@@ -1,13 +1,17 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Berrio Window Tint</title>
-  <link rel="stylesheet" href="style.css">
-  <!-- <link type="image/png" sizes="16x16" rel="icon" href=".../icons8-coche-pastel_glyph-16.png"> -->
+  <title>Berrio Window Tint | Polarizado en Gainesville, FL</title>
+  <meta name="description" content="Polarizado profesional para vehículos, casas y negocios en Gainesville, Florida. Láminas cerámicas y nano carbón, servicio el mismo día y garantía de por vida.">
+  <meta name="theme-color" content="#0a0d11">
+  <link rel="icon" type="image/jpeg" href="img/LogoBerrioTint.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,700;100,800;125,700;125,800;125,900&family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-   <link rel="icon" type="image/jpeg" href="img/LogoBerrioTint.jpg">
+  <link rel="stylesheet" href="style.css">
    <script type="application/ld+json">
    {
      "@context": "https://schema.org",
@@ -60,1405 +64,961 @@
    </script>
 </head>
 <body>
-  <div class="page-wrapper">
 
-<!-- Header -->
-    <header>
-      <div class="logo">
-        <img src="img/LogoBerrioTint.jpg" alt="Logo Berrio Window Tint">
+<!-- Encabezado -->
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a href="#inicio" class="brand" aria-label="Berrio Window Tint, inicio">
+      <img src="img/logo-berrio.png" alt="Berrio Window Tint" width="520" height="294">
+    </a>
+
+    <div class="nav-backdrop" id="nav-backdrop"></div>
+    <nav class="main-nav" id="main-nav" aria-label="Principal">
+      <ul>
+        <li><a href="#servicios" data-i18n="navServices">Servicios</a></li>
+        <li><a href="#simulador" data-i18n="navSimulator">Simulador</a></li>
+        <li><a href="#promo" data-i18n="navPromo">Promoción</a></li>
+        <li><a href="#galeria" data-i18n="navGallery">Galería</a></li>
+        <li><a href="#testimonios" data-i18n="navReviews">Reseñas</a></li>
+        <li><a href="#contacto" data-i18n="navContact">Contacto</a></li>
+      </ul>
+      <div class="nav-extra">
+        <a href="tel:+13522144948"><i class="fas fa-phone"></i> (352) 214-4948</a>
+        <a href="sms:+13522144948"><i class="fas fa-comment-dots"></i> <span data-i18n="navSms">Enviar mensaje de texto</span></a>
       </div>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+      <a href="#cita" class="btn btn-primary header-cta" data-i18n="cotizar">Cotizar</a>
       <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
+        <span></span><span></span>
       </button>
-      <div class="nav-backdrop" id="nav-backdrop"></div>
-      <nav id="main-nav">
-        <ul>
-          <li><a href="#promo" data-i18n="promoNav">Promoción</a></li>
-          <li><a href="#servicios" data-i18n="servicios">Servicios</a></li>
-          <li><a href="#testimonios" data-i18n="testimonios">Testimonios</a></li>
-          <li><a href="#galeria" data-i18n="galeria">Galería</a></li>
-          <li><a href="#videos" data-i18n="videos">Videos</a></li>
-          <li><a href="#contacto" data-i18n="contacto">Contacto</a></li>
-        </ul>
-        <div class="idioma">
-          <button type="button">🌐EN</button>
-        </div>
-        <a href="#cita" class="btn schedule" data-i18n="cotizar">Cotizar</a>
-      </nav>
-    </header>
-    
-    <!-- Descripcion -->
-<section class="description" id="inicio">
-  <canvas id="particles-canvas"></canvas>
-
-  <!-- Escena 3D por capas: nombre gigante al fondo, carro al frente, textos en medio -->
-  <div class="hero-stage">
-    <div class="hero-layers" id="hero3d">
-      <div class="hero-bigtext" aria-hidden="true">
-        <span class="big-line big-line-1">BERRIO</span>
-        <span class="big-line big-line-2">WINDOW TINT</span>
-      </div>
-
-      <div class="hero-intro">
-        <span class="hero-kicker"><i class="fas fa-map-marker-alt"></i> Gainesville, FL</span>
-        <h2 class="description-title" data-i18n="descripcionTitle">
-          Te presentamos Berrío Window Tint, una empresa en Gainesville, Florida, dedicada al tinte profesional de ventanas para vehículos, residencias y espacios comerciales.
-        </h2>
-      </div>
-
-      <figure class="description-image">
-        <div class="hero3d-float">
-          <div class="hero3d-card">
-            <img src="img/carlogo.jpg" alt="Carro con polarizado en diferentes porcentajes" class="carimg">
-            <div class="hero3d-shine"></div>
-            <span class="hero3d-chip chip-1"><i class="fas fa-sun"></i> 99% UV</span>
-            <span class="hero3d-chip chip-2"><i class="fas fa-temperature-low"></i> <span data-i18n="chipHeat">-60% Calor</span></span>
-            <span class="hero3d-chip chip-3"><i class="fas fa-shield-alt"></i> <span data-i18n="chipWarranty">Garantía</span></span>
-          </div>
-        </div>
-        <div class="hero3d-floor"></div>
-      </figure>
-
-      <div class="hero-cta">
-        <p data-i18n="descripcionText">
-          Nuestro propósito es simple: ayudarte a vivir y conducir con mayor comodidad, seguridad y privacidad.
-        </p>
-        <div class="description-buttons">
-          <a href="#cita" class="btn schedule" data-i18n="cotizar">Solicita Tu Cotización Aquí</a>
-          <a href="#numberphone" class="btn contact" data-i18n="llamanos">Llámanos</a>
-        </div>
-      </div>
     </div>
   </div>
+</header>
 
-  <div class="scroll-indicator">
-    <div class="scroll-line"></div>
+<main>
+
+<!-- Inicio -->
+<section class="hero" id="inicio">
+  <div class="hero-media" id="hero-compare" style="--pos:64%">
+    <img class="hero-img" src="img/carro6.4.jpeg" alt="Ford Bronco Raptor polarizado en Berrio Window Tint" width="1600" height="1200" fetchpriority="high">
+    <div class="hero-tint" aria-hidden="true"><img src="img/carro6.4.jpeg" alt=""></div>
+    <div class="hero-line" aria-hidden="true"></div>
+    <button type="button" class="compare-handle hero-handle" aria-label="Arrastra para comparar con y sin polarizado">
+      <i class="fas fa-chevron-left"></i><i class="fas fa-chevron-right"></i>
+    </button>
+  </div>
+
+  <div class="container hero-content">
+    <h1 class="hero-title">Drive cool.<br>Look sharp.</h1>
+    <p class="hero-lead" data-i18n="heroLead">Polarizado profesional para tu vehículo, tu casa y tu negocio en Gainesville, Florida. Menos calor, menos deslumbramiento y más privacidad.</p>
+    <div class="btn-row">
+      <a href="#cita" class="btn btn-primary btn-lg" data-i18n="heroCta">Cotiza gratis</a>
+      <a href="#servicios" class="btn btn-outline btn-lg" data-i18n="heroServices">Ver servicios</a>
+    </div>
+    <dl class="hero-stats">
+      <div><dt>99%</dt><dd data-i18n="statUv">de rayos UV bloqueados</dd></div>
+      <div><dt>-60%</dt><dd data-i18n="statHeat">de calor</dd></div>
+      <div><dt data-i18n="statLifetime">De por vida</dt><dd data-i18n="statWarranty">de garantía</dd></div>
+    </dl>
   </div>
 </section>
 
-    
-    <!-- Why Choose Us -->
-    <section class="whychooseus" id="whychooseus">
-      <h1 class="whychoosetitle" data-i18n="whychooseus">Por Qué Elegirnos</h1>
-      <div class="cards">
-        <article class="card">
-          <div class="icon"><i class="fas fa-certificate"></i></div>
-          <h6 data-i18n="card1title">Instaladores Certificados</h6>
-          <p data-i18n="card1desc">Profesionales capacitados en fábrica</p>
-        </article>
-        <article class="card">
-          <div class="icon"><i class="fas fa-clock"></i></div>
-          <h6 data-i18n="card2title">Servicio el Mismo Día</h6>
-          <p data-i18n="card2desc">Tiempo de respuesta rápido</p>
-        </article>
-        <article class="card">
-          <div class="icon"><i class="fas fa-star"></i></div>
-          <h6 data-i18n="card3title">Calificación 5 Estrellas</h6>
-          <p data-i18n="card3desc">Confianza de miles</p>
-        </article>
+<!-- Servicios -->
+<section class="services" id="servicios">
+  <div class="container section-head">
+    <h2 class="h-display" data-i18n="servicesTitle">Vidrio para manejar, vivir y trabajar mejor</h2>
+    <p class="section-lead" data-i18n="servicesLead">Instaladores certificados y servicio el mismo día.</p>
+  </div>
+
+  <div class="svc-auto">
+    <div class="svc-auto-media">
+      <img src="img/car14.jpeg" alt="GMC Yukon Denali polarizada frente al taller de Berrio Window Tint" loading="lazy" width="1200" height="1600">
+    </div>
+    <div class="svc-auto-body">
+      <h3 class="h-card-lg" data-i18n="serviceAuto">Polarizado automotriz</h3>
+      <p class="svc-desc" data-i18n="serviceAutoDesc">Láminas cerámicas y nano carbón, instaladas en nuestro taller de N Main St.</p>
+      <ul class="checklist">
+        <li data-i18n="auto1">Bloquea rayos UV y protege la tapicería.</li>
+        <li data-i18n="auto2">Reduce el calor interior y ahorra combustible.</li>
+        <li data-i18n="auto3">Mayor privacidad y seguridad en el vehículo.</li>
+      </ul>
+      <a href="#cita" class="btn btn-primary" data-quote="Automotriz" data-i18n="ctaVehicle">Cotizar mi vehículo</a>
+      <p class="svc-more">
+        <span data-i18n="svcMoreA">También hacemos</span>
+        <a href="#cita" data-quote="Remoción" data-i18n="svcMoreRemoval">remoción de tinte</a>
+        <span data-i18n="svcMoreAnd">y</span>
+        <a href="#cita" data-quote="Proteccion" data-i18n="svcMorePpf">película de protección de pintura</a>.
+      </p>
+    </div>
+  </div>
+
+  <div class="container svc-grid">
+    <article class="svc-card">
+      <div class="svc-illus" aria-hidden="true">
+        <svg viewBox="0 0 400 250" role="presentation">
+          <rect width="400" height="250" fill="#141a21"/>
+          <rect y="200" width="400" height="50" fill="#0f1419"/>
+          <defs>
+            <linearGradient id="skyClear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9f08f"/></linearGradient>
+            <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+          </defs>
+          <polygon points="250,145 340,145 380,250 270,250" fill="url(#beam)"/>
+          <rect x="56" y="24" width="288" height="146" fill="#ffffff"/>
+          <rect x="62" y="30" width="88" height="134" fill="#3b4a3a"/>
+          <rect x="156" y="30" width="88" height="134" fill="#3b4a3a"/>
+          <rect x="250" y="30" width="88" height="134" fill="url(#skyClear)"/>
+          <circle cx="300" cy="62" r="18" fill="#ffffff"/>
+          <path d="M62 140 q30 -26 60 -8 t60 0 t62 -6 v38 H62z" fill="#244f1c"/>
+          <path d="M250 128 q22 -18 44 -6 t44 -4 v46 H250z" fill="#38b000"/>
+          <path d="M250 146 q30 -12 88 -2 v20 H250z" fill="#2b8a00"/>
+          <path d="M72 164 L120 30 M98 164 L146 30" stroke="#ffffff" stroke-opacity=".12" stroke-width="6"/>
+          <rect x="84" y="180" width="150" height="52" rx="8" fill="#2a3038" stroke="#3a414b"/>
+          <rect x="96" y="168" width="126" height="30" rx="8" fill="#323942" stroke="#3a414b"/>
+          <line x1="159" y1="168" x2="159" y2="198" stroke="#3a414b"/>
+          <path d="M352 222 c-4 -30 -2 -58 8 -80 M356 222 c2 -24 10 -44 20 -60 M350 222 c-8 -22 -8 -40 -2 -54" stroke="#38b000" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M340 216 h30 l-4 28 h-22z" fill="#ffffff"/>
+        </svg>
       </div>
-    </section>
+      <h3 class="h-card" data-i18n="serviceRes">Polarizado residencial</h3>
+      <ul class="checklist">
+        <li data-i18n="res1">Disminuye el consumo de energía en casa.</li>
+        <li data-i18n="res2">Protege muebles y pisos de la decoloración.</li>
+        <li data-i18n="res3">Refuerza la seguridad y brinda privacidad.</li>
+      </ul>
+      <a href="#cita" class="btn btn-outline" data-quote="Residencial" data-i18n="ctaHome">Cotizar mi casa</a>
+    </article>
 
-<!-- Promoción: vehículos nuevos / delivery -->
-<section class="promo-section" id="promo">
-  <div class="promo-inner">
-    <span class="promo-eyebrow" data-i18n="promoEyebrow">🔥 Promoción especial en Gainesville</span>
-    <h1 class="promo-title" data-i18n="promoTitle">Vehículos nuevos con vidrios originales, Delivery, Uber y DoorDash: ¡precios especiales!</h1>
-    <p class="promo-lead" data-i18n="promoLead">Protege tu vehículo del sol de Florida y disfruta de mayor comodidad, privacidad y elegancia con BerrioWindowtint.</p>
+    <article class="svc-card svc-card--offset">
+      <div class="svc-illus" aria-hidden="true">
+        <svg viewBox="0 0 400 250" role="presentation">
+          <rect width="400" height="250" fill="#141a21"/>
+          <rect y="216" width="400" height="34" fill="#0f1419"/>
+          <polygon points="250,22 312,40 312,218 250,218" fill="#9aa0a6"/>
+          <rect x="120" y="22" width="130" height="196" fill="#ffffff"/>
+          <g fill="#06090c">
+            <rect x="130" y="34" width="32" height="34"/><rect x="170" y="34" width="32" height="34"/><rect x="210" y="34" width="32" height="34"/>
+            <rect x="130" y="76" width="32" height="34"/><rect x="170" y="76" width="32" height="34"/><rect x="210" y="76" width="32" height="34"/>
+            <rect x="130" y="118" width="32" height="34"/><rect x="170" y="118" width="32" height="34"/><rect x="210" y="118" width="32" height="34"/>
+          </g>
+          <rect x="130" y="160" width="32" height="50" fill="#244f1c"/>
+          <rect x="170" y="160" width="32" height="50" fill="#244f1c"/>
+          <rect x="210" y="160" width="32" height="50" fill="#70e000"/>
+          <g fill="#1b2027">
+            <polygon points="258,48 274,52 274,84 258,80"/><polygon points="282,54 302,60 302,92 282,86"/>
+            <polygon points="258,94 274,98 274,130 258,126"/><polygon points="282,100 302,106 302,138 282,132"/>
+            <polygon points="258,140 274,144 274,176 258,172"/><polygon points="282,146 302,152 302,184 282,178"/>
+            <polygon points="258,186 274,188 274,212 258,212"/><polygon points="282,190 302,194 302,212 282,212"/>
+          </g>
+          <path d="M140 44 l14 -10 M180 86 l14 -10 M220 44 l14 -10" stroke="#ffffff" stroke-opacity=".16" stroke-width="3"/>
+          <circle cx="318" cy="52" r="22" fill="#ffffff"/>
+          <path d="M78 218 v-34 M78 196 c-14 -4 -18 -18 -16 -30 c10 4 16 14 16 30 c0 -16 6 -26 16 -30 c2 12 -2 26 -16 30z" stroke="#38b000" stroke-width="3" fill="#38b000"/>
+          <path d="M342 218 v-34 M342 196 c-14 -4 -18 -18 -16 -30 c10 4 16 14 16 30 c0 -16 6 -26 16 -30 c2 12 -2 26 -16 30z" stroke="#38b000" stroke-width="3" fill="#38b000"/>
+        </svg>
+      </div>
+      <h3 class="h-card" data-i18n="serviceCom">Polarizado comercial</h3>
+      <ul class="checklist">
+        <li data-i18n="com1">Mejora la eficiencia energética en oficinas.</li>
+        <li data-i18n="com2">Protege equipos y mobiliario.</li>
+        <li data-i18n="com3">Privacidad y estética profesional.</li>
+      </ul>
+      <a href="#cita" class="btn btn-outline" data-quote="Comercial" data-i18n="ctaBusiness">Cotizar mi negocio</a>
+    </article>
+  </div>
+</section>
 
-    <div class="promo-prices">
-      <article class="promo-card">
-        <div class="promo-icon"><i class="fas fa-car-side"></i></div>
-        <h4 data-i18n="promoSedanTitle">Sedán completo</h4>
-        <p class="promo-price">$200</p>
-        <p class="promo-includes" data-i18n="promoSedanDesc">Incluye las cuatro ventanas laterales y el vidrio trasero.</p>
-      </article>
-      <article class="promo-card">
-        <div class="promo-icon"><i class="fas fa-truck-pickup"></i></div>
-        <h4 data-i18n="promoTruckTitle">Pick-up, SUV y Van</h4>
-        <p class="promo-price">$250</p>
-        <p class="promo-includes" data-i18n="promoTruckDesc">Incluye ventanas laterales y vidrios traseros.</p>
-      </article>
+<!-- Simulador de tono -->
+<section class="simulator" id="simulador">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="h-display" data-i18n="simTitle">Prueba el tono antes de elegirlo</h2>
+      <p class="section-lead" data-i18n="simLead">VLT es el porcentaje de luz que deja pasar el vidrio. Menor porcentaje, más oscuro.</p>
     </div>
 
-    <ul class="promo-benefits">
-      <li><span>☀️</span> <span data-i18n="promoBenefit1">Bloqueo del 99% de los rayos UV.</span></li>
-      <li><span>❄️</span> <span data-i18n="promoBenefit2">Rechazo de calor.</span></li>
-      <li><span>😎</span> <span data-i18n="promoBenefit3">Reducción del deslumbramiento.</span></li>
-      <li><span>✨</span> <span data-i18n="promoBenefit4">Ayuda a proteger los asientos y el tablero.</span></li>
-      <li><span>✅</span> <span data-i18n="promoBenefit5">Materiales de calidad e instalación profesional.</span></li>
-      <li><span>🛡️</span> <span data-i18n="promoBenefit6">Garantía de por vida.</span></li>
-    </ul>
+    <div class="sim-grid">
+      <figure class="sim-figure">
+        <div class="tintpic" style="--shift:-15%">
+          <img src="img/carro1.3.jpeg" alt="Ford Fusion blanco de un cliente usado para simular el tono" loading="lazy" width="768" height="1024">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <polygon class="glass" id="glass-front" points="56,22.6 70,21.5 71,34.2 66,35.4 54.8,35.2 51,40.8 51.8,32"/>
+            <polygon class="glass" id="glass-rear" points="71.6,21.7 78.6,22.6 82.6,26 84.2,29.8 72,34.1"/>
+          </svg>
+        </div>
+        <figcaption data-i18n="simNote">Representación ilustrativa sobre la foto de un cliente. No es una medición exacta: el tono real cambia con la luz y el vidrio.</figcaption>
+      </figure>
 
-    <div class="promo-cta">
-      <a href="https://wa.me/13522144948" target="_blank" rel="noopener noreferrer" class="btn schedule">
-        <i class="fab fa-whatsapp"></i> <span data-i18n="promoCta">¡Escríbenos y agenda tu cita!</span>
+      <div class="sim-controls">
+        <div class="sim-block">
+          <p class="sim-label" id="lbl-front" data-i18n="simFront">Puertas delanteras</p>
+          <div class="vlt-seg" role="radiogroup" aria-labelledby="lbl-front" data-target="front">
+            <button type="button" role="radio" data-vlt="0" data-i18n="simNone">Sin</button>
+            <button type="button" role="radio" data-vlt="50">50%</button>
+            <button type="button" role="radio" data-vlt="35">35%</button>
+            <button type="button" role="radio" data-vlt="30">30%</button>
+            <button type="button" role="radio" data-vlt="20">20%</button>
+            <button type="button" role="radio" data-vlt="15">15%</button>
+            <button type="button" role="radio" data-vlt="5">5%</button>
+          </div>
+        </div>
+        <div class="sim-block">
+          <p class="sim-label" id="lbl-rear" data-i18n="simRear">Puertas traseras</p>
+          <div class="vlt-seg" role="radiogroup" aria-labelledby="lbl-rear" data-target="rear">
+            <button type="button" role="radio" data-vlt="0" data-i18n="simNone">Sin</button>
+            <button type="button" role="radio" data-vlt="50">50%</button>
+            <button type="button" role="radio" data-vlt="35">35%</button>
+            <button type="button" role="radio" data-vlt="30">30%</button>
+            <button type="button" role="radio" data-vlt="20">20%</button>
+            <button type="button" role="radio" data-vlt="15">15%</button>
+            <button type="button" role="radio" data-vlt="5">5%</button>
+          </div>
+        </div>
+
+        <div class="sim-legal" id="sim-legal">
+          <div class="sim-radios" role="radiogroup" aria-label="Tipo de vehículo">
+            <label><input type="radio" name="sim-body" value="sedan" checked> <span data-i18n="simSedan">Sedán</span></label>
+            <label><input type="radio" name="sim-body" value="suv"> <span data-i18n="simSuv">SUV o van</span></label>
+          </div>
+          <p id="sim-legal-msg" aria-live="polite"></p>
+        </div>
+
+        <div class="sim-block">
+          <p class="sim-label" data-i18n="simFilm">Lámina</p>
+          <div class="film-toggle" role="radiogroup">
+            <button type="button" role="radio" data-film="Ceramico" aria-checked="true" data-i18n="filmCeramic">Cerámica</button>
+            <button type="button" role="radio" data-film="Nanocarbon" aria-checked="false" data-i18n="filmNano">Nano carbón</button>
+          </div>
+          <p class="film-desc" id="film-desc" data-i18n="filmCeramicDesc">Máximo rechazo de calor y UV, sin interferencia de señal. El tono se ve igual; la diferencia es el calor que sientes.</p>
+        </div>
+
+        <a href="#cita" class="btn btn-primary btn-block btn-lg" id="sim-quote" data-i18n="simCta">Cotizar esta combinación</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Antes y después -->
+<section class="compare-sec">
+  <div class="container compare-grid">
+    <div class="compare-copy">
+      <h2 class="h-display" data-i18n="cmpTitle">Desliza para ver la diferencia</h2>
+      <p class="section-lead" data-i18n="cmpLead">A la izquierda, el vidrio original. A la derecha, la misma foto con el polarizado simulado.</p>
+      <figure class="compare-real">
+        <img src="img/carro3.1.jpeg" alt="Nissan Frontier verde con el polarizado terminado" loading="lazy" width="1024" height="768">
+        <figcaption data-i18n="cmpReal">El resultado real en esta Nissan Frontier.</figcaption>
+      </figure>
+    </div>
+
+    <div class="compare" id="compare" style="--pos:50%">
+      <div class="tintpic" style="--shift:-22%">
+        <img src="img/carro3.3.jpeg" alt="Nissan Frontier verde antes del polarizado" loading="lazy" width="768" height="1024">
+        <svg class="compare-after" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <polygon class="glass glass-sim" points="37.6,35 52.5,35.4 60,41 69.5,52.3 46,53 36.3,51.8 36.4,43"/>
+          <polygon class="glass glass-sim" points="22.5,34.5 31.5,34 31,49 29,49.6 22,48.6"/>
+        </svg>
+      </div>
+      <div class="compare-line" aria-hidden="true"></div>
+      <span class="compare-handle" aria-hidden="true"><i class="fas fa-chevron-left"></i><i class="fas fa-chevron-right"></i></span>
+      <span class="compare-tag compare-tag--l" data-i18n="cmpBefore">Antes</span>
+      <span class="compare-tag compare-tag--r" data-i18n="cmpAfter">Después, simulado</span>
+      <input type="range" class="compare-range" min="0" max="100" value="50" aria-label="Comparar antes y después">
+    </div>
+  </div>
+</section>
+
+<!-- Promoción -->
+<section class="promo" id="promo">
+  <div class="container promo-grid">
+    <div class="promo-copy">
+      <h2 class="h-display h-display--sm" data-i18n="promoTitle">Vehículos nuevos con vidrios originales, Delivery, Uber y DoorDash: precios especiales</h2>
+      <a href="https://wa.me/13522144948" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-lg">
+        <i class="fab fa-whatsapp"></i> <span data-i18n="promoCta">Escríbenos y agenda</span>
       </a>
+    </div>
+    <div class="promo-price">
+      <p class="price">$200</p>
+      <h3 data-i18n="promoSedanTitle">Sedán completo</h3>
+      <p data-i18n="promoSedanDesc">Las cuatro ventanas laterales y el vidrio trasero.</p>
+    </div>
+    <div class="promo-price promo-price--low">
+      <p class="price">$250</p>
+      <h3 data-i18n="promoTruckTitle">Pick-up, SUV y van</h3>
+      <p data-i18n="promoTruckDesc">Ventanas laterales y vidrios traseros.</p>
     </div>
     <p class="promo-note" data-i18n="promoNote">Parabrisas, franja y remoción tienen costo adicional.</p>
   </div>
 </section>
 
-<!-- More Than Just Shade -->
-<section class="features-section" id="features">
-  <div class="features-bg-glow"></div>
-  <div class="features-inner">
-
-    <div class="features-text">
-      <span class="features-eyebrow" data-i18n="featuresEyebrow">La diferencia Berrío</span>
-      <h2 class="features-headline">
-        <span class="fh-white" data-i18n="featuresH1">Más que Solo Sombra.</span>
-        <span class="fh-green" data-i18n="featuresH2">Rendimiento Ingenieril.</span>
-      </h2>
-      <p class="features-desc" data-i18n="featuresDesc">
-        No solo tintamos ventanas — las mejoramos. Nuestras películas premium transforman el vidrio ordinario en barreras de alto rendimiento contra el calor, el deslumbramiento y el daño.
-      </p>
-      <ul class="features-list">
-        <li class="feature-item">
-          <div class="feature-icon"><i class="fas fa-sun"></i></div>
-          <div class="feature-copy">
-            <h4 data-i18n="feat1Title">Protección UV</h4>
-            <p data-i18n="feat1Desc">Bloquea el 99% de los rayos UV dañinos, protegiendo tu piel y previniendo el desvanecimiento interior.</p>
-          </div>
-        </li>
-        <li class="feature-item">
-          <div class="feature-icon"><i class="fas fa-fire-alt"></i></div>
-          <div class="feature-copy">
-            <h4 data-i18n="feat2Title">Rechazo de Calor</h4>
-            <p data-i18n="feat2Desc">La tecnología cerámica avanzada mantiene tu espacio considerablemente más fresco, reduciendo el consumo del AC.</p>
-          </div>
-        </li>
-        <li class="feature-item">
-          <div class="feature-icon"><i class="fas fa-eye-slash"></i></div>
-          <div class="feature-copy">
-            <h4 data-i18n="feat3Title">Privacidad Mejorada</h4>
-            <p data-i18n="feat3Desc">Ve hacia afuera con total claridad mientras mantienes las miradas externas fuera de tu espacio.</p>
-          </div>
-        </li>
-      </ul>
-    </div>
-
-    <div class="features-visual">
-      <div class="stat-ring-wrapper">
-        <svg viewBox="0 0 200 200" class="ring-svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#38B000"/>
-              <stop offset="100%" stop-color="#70E000"/>
-            </linearGradient>
-            <filter id="ringGlow">
-              <feGaussianBlur stdDeviation="3" result="blur"/>
-              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-            </filter>
-          </defs>
-          <circle cx="100" cy="100" r="85" fill="none" stroke="rgba(56,176,0,0.08)" stroke-width="10"/>
-          <circle cx="100" cy="100" r="85" fill="none" stroke="url(#ringGrad)" stroke-width="10"
-            stroke-dasharray="534" stroke-dashoffset="534" stroke-linecap="round"
-            transform="rotate(-90 100 100)" class="ring-arc" filter="url(#ringGlow)"/>
-        </svg>
-        <div class="ring-center">
-          <div class="ring-number-row">
-            <span class="ring-count" data-target="99">0</span><span class="ring-sym">%</span>
-          </div>
-          <span class="ring-label" data-i18n="statLabel">RECHAZO UV</span>
-        </div>
-      </div>
-      <div class="mini-stats">
-        <div class="mini-stat">
-          <div class="mini-stat-top">
-            <span class="mini-count" data-target="5">0</span><span class="mini-sym">★</span>
-          </div>
-          <span class="mini-label" data-i18n="miniStat1">Calificación</span>
-        </div>
-        <div class="mini-stat">
-          <div class="mini-stat-top">
-            <span class="mini-count" data-target="100">0</span><span class="mini-sym">+</span>
-          </div>
-          <span class="mini-label" data-i18n="miniStat2">Clientes</span>
-        </div>
-        <div class="mini-stat">
-          <div class="mini-stat-top">
-            <span class="mini-count" data-target="3">0</span><span class="mini-sym">+</span>
-          </div>
-          <span class="mini-label" data-i18n="miniStat3">Años Exp.</span>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- Testimonios -->
-<section class="testimonials-section" id="testimonios">
-  <div class="testimonials-layout">
-
-    <!-- Izquierda: descripción que resalta las reseñas -->
-    <div class="testimonials-intro">
-      <i class="fas fa-quote-left testimonials-quote-deco" aria-hidden="true"></i>
-      <a
-        href="https://maps.google.com/?q=2625+N+Main+St,+Gainesville,+FL"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="testimonials-badge"
-        aria-label="Ver ficha de Google Business de Berrío Window Tint"
-      >
-        <i class="fab fa-google"></i>
-        <span class="badge-stars">★★★★★</span>
-        <span class="badge-text">5.0 — 50 <span data-i18n="testimonialsBadgeReviews">reseñas en Google</span></span>
-      </a>
-
-      <span class="testimonials-kicker" data-i18n="testimonialsKicker">Clientes reales · Resultados reales</span>
-      <h1 class="testimonialstitle" data-i18n="testimonialsTitle">Lo Que Dicen Nuestros Clientes</h1>
-      <p class="testimonials-lead" data-i18n="testimonialsLead">Cada auto que sale de nuestro taller cuenta una historia de confianza. No lo decimos nosotros: lo dicen quienes ya nos eligieron.</p>
-
-      <div class="testimonials-stats">
-        <div class="t-stat">
-          <span class="t-stat-num">5.0<small>★</small></span>
-          <span class="t-stat-label" data-i18n="statRating">Calificación en Google</span>
-        </div>
-        <div class="t-stat">
-          <span class="t-stat-num">50</span>
-          <span class="t-stat-label" data-i18n="statReviews">Reseñas verificadas</span>
-        </div>
-        <div class="t-stat">
-          <span class="t-stat-num">100%</span>
-          <span class="t-stat-label" data-i18n="statFiveStar">Cinco estrellas</span>
-        </div>
-      </div>
-
-      <p class="testimonials-subtitle" data-i18n="testimonialsSubtitle">Calificación 5.0 basada en 50 reseñas verificadas en Google</p>
-    </div>
-
-    <!-- Derecha: carrusel 3D, 3 reseñas a la vez en forma de abanico/flor -->
-    <div class="testimonials-stage">
-      <div class="testimonials-fan">
-        <article class="testimonial-card">
-          <div class="testimonial-header">
-            <div class="testimonial-avatar">DG</div>
-            <div class="testimonial-meta">
-              <h4 class="testimonial-name">Domingo Garcia</h4>
-              <div class="testimonial-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            </div>
-            <i class="fab fa-google testimonial-google-icon" aria-hidden="true" title="Reseña de Google"></i>
-          </div>
-          <p class="testimonial-text" data-i18n="testimonial25Text">Mejoró mucho el confort que siento al conducir mi vehículo, especialmente a las horas del mediodía, cuando el sol es muy brillante y caliente.</p>
-          <button type="button" class="testimonial-toggle" data-i18n="leerMas">Leer más</button>
-        </article>
-
-        <article class="testimonial-card">
-          <div class="testimonial-header">
-            <div class="testimonial-avatar">FC</div>
-            <div class="testimonial-meta">
-              <h4 class="testimonial-name">F4 Chef</h4>
-              <div class="testimonial-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            </div>
-            <i class="fab fa-google testimonial-google-icon" aria-hidden="true" title="Reseña de Google"></i>
-          </div>
-          <p class="testimonial-text" data-i18n="testimonial26Text">Berrio tint was fantastic! Franklin is an expert at tinting windows. He was fast, courteous, and professional. The results look outstanding. Highest recommendation!</p>
-          <button type="button" class="testimonial-toggle" data-i18n="leerMas">Leer más</button>
-        </article>
-
-        <article class="testimonial-card">
-          <div class="testimonial-header">
-            <div class="testimonial-avatar">JA</div>
-            <div class="testimonial-meta">
-              <h4 class="testimonial-name">Jose Alvarez</h4>
-              <div class="testimonial-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            </div>
-            <i class="fab fa-google testimonial-google-icon" aria-hidden="true" title="Reseña de Google"></i>
-          </div>
-          <p class="testimonial-text" data-i18n="testimonial27Text">Excellent quality and price, quick service</p>
-          <button type="button" class="testimonial-toggle" data-i18n="leerMas">Leer más</button>
-        </article>
-
-        <article class="testimonial-card">
-          <div class="testimonial-header">
-            <div class="testimonial-avatar">KS</div>
-            <div class="testimonial-meta">
-              <h4 class="testimonial-name">Krishna Singh</h4>
-              <div class="testimonial-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            </div>
-            <i class="fab fa-google testimonial-google-icon" aria-hidden="true" title="Reseña de Google"></i>
-          </div>
-          <p class="testimonial-text" data-i18n="testimonial28Text">Friendly and hard working. Franklin was willing to go above and beyond to get the job done the same day</p>
-          <button type="button" class="testimonial-toggle" data-i18n="leerMas">Leer más</button>
-        </article>
-
-        <article class="testimonial-card">
-          <div class="testimonial-header">
-            <div class="testimonial-avatar">CM</div>
-            <div class="testimonial-meta">
-              <h4 class="testimonial-name">Craig Middleton</h4>
-              <div class="testimonial-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            </div>
-            <i class="fab fa-google testimonial-google-icon" aria-hidden="true" title="Reseña de Google"></i>
-          </div>
-          <p class="testimonial-text" data-i18n="testimonial29Text">I had my wife’s tint redone he did a great job &amp; @ a reasonable price!! I will be using him in the future for sure!</p>
-          <button type="button" class="testimonial-toggle" data-i18n="leerMas">Leer más</button>
-        </article>
-
-        <article class="testimonial-card">
-          <div class="testimonial-header">
-            <div class="testimonial-avatar">HN</div>
-            <div class="testimonial-meta">
-              <h4 class="testimonial-name">Ha N.</h4>
-              <div class="testimonial-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            </div>
-            <i class="fab fa-google testimonial-google-icon" aria-hidden="true" title="Reseña de Google"></i>
-          </div>
-          <p class="testimonial-text" data-i18n="testimonial30Text">Franklin was so responsive, kind, and professional. He removed the old tint on my rear window, then applied new tint with the utmost care. He only took a couple hours, and the finished product looks fantastic! Super reasonable price as well. I am only going to Berrio for window tinting from here on out!✨️</p>
-          <button type="button" class="testimonial-toggle" data-i18n="leerMas">Leer más</button>
-        </article>
-
-        <article class="testimonial-card">
-          <div class="testimonial-header">
-            <div class="testimonial-avatar">LG</div>
-            <div class="testimonial-meta">
-              <h4 class="testimonial-name">Luke Gunter</h4>
-              <div class="testimonial-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            </div>
-            <i class="fab fa-google testimonial-google-icon" aria-hidden="true" title="Reseña de Google"></i>
-          </div>
-          <p class="testimonial-text" data-i18n="testimonial31Text">Very high quality of work for a fraction of the cost of some of these other places. I am definitely going to bring my other vehicles here when the time comes</p>
-          <button type="button" class="testimonial-toggle" data-i18n="leerMas">Leer más</button>
-        </article>
-
-        <article class="testimonial-card">
-          <div class="testimonial-header">
-            <div class="testimonial-avatar">MT</div>
-            <div class="testimonial-meta">
-              <h4 class="testimonial-name">Miguel Troncoso</h4>
-              <div class="testimonial-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            </div>
-            <i class="fab fa-google testimonial-google-icon" aria-hidden="true" title="Reseña de Google"></i>
-          </div>
-          <p class="testimonial-text" data-i18n="testimonial32Text">Los más profesionales en todo North Central Florida. Si quieren un trabajo de calidad con materiales premium no tienen que buscar ningún otro sitio; los conocimientos de Franklin y las atenciones de su personal les harán sentirse completamente seguros con su inversión.</p>
-          <button type="button" class="testimonial-toggle" data-i18n="leerMas">Leer más</button>
-        </article>
-
-        <article class="testimonial-card">
-          <div class="testimonial-header">
-            <div class="testimonial-avatar">FC</div>
-            <div class="testimonial-meta">
-              <h4 class="testimonial-name">Frank Carvajal</h4>
-              <div class="testimonial-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            </div>
-            <i class="fab fa-google testimonial-google-icon" aria-hidden="true" title="Reseña de Google"></i>
-          </div>
-          <p class="testimonial-text" data-i18n="testimonial1Text">Tuve una excelente experiencia con esta compañía. Desde el principio fueron muy profesionales, puntuales y muy atentos. Me explicaron todo el proceso claramente.</p>
-          <button type="button" class="testimonial-toggle" data-i18n="leerMas">Leer más</button>
-        </article>
-
-        <article class="testimonial-card">
-          <div class="testimonial-header">
-            <div class="testimonial-avatar">JM</div>
-            <div class="testimonial-meta">
-              <h4 class="testimonial-name">J M</h4>
-              <div class="testimonial-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            </div>
-            <i class="fab fa-google testimonial-google-icon" aria-hidden="true" title="Reseña de Google"></i>
-          </div>
-          <p class="testimonial-text" data-i18n="testimonial2Text">I was very impressed with your professionalism and the efficiency with which the work was completed. The quality of the installation is excellent.</p>
-          <button type="button" class="testimonial-toggle" data-i18n="leerMas">Leer más</button>
-        </article>
-
-        <article class="testimonial-card">
-          <div class="testimonial-header">
-            <div class="testimonial-avatar">LP</div>
-            <div class="testimonial-meta">
-              <h4 class="testimonial-name">Luis Petit</h4>
-              <div class="testimonial-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            </div>
-            <i class="fab fa-google testimonial-google-icon" aria-hidden="true" title="Reseña de Google"></i>
-          </div>
-          <p class="testimonial-text" data-i18n="testimonial3Text">Excelente atención y la calidad del trabajo 100/100 como cliente muy satisfecho, Sr Franklin el mejor definitivamente.</p>
-          <button type="button" class="testimonial-toggle" data-i18n="leerMas">Leer más</button>
-        </article>
-
-        <article class="testimonial-card">
-          <div class="testimonial-header">
-            <div class="testimonial-avatar">GB</div>
-            <div class="testimonial-meta">
-              <h4 class="testimonial-name">Gerardo A Berrio M</h4>
-              <div class="testimonial-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            </div>
-            <i class="fab fa-google testimonial-google-icon" aria-hidden="true" title="Reseña de Google"></i>
-          </div>
-          <p class="testimonial-text" data-i18n="testimonial4Text">Pensé que duraría en entregarme mi auto en 5 horas y fue en tiempo récord. 3 horas ya estaba listo. Recomendado.</p>
-          <button type="button" class="testimonial-toggle" data-i18n="leerMas">Leer más</button>
-        </article>
-
-        <article class="testimonial-card">
-          <div class="testimonial-header">
-            <div class="testimonial-avatar">KB</div>
-            <div class="testimonial-meta">
-              <h4 class="testimonial-name">Kent Bissell</h4>
-              <div class="testimonial-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            </div>
-            <i class="fab fa-google testimonial-google-icon" aria-hidden="true" title="Reseña de Google"></i>
-          </div>
-          <p class="testimonial-text" data-i18n="testimonial5Text">Got two vehicles done in the same day and he does phenomenal work. He also cleans up after himself and cleans your windows when he is finished.</p>
-          <button type="button" class="testimonial-toggle" data-i18n="leerMas">Leer más</button>
-        </article>
-
-        <article class="testimonial-card">
-          <div class="testimonial-header">
-            <div class="testimonial-avatar">AO</div>
-            <div class="testimonial-meta">
-              <h4 class="testimonial-name">Alejandro O'Reilly</h4>
-              <div class="testimonial-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            </div>
-            <i class="fab fa-google testimonial-google-icon" aria-hidden="true" title="Reseña de Google"></i>
-          </div>
-          <p class="testimonial-text" data-i18n="testimonial6Text">Very good service, punctual, very helpful, very accommodating in pricing and trustworthy. Highly recommend.</p>
-          <button type="button" class="testimonial-toggle" data-i18n="leerMas">Leer más</button>
-        </article>
-
-        <article class="testimonial-card">
-          <div class="testimonial-header">
-            <div class="testimonial-avatar">PM</div>
-            <div class="testimonial-meta">
-              <h4 class="testimonial-name">Pablo Malta</h4>
-              <div class="testimonial-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            </div>
-            <i class="fab fa-google testimonial-google-icon" aria-hidden="true" title="Reseña de Google"></i>
-          </div>
-          <p class="testimonial-text" data-i18n="testimonial7Text">My friend Franklin installed window tint on my Ford F-150. Everything turned out perfect and the quality is excellent.</p>
-          <button type="button" class="testimonial-toggle" data-i18n="leerMas">Leer más</button>
-        </article>
-
-        <article class="testimonial-card">
-          <div class="testimonial-header">
-            <div class="testimonial-avatar">IM</div>
-            <div class="testimonial-meta">
-              <h4 class="testimonial-name">Irishamir Moorehead</h4>
-              <div class="testimonial-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            </div>
-            <i class="fab fa-google testimonial-google-icon" aria-hidden="true" title="Reseña de Google"></i>
-          </div>
-          <p class="testimonial-text" data-i18n="testimonial8Text">Berrios has the best service, great guy, definitely see him for your window tinting needs.</p>
-          <button type="button" class="testimonial-toggle" data-i18n="leerMas">Leer más</button>
-        </article>
-
-        <article class="testimonial-card">
-          <div class="testimonial-header">
-            <div class="testimonial-avatar">CW</div>
-            <div class="testimonial-meta">
-              <h4 class="testimonial-name">Chuckster Wood</h4>
-              <div class="testimonial-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            </div>
-            <i class="fab fa-google testimonial-google-icon" aria-hidden="true" title="Reseña de Google"></i>
-          </div>
-          <p class="testimonial-text" data-i18n="testimonial9Text">Heard about this gentleman and figured I'd give him a try. Man oh man. Did such an awesome job with my 2017 GMC Acadia, I went back and had him do my 2007 Town and Country. Great service, fast action. Frankie knows his business. Highly recommend him. #TopNotch.</p>
-          <button type="button" class="testimonial-toggle" data-i18n="leerMas">Leer más</button>
-        </article>
-
-        <article class="testimonial-card">
-          <div class="testimonial-header">
-            <div class="testimonial-avatar">MK</div>
-            <div class="testimonial-meta">
-              <h4 class="testimonial-name">Marisol Kitchen</h4>
-              <div class="testimonial-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            </div>
-            <i class="fab fa-google testimonial-google-icon" aria-hidden="true" title="Reseña de Google"></i>
-          </div>
-          <p class="testimonial-text" data-i18n="testimonial10Text">Quiero expresar mi más sincero agradecimiento al señor Franklin por el excelente trabajo realizado. Desde el primer momento demostró profesionalismo, puntualidad y atención a cada detalle.</p>
-          <button type="button" class="testimonial-toggle" data-i18n="leerMas">Leer más</button>
-        </article>
-
-        <article class="testimonial-card">
-          <div class="testimonial-header">
-            <div class="testimonial-avatar">CA</div>
-            <div class="testimonial-meta">
-              <h4 class="testimonial-name">Carlos Andersen</h4>
-              <div class="testimonial-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            </div>
-            <i class="fab fa-google testimonial-google-icon" aria-hidden="true" title="Reseña de Google"></i>
-          </div>
-          <p class="testimonial-text" data-i18n="testimonial11Text">An exceptional, hassle-free experience. Their attention to detail on the tint job was outstanding, and the turnaround time was impressively fast.</p>
-          <button type="button" class="testimonial-toggle" data-i18n="leerMas">Leer más</button>
-        </article>
-
-        <article class="testimonial-card">
-          <div class="testimonial-header">
-            <div class="testimonial-avatar">AR</div>
-            <div class="testimonial-meta">
-              <h4 class="testimonial-name">Aldriess Reyes</h4>
-              <div class="testimonial-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            </div>
-            <i class="fab fa-google testimonial-google-icon" aria-hidden="true" title="Reseña de Google"></i>
-          </div>
-          <p class="testimonial-text" data-i18n="testimonial12Text">Excelente servicio y atención, recomendado 100%, mi RAV4 quedó excelente.</p>
-          <button type="button" class="testimonial-toggle" data-i18n="leerMas">Leer más</button>
-        </article>
-
-        <article class="testimonial-card">
-          <div class="testimonial-header">
-            <div class="testimonial-avatar">KM</div>
-            <div class="testimonial-meta">
-              <h4 class="testimonial-name">Keyz Major</h4>
-              <div class="testimonial-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            </div>
-            <i class="fab fa-google testimonial-google-icon" aria-hidden="true" title="Reseña de Google"></i>
-          </div>
-          <p class="testimonial-text" data-i18n="testimonial13Text">Very fast and dependable! Did a great job and uses ceramic tint which is better than the regular tint! No complaints here!!</p>
-          <button type="button" class="testimonial-toggle" data-i18n="leerMas">Leer más</button>
-        </article>
-
-        <article class="testimonial-card">
-          <div class="testimonial-header">
-            <div class="testimonial-avatar">JY</div>
-            <div class="testimonial-meta">
-              <h4 class="testimonial-name">Jorge Yanez</h4>
-              <div class="testimonial-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            </div>
-            <i class="fab fa-google testimonial-google-icon" aria-hidden="true" title="Reseña de Google"></i>
-          </div>
-          <p class="testimonial-text" data-i18n="testimonial14Text">Excelente servicio, muy amable y muy profesional. De verdad me encantó cómo me dejó el carro, lo recomiendo. Además tiene excelente precio.</p>
-          <button type="button" class="testimonial-toggle" data-i18n="leerMas">Leer más</button>
-        </article>
-
-        <article class="testimonial-card">
-          <div class="testimonial-header">
-            <div class="testimonial-avatar">SC</div>
-            <div class="testimonial-meta">
-              <h4 class="testimonial-name">Stanley Cook</h4>
-              <div class="testimonial-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            </div>
-            <i class="fab fa-google testimonial-google-icon" aria-hidden="true" title="Reseña de Google"></i>
-          </div>
-          <p class="testimonial-text" data-i18n="testimonial15Text">Got it done very fast. Very professional and communicative.</p>
-          <button type="button" class="testimonial-toggle" data-i18n="leerMas">Leer más</button>
-        </article>
-
-        <article class="testimonial-card">
-          <div class="testimonial-header">
-            <div class="testimonial-avatar">HS</div>
-            <div class="testimonial-meta">
-              <h4 class="testimonial-name">Hector Santiago</h4>
-              <div class="testimonial-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            </div>
-            <i class="fab fa-google testimonial-google-icon" aria-hidden="true" title="Reseña de Google"></i>
-          </div>
-          <p class="testimonial-text" data-i18n="testimonial16Text">Berrio Window Tint did an amazing job! The service was professional, friendly, and efficient from start to finish. You can tell they take pride in their work, and the quality of the tint came out excellent. Everything looks clean, even, and professionally installed with no sloppy edges or imperfections. I'm very happy with how my vehicle turned out and would definitely recommend Berrio Window Tint to anyone looking for great service and high-quality work!</p>
-          <button type="button" class="testimonial-toggle" data-i18n="leerMas">Leer más</button>
-        </article>
-
-        <article class="testimonial-card">
-          <div class="testimonial-header">
-            <div class="testimonial-avatar">VC</div>
-            <div class="testimonial-meta">
-              <h4 class="testimonial-name">Virginie Crisalle</h4>
-              <div class="testimonial-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            </div>
-            <i class="fab fa-google testimonial-google-icon" aria-hidden="true" title="Reseña de Google"></i>
-          </div>
-          <p class="testimonial-text" data-i18n="testimonial17Text">Amazing experience, great price, professional job. Will definitely recommend to anyone who needs tinting.</p>
-          <button type="button" class="testimonial-toggle" data-i18n="leerMas">Leer más</button>
-        </article>
-
-        <article class="testimonial-card">
-          <div class="testimonial-header">
-            <div class="testimonial-avatar">EO</div>
-            <div class="testimonial-meta">
-              <h4 class="testimonial-name">Empire OAV LLC</h4>
-              <div class="testimonial-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            </div>
-            <i class="fab fa-google testimonial-google-icon" aria-hidden="true" title="Reseña de Google"></i>
-          </div>
-          <p class="testimonial-text" data-i18n="testimonial18Text">Did an outstanding job, this is my third vehicle and I was very pleased. Has always been professional and works with integrity and I can say one of the best in town.</p>
-          <button type="button" class="testimonial-toggle" data-i18n="leerMas">Leer más</button>
-        </article>
-
-        <article class="testimonial-card">
-          <div class="testimonial-header">
-            <div class="testimonial-avatar">JC</div>
-            <div class="testimonial-meta">
-              <h4 class="testimonial-name">Junghoon Cha</h4>
-              <div class="testimonial-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            </div>
-            <i class="fab fa-google testimonial-google-icon" aria-hidden="true" title="Reseña de Google"></i>
-          </div>
-          <p class="testimonial-text" data-i18n="testimonial19Text">He replaced my sunroof, and had no issues that I brought my own part. He is super flexible and can do lots of other customized work upon request. While waiting, I saw him tint a huge pickup truck and can attest that he is skilled in what he does.</p>
-          <button type="button" class="testimonial-toggle" data-i18n="leerMas">Leer más</button>
-        </article>
-
-        <article class="testimonial-card">
-          <div class="testimonial-header">
-            <div class="testimonial-avatar">PG</div>
-            <div class="testimonial-meta">
-              <h4 class="testimonial-name">Priscilla Gonzalez</h4>
-              <div class="testimonial-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            </div>
-            <i class="fab fa-google testimonial-google-icon" aria-hidden="true" title="Reseña de Google"></i>
-          </div>
-          <p class="testimonial-text" data-i18n="testimonial20Text">Outstanding service! After seeing the fantastic job Mr. Franklin Berrio did on our 2008 Honda Accord, we immediately brought back our 2016 Mitsubishi Outlander for tinting. Fast work, high quality, and great professionalism. Mr. Franklin Berrio is a master of his craft. We highly recommend him!</p>
-          <button type="button" class="testimonial-toggle" data-i18n="leerMas">Leer más</button>
-        </article>
-
-        <article class="testimonial-card">
-          <div class="testimonial-header">
-            <div class="testimonial-avatar">FO</div>
-            <div class="testimonial-meta">
-              <h4 class="testimonial-name">Freddy Otero</h4>
-              <div class="testimonial-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            </div>
-            <i class="fab fa-google testimonial-google-icon" aria-hidden="true" title="Reseña de Google"></i>
-          </div>
-          <p class="testimonial-text" data-i18n="testimonial21Text">Berrio Window Tint is the best in Gainesville. Sharp, clean and professional work, awesome tinting. Mr Franklin is the best in the business of tinting cars. Very satisfied with his work, thanks 👍</p>
-          <button type="button" class="testimonial-toggle" data-i18n="leerMas">Leer más</button>
-        </article>
-
-        <article class="testimonial-card">
-          <div class="testimonial-header">
-            <div class="testimonial-avatar">JR</div>
-            <div class="testimonial-meta">
-              <h4 class="testimonial-name">Jackeline Rodriguez</h4>
-              <div class="testimonial-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            </div>
-            <i class="fab fa-google testimonial-google-icon" aria-hidden="true" title="Reseña de Google"></i>
-          </div>
-          <p class="testimonial-text" data-i18n="testimonial22Text">Franklin es un duro tiñando vidrios. Trabajó en mi Toyota Camry 2026, excelente, dedicado, cuidadoso y limpio. Lo recomiendo al 100%. Muy satisfecha. Franklin is the best when it comes to tinting car windows. He did an excellent job on my Toyota Camry 2026, clean, dedicated, careful. I recommend him 100%, number one. Very pleasant person.</p>
-          <button type="button" class="testimonial-toggle" data-i18n="leerMas">Leer más</button>
-        </article>
-
-        <article class="testimonial-card">
-          <div class="testimonial-header">
-            <div class="testimonial-avatar">MT</div>
-            <div class="testimonial-meta">
-              <h4 class="testimonial-name">Michelle Torres</h4>
-              <div class="testimonial-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            </div>
-            <i class="fab fa-google testimonial-google-icon" aria-hidden="true" title="Reseña de Google"></i>
-          </div>
-          <p class="testimonial-text" data-i18n="testimonial23Text">Son los mejores me encantó como luce mi carrito los recomiendo 💯 y los precios súper económicos ¡Muchas Gracias!</p>
-          <button type="button" class="testimonial-toggle" data-i18n="leerMas">Leer más</button>
-        </article>
-
-        <article class="testimonial-card">
-          <div class="testimonial-header">
-            <div class="testimonial-avatar">ML</div>
-            <div class="testimonial-meta">
-              <h4 class="testimonial-name">Miles Legg</h4>
-              <div class="testimonial-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            </div>
-            <i class="fab fa-google testimonial-google-icon" aria-hidden="true" title="Reseña de Google"></i>
-          </div>
-          <p class="testimonial-text" data-i18n="testimonial24Text">Was quick, communication was on point, and very kind. 10/10 would recommend.</p>
-          <button type="button" class="testimonial-toggle" data-i18n="leerMas">Leer más</button>
-        </article>
-      </div>
-
-      <div class="testimonials-controls">
-        <button type="button" class="t-prev" aria-label="Reseñas anteriores"><i class="fas fa-chevron-left"></i></button>
-        <button type="button" class="t-next" aria-label="Reseñas siguientes"><i class="fas fa-chevron-right"></i></button>
-      </div>
-    </div>
-
-  </div>
-</section>
-
 <!-- Galería -->
-    <section class="media-section" id="galeria">
-      <div class="media-head">
-        <span class="media-kicker"><i class="fas fa-images"></i> <span data-i18n="gallerytitle">Galería</span> &amp; Videos</span>
-        <h1 class="videos-title" data-i18n="videosTitle">Nuestro Trabajo en Acción</h1>
-        <p class="media-sub" data-i18n="videosSubtitle">Mira cómo transformamos vehículos con nuestro servicio profesional</p>
-      </div>
-
-      <div class="media-grid">
-        <!-- Fotos: una a la vez, con miniaturas para navegar -->
-        <div class="media-panel gallery-panel">
-          <div class="gallery-viewport">
-            <div class="galleryimg">
-              <div class="gallery-slide"><img src="img/carro1.jpeg" alt="carro1" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/carro1.1.jpeg" alt="carro1.1" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/carro1.2.jpeg" alt="carro1.2" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/carro1.3.jpeg" alt="carro1.3" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/carro2.jpeg" alt="carro2" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/carro2.1.jpeg" alt="carro2.1" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/carro3.jpeg" alt="carro3" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/carro3.1.jpeg" alt="carro3.1" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/carro3.2.jpeg" alt="carro3.2" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/carro3.3.jpeg" alt="carro3.3" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/carro4.jpeg" alt="carro4" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/carro4.1.jpeg" alt="carro4.1" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/carro4.2.jpeg" alt="carro4.2" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/carro4.3.jpeg" alt="carro4.3" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/carro5.png" alt="carro5" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/carro5.1.jpeg" alt="carro5.1" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/carro5.2.png" alt="carro5.2" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/carro5.3.jpeg" alt="carro5.3" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/carro5.4.jpeg" alt="carro5.4" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/carro6.jpeg" alt="carro6" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/carro6.1.jpeg" alt="carro6.1" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/carro6.2.jpeg" alt="carro6.2" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/carro6.3.jpeg" alt="carro6.3" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/carro6.4.jpeg" alt="carro6.4" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/carro7.jpeg" alt="carro7" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/carro7.1.jpeg" alt="carro7.1" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/carro8.jpeg" alt="carro8" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/carro10.jpeg" alt="carro10" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/carro10.1.jpeg" alt="carro10.1" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/carro10.2.jpeg" alt="carro10.2" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/car11.jpeg" alt="car11" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/car11.1.jpeg" alt="car11.1" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/car11.2.jpeg" alt="car11.2" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/Imgnueva1.jpeg" alt="Imgnueva1" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/Imgnueva2.jpeg" alt="Imgnueva2" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/Imgnueva2.1.jpeg" alt="Imgnueva2.1" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/Imgnueva2.2.jpeg" alt="Imgnueva2.2" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/car13.jpeg" alt="car13" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/car14.jpeg" alt="car14" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/car15.jpeg" alt="car15" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/car16.jpeg" alt="car16" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/car16.1.jpeg" alt="car16.1" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/car17.jpeg" alt="car17" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/car17.1.jpeg" alt="car17.1" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/car18.jpeg" alt="car18" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/car19.jpeg" alt="car19" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/car20.jpeg" alt="car20" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/car21.jpeg" alt="car21" loading="lazy"></div>
-              <div class="gallery-slide"><img src="img/car22.jpeg" alt="car22" loading="lazy"></div>
-            </div>
-          </div>
-          <button type="button" class="prev" aria-label="Foto anterior"><i class="fas fa-chevron-left"></i></button>
-          <button type="button" class="next" aria-label="Foto siguiente"><i class="fas fa-chevron-right"></i></button>
-          <div class="gallery-thumbs">
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 1"><img src="img/carro1.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 2"><img src="img/carro1.1.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 3"><img src="img/carro1.2.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 4"><img src="img/carro1.3.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 5"><img src="img/carro2.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 6"><img src="img/carro2.1.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 7"><img src="img/carro3.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 8"><img src="img/carro3.1.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 9"><img src="img/carro3.2.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 10"><img src="img/carro3.3.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 11"><img src="img/carro4.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 12"><img src="img/carro4.1.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 13"><img src="img/carro4.2.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 14"><img src="img/carro4.3.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 15"><img src="img/carro5.png" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 16"><img src="img/carro5.1.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 17"><img src="img/carro5.2.png" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 18"><img src="img/carro5.3.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 19"><img src="img/carro5.4.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 20"><img src="img/carro6.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 21"><img src="img/carro6.1.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 22"><img src="img/carro6.2.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 23"><img src="img/carro6.3.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 24"><img src="img/carro6.4.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 25"><img src="img/carro7.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 26"><img src="img/carro7.1.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 27"><img src="img/carro8.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 28"><img src="img/carro10.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 29"><img src="img/carro10.1.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 30"><img src="img/carro10.2.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 31"><img src="img/car11.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 32"><img src="img/car11.1.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 33"><img src="img/car11.2.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 34"><img src="img/Imgnueva1.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 35"><img src="img/Imgnueva2.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 36"><img src="img/Imgnueva2.1.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 37"><img src="img/Imgnueva2.2.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 38"><img src="img/car13.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 39"><img src="img/car14.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 40"><img src="img/car15.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 41"><img src="img/car16.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 42"><img src="img/car16.1.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 43"><img src="img/car17.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 44"><img src="img/car17.1.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 45"><img src="img/car18.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 46"><img src="img/car19.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 47"><img src="img/car20.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 48"><img src="img/car21.jpeg" alt="" loading="lazy"></button>
-            <button type="button" class="gallery-thumb" aria-label="Ver foto 49"><img src="img/car22.jpeg" alt="" loading="lazy"></button>
-          </div>
-        </div>
-
-        <!-- Videos: cuadro vertical, uno a la vez -->
-        <div class="media-panel video-panel" id="videos">
-          <div class="video-viewport">
-            <div class="videogalleryimg">
-              <div class="videogroup">
-                <div class="video-wrapper is-cropped" style="--crop-top:0.289;--crop-h:0.422;aspect-ratio:576/432" aria-label="Video: transformación de vehículo con polarizado">
-                  <video muted playsinline preload="none" data-start="0.5">
-                    <source data-src="img/video1.mp4" type="video/mp4">
-                    Tu navegador no soporta video HTML5
-                  </video>
-                  <div class="video-tap-icon"><i class="fas fa-play"></i></div>
-                </div>
-              </div>
-              <div class="videogroup">
-                <div class="video-wrapper" aria-label="Video: instalación profesional de tinte">
-                  <video muted playsinline preload="none" data-start="0.5">
-                    <source data-src="img/video2.mp4" type="video/mp4">
-                    Tu navegador no soporta video HTML5
-                  </video>
-                  <div class="video-tap-icon"><i class="fas fa-play"></i></div>
-                </div>
-              </div>
-              <div class="videogroup">
-                <div class="video-wrapper" aria-label="Video: detalle del proceso de polarizado">
-                  <video muted playsinline preload="none" data-start="0.5">
-                    <source data-src="img/video3.mp4" type="video/mp4">
-                    Tu navegador no soporta video HTML5
-                  </video>
-                  <div class="video-tap-icon"><i class="fas fa-play"></i></div>
-                </div>
-              </div>
-              <div class="videogroup">
-                <div class="video-wrapper" aria-label="Video: acabado profesional en vehículo">
-                  <video muted playsinline preload="none" data-start="1">
-                    <source data-src="img/video4.mp4" type="video/mp4">
-                    Tu navegador no soporta video HTML5
-                  </video>
-                  <div class="video-tap-icon"><i class="fas fa-play"></i></div>
-                </div>
-              </div>
-              <div class="videogroup">
-                <div class="video-wrapper" aria-label="Video: cliente satisfecho con el resultado">
-                  <video muted playsinline preload="none" data-start="1">
-                    <source data-src="img/video5.mp4" type="video/mp4">
-                    Tu navegador no soporta video HTML5
-                  </video>
-                  <div class="video-tap-icon"><i class="fas fa-play"></i></div>
-                </div>
-              </div>
-              <div class="videogroup">
-                <div class="video-wrapper" aria-label="Video: instalación de polarizado automotriz">
-                  <video muted playsinline preload="none">
-                    <source data-src="img/video6.mp4" type="video/mp4">
-                    Tu navegador no soporta video HTML5
-                  </video>
-                  <div class="video-tap-icon"><i class="fas fa-play"></i></div>
-                </div>
-              </div>
-              <div class="videogroup">
-                <div class="video-wrapper" aria-label="Video: proceso de tintado profesional">
-                  <video muted playsinline preload="none" data-start="0.5">
-                    <source data-src="img/video7.mp4" type="video/mp4">
-                    Tu navegador no soporta video HTML5
-                  </video>
-                  <div class="video-tap-icon"><i class="fas fa-play"></i></div>
-                </div>
-              </div>
-              <div class="videogroup">
-                <div class="video-wrapper" aria-label="Video: resultado final del polarizado">
-                  <video muted playsinline preload="none">
-                    <source data-src="img/video8.mp4" type="video/mp4">
-                    Tu navegador no soporta video HTML5
-                  </video>
-                  <div class="video-tap-icon"><i class="fas fa-play"></i></div>
-                </div>
-              </div>
-              <div class="videogroup">
-                <div class="video-wrapper" aria-label="Video: instalación de película de protección">
-                  <video muted playsinline preload="none">
-                    <source data-src="img/video9.mp4" type="video/mp4">
-                    Tu navegador no soporta video HTML5
-                  </video>
-                  <div class="video-tap-icon"><i class="fas fa-play"></i></div>
-                </div>
-              </div>
-              <div class="videogroup">
-                <div class="video-wrapper" aria-label="Video: trabajo de tintado en detalle">
-                  <video muted playsinline preload="none">
-                    <source data-src="img/video10.mp4" type="video/mp4">
-                    Tu navegador no soporta video HTML5
-                  </video>
-                  <div class="video-tap-icon"><i class="fas fa-play"></i></div>
-                </div>
-              </div>
-              <div class="videogroup">
-                <div class="video-wrapper" aria-label="Video: vehículo terminado con polarizado">
-                  <video muted playsinline preload="none">
-                    <source data-src="img/video11.mp4" type="video/mp4">
-                    Tu navegador no soporta video HTML5
-                  </video>
-                  <div class="video-tap-icon"><i class="fas fa-play"></i></div>
-                </div>
-              </div>
-              <div class="videogroup">
-                <div class="video-wrapper" aria-label="Video: trabajo de polarizado en vehículo">
-                  <video muted playsinline preload="none">
-                    <source data-src="img/video13.mp4" type="video/mp4">
-                    Tu navegador no soporta video HTML5
-                  </video>
-                  <div class="video-tap-icon"><i class="fas fa-play"></i></div>
-                </div>
-              </div>
-              <div class="videogroup">
-                <div class="video-wrapper" aria-label="Video: instalación profesional de polarizado">
-                  <video muted playsinline preload="none" data-start="0.5">
-                    <source data-src="img/video14.mp4" type="video/mp4">
-                    Tu navegador no soporta video HTML5
-                  </video>
-                  <div class="video-tap-icon"><i class="fas fa-play"></i></div>
-                </div>
-              </div>
-              <div class="videogroup">
-                <div class="video-wrapper" aria-label="Video: detalle del proceso de tintado">
-                  <video muted playsinline preload="none">
-                    <source data-src="img/video15.mp4" type="video/mp4">
-                    Tu navegador no soporta video HTML5
-                  </video>
-                  <div class="video-tap-icon"><i class="fas fa-play"></i></div>
-                </div>
-              </div>
-              <div class="videogroup">
-                <div class="video-wrapper" aria-label="Video: acabado profesional del vehículo">
-                  <video muted playsinline preload="none">
-                    <source data-src="img/video16.mp4" type="video/mp4">
-                    Tu navegador no soporta video HTML5
-                  </video>
-                  <div class="video-tap-icon"><i class="fas fa-play"></i></div>
-                </div>
-              </div>
-              <div class="videogroup">
-                <div class="video-wrapper" aria-label="Video: cliente satisfecho con el resultado">
-                  <video muted playsinline preload="none">
-                    <source data-src="img/video17.mp4" type="video/mp4">
-                    Tu navegador no soporta video HTML5
-                  </video>
-                  <div class="video-tap-icon"><i class="fas fa-play"></i></div>
-                </div>
-              </div>
-              <div class="videogroup">
-                <div class="video-wrapper" aria-label="Video: resultado final del polarizado">
-                  <video muted playsinline preload="none">
-                    <source data-src="img/video18.mp4" type="video/mp4">
-                    Tu navegador no soporta video HTML5
-                  </video>
-                  <div class="video-tap-icon"><i class="fas fa-play"></i></div>
-                </div>
-              </div>
-              <div class="videogroup">
-                <div class="video-wrapper" aria-label="Video: trabajo de polarizado en vehículo">
-                  <video muted playsinline preload="none">
-                    <source data-src="img/Vidnuevo1.mp4" type="video/mp4">
-                    Tu navegador no soporta video HTML5
-                  </video>
-                  <div class="video-tap-icon"><i class="fas fa-play"></i></div>
-                </div>
-              </div>
-              <div class="videogroup">
-                <div class="video-wrapper" aria-label="Video: instalación profesional de polarizado">
-                  <video muted playsinline preload="none">
-                    <source data-src="img/Vidnuevo1.1.mp4" type="video/mp4">
-                    Tu navegador no soporta video HTML5
-                  </video>
-                  <div class="video-tap-icon"><i class="fas fa-play"></i></div>
-                </div>
-              </div>
-              <div class="videogroup">
-                <div class="video-wrapper" aria-label="Video: detalle del proceso de tintado">
-                  <video muted playsinline preload="none" data-start="1">
-                    <source data-src="img/Vidnuevo2.mp4" type="video/mp4">
-                    Tu navegador no soporta video HTML5
-                  </video>
-                  <div class="video-tap-icon"><i class="fas fa-play"></i></div>
-                </div>
-              </div>
-              <div class="videogroup">
-                <div class="video-wrapper" aria-label="Video: acabado profesional del vehículo">
-                  <video muted playsinline preload="none" data-start="0.5">
-                    <source data-src="img/Vidnuevo3.mp4" type="video/mp4">
-                    Tu navegador no soporta video HTML5
-                  </video>
-                  <div class="video-tap-icon"><i class="fas fa-play"></i></div>
-                </div>
-              </div>
-              <div class="videogroup">
-                <div class="video-wrapper" aria-label="Video: cliente satisfecho con el resultado">
-                  <video muted playsinline preload="none">
-                    <source data-src="img/Vidnuevo4.mp4" type="video/mp4">
-                    Tu navegador no soporta video HTML5
-                  </video>
-                  <div class="video-tap-icon"><i class="fas fa-play"></i></div>
-                </div>
-              </div>
-              <div class="videogroup">
-                <div class="video-wrapper" aria-label="Video: trabajo reciente de polarizado">
-                  <video muted playsinline preload="none" data-start="0.5">
-                    <source data-src="img/Videonuevo1.mp4" type="video/mp4">
-                    Tu navegador no soporta video HTML5
-                  </video>
-                  <div class="video-tap-icon"><i class="fas fa-play"></i></div>
-                </div>
-              </div>
-              <div class="videogroup">
-                <div class="video-wrapper" aria-label="Video: trabajo reciente de polarizado">
-                  <video muted playsinline preload="none">
-                    <source data-src="img/Video19.mp4" type="video/mp4">
-                    Tu navegador no soporta video HTML5
-                  </video>
-                  <div class="video-tap-icon"><i class="fas fa-play"></i></div>
-                </div>
-              </div>
-              <div class="videogroup">
-                <div class="video-wrapper" aria-label="Video: trabajo reciente de polarizado">
-                  <video muted playsinline preload="none">
-                    <source data-src="img/Video20.mp4" type="video/mp4">
-                    Tu navegador no soporta video HTML5
-                  </video>
-                  <div class="video-tap-icon"><i class="fas fa-play"></i></div>
-                </div>
-              </div>
-              <div class="videogroup">
-                <div class="video-wrapper" aria-label="Video: trabajo reciente de polarizado">
-                  <video muted playsinline preload="none">
-                    <source data-src="img/Video21.mp4" type="video/mp4">
-                    Tu navegador no soporta video HTML5
-                  </video>
-                  <div class="video-tap-icon"><i class="fas fa-play"></i></div>
-                </div>
-              </div>
-              <div class="videogroup">
-                <div class="video-wrapper" aria-label="Video: trabajo reciente de polarizado">
-                  <video muted playsinline preload="none">
-                    <source data-src="img/Video22.mp4" type="video/mp4">
-                    Tu navegador no soporta video HTML5
-                  </video>
-                  <div class="video-tap-icon"><i class="fas fa-play"></i></div>
-                </div>
-              </div>
-              <div class="videogroup">
-                <div class="video-wrapper" aria-label="Video: trabajo reciente de polarizado">
-                  <video muted playsinline preload="none">
-                    <source data-src="img/Video23.mp4" type="video/mp4">
-                    Tu navegador no soporta video HTML5
-                  </video>
-                  <div class="video-tap-icon"><i class="fas fa-play"></i></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <button type="button" class="video-prev" aria-label="Video anterior"><i class="fas fa-chevron-left"></i></button>
-          <button type="button" class="video-next" aria-label="Video siguiente"><i class="fas fa-chevron-right"></i></button>
-          <div class="video-progress"><span></span></div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- Servicios + Ubicación -->
-    <section class="services" id="servicios">
-      <div class="services-layout">
-        <div class="services-col">
-          <h1 data-i18n="servicestitle">Servicios</h1>
-          <p class="section-sub" data-i18n="servicesdesc">Soluciones profesionales de polarizado para cada necesidad</p>
-          <div class="services-carousel">
-            <button type="button" class="svc-prev" aria-label="Servicio anterior"><i class="fas fa-chevron-left"></i></button>
-            <div class="services-viewport">
-              <div class="services-container">
-                <article class="scard">
-                  <div class="icon"><i class="fas fa-car"></i></div>
-                  <h4 class="card-title" data-i18n="serviceAuto">Tintado Automotriz</h4>
-                  <ul>
-                    <li data-i18n="auto1">Bloquea rayos UV y protege la tapicería.</li>
-                    <li data-i18n="auto2">Reduce el calor interior y ahorra combustible.</li>
-                    <li data-i18n="auto3">Mayor privacidad y seguridad en el vehículo.</li>
-                  </ul>
-                  <div class="card-buttons">
-                    <a href="#cita" class="btn schedule" data-i18n="cotizar">Solicita Tu Cotización Aquí</a>
-                    <a href="#numberphone" class="appoint btn contact" data-i18n="schedule">Agenda Tu Cita</a>
-                  </div>
-                </article>
-                <article class="scard">
-                  <div class="icon"><i class="fas fa-home"></i></div>
-                  <h4 class="card-title" data-i18n="serviceRes">Tintado Residencial</h4>
-                  <ul>
-                    <li data-i18n="res1">Disminuye el consumo de energía en casa.</li>
-                    <li data-i18n="res2">Protege muebles y pisos de la decoloración.</li>
-                    <li data-i18n="res3">Refuerza la seguridad y brinda privacidad.</li>
-                  </ul>
-                  <div class="card-buttons">
-                    <a href="#cita" class="btn schedule" data-i18n="cotizar">Solicita Tu Cotización Aquí</a>
-                    <a href="#numberphone" class="appoint btn contact" data-i18n="schedule">Agenda Tu Cita</a>
-                  </div>
-                </article>
-                <article class="scard">
-                  <div class="icon"><i class="fas fa-building"></i></div>
-                  <h4 class="card-title" data-i18n="serviceCom">Tintado Comercial</h4>
-                  <ul>
-                    <li data-i18n="com1">Mejora la eficiencia energética en oficinas.</li>
-                    <li data-i18n="com2">Protege equipos y mobiliario.</li>
-                    <li data-i18n="com3">Privacidad y estética profesional.</li>
-                  </ul>
-                  <div class="card-buttons">
-                    <a href="#cita" class="btn schedule" data-i18n="cotizar">Solicita Tu Cotización Aquí</a>
-                    <a href="#numberphone" class="appoint btn contact" data-i18n="schedule">Agenda Tu Cita</a>
-                  </div>
-                </article>
-              </div>
-            </div>
-            <button type="button" class="svc-next" aria-label="Servicio siguiente"><i class="fas fa-chevron-right"></i></button>
-          </div>
-          <div class="services-dots" role="tablist"></div>
-        </div>
-
-        <div class="location-col" id="ubicacion">
-          <h1 data-i18n="locationTitle">Visítanos</h1>
-          <p class="section-sub" data-i18n="locationDesc">Encuéntranos en Gainesville, Florida</p>
-          <div class="location-container">
-            <div class="location-map">
-              <iframe
-                src="https://www.google.com/maps?q=2625+N+Main+St,+Gainesville,+FL+32609&output=embed"
-                title="Mapa de Berrío Window Tint"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                allowfullscreen></iframe>
-            </div>
-            <div class="location-card">
-              <div class="location-info">
-                <div class="location-pin"><i class="fas fa-map-marker-alt"></i></div>
-                <div>
-                  <h3>Berrío Window Tint</h3>
-                  <p class="location-address">2625 N Main St, Gainesville, FL 32609</p>
-                  <p class="location-phone"><i class="fas fa-phone"></i> (352) 214-4948</p>
-                </div>
-              </div>
-              <div class="location-buttons">
-                <a href="https://www.google.com/maps/dir/?api=1&destination=2625+N+Main+St,+Gainesville,+FL+32609" target="_blank" rel="noopener noreferrer" class="btn schedule">
-                  <i class="fas fa-directions"></i> <span data-i18n="getDirections">Cómo llegar</span>
-                </a>
-                <a href="https://maps.google.com/?q=2625+N+Main+St,+Gainesville,+FL+32609" target="_blank" rel="noopener noreferrer" class="btn contact">
-                  <i class="fab fa-google"></i> <span data-i18n="openMaps">Abrir en Google Maps</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-<!-- Formulario -->
-<section class="form-section" id="cita">
-  <h1 data-i18n="formtitle">Solicita un presupuesto</h1>
-  <p data-i18n="formdesc">
-    Rellena el formulario de abajo y te devolveremos un presupuesto personalizado para tus necesidades.
-  </p>
-
-  <form class="quote-form">
-    <!-- Tipo de cita -->
-      <legend data-i18n="tipoCita">Tipo de cotización</legend>
-      <select id="tipo-cita" name="tipo-cita" required>
-        <option value="" data-i18n="selectOption">Selecciona una opción</option>
-        <option value="Automotriz" data-i18n="optAuto">Tintado de ventanas automotrices</option>
-        <option value="Remoción" data-i18n="optElim">Remoción de tinte</option>
-        <option value="Proteccion" data-i18n="optProt">Película de protección de pintura</option>
-        <option value="Residencial" data-i18n="optRes">Película para ventanas residenciales</option>
-        <option value="Comercial" data-i18n="optCom">Película comercial para ventanas</option>
-      </select>
-
-    <!-- Datos personales -->
-
-      <legend data-i18n="personalInfo">Datos personales</legend>
-      <label for="nombre" data-i18n="nombre">Nombre</label>
-      <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" data-i18n-placeholder="nombrePH" required>
-
-      <label for="apellido" data-i18n="apellido">Apellido</label>
-      <input type="text" id="apellido" name="apellido" placeholder="Tu apellido" data-i18n-placeholder="apellidoPH" required>
-
-      <label for="email" data-i18n="email">Correo electrónico</label>
-      <input type="email" id="email" name="email" placeholder="ejemplo@correo.com" data-i18n-placeholder="emailPH" required>
-
-      <label for="telefono" data-i18n="telefono">Teléfono</label>
-      <input type="tel" id="telefono" name="telefono" placeholder="Tu número de contacto" data-i18n-placeholder="telefonoPH" required>
-
-    <!-- Información del vehículo -->
-      <legend data-i18n="vehInfo">Información del vehículo</legend>
-      <label for="anio" data-i18n="anio">Año del vehículo</label>
-      <select id="anio" name="anio" required>
-        <option value="" data-i18n="selectYear">Selecciona el año</option>
-        <option value="2026">2026</option>
-        <option value="2025">2025</option>
-        <option value="2024">2024</option>
-        <option value="2023">2023</option>
-        <option value="2022">2022</option>
-        <option value="2021">2021</option>
-        <option value="2020">2020</option>
-        <option value="2019">2019</option>
-        <option value="2018">2018</option>
-        <option value="2017">2017</option>
-        <option value="2016">2016</option>
-        <option value="2015">2015</option>
-        <option value="2014">2014</option>
-        <option value="2013">2013</option>
-        <option value="2012">2012</option>
-        <option value="2011">2011</option>
-        <option value="2010">2010</option>
-        <option value="2009">2009</option>
-        <option value="2009">2009</option>
-        <option value="2008">2008</option>
-        <option value="2007">2007</option>
-        <option value="2006">2006</option>
-        <option value="2005">2005</option>
-        <option value="2004">2004</option>
-        <option value="2003">2003</option>
-        <option value="2002">2002</option>
-        <option value="2001">2001</option>
-        <option value="2000">2000</option>
-      </select>
-
-
-      <label for="marca" data-i18n="marca">Marca del vehículo</label>
-      <input type="text" id="marca" name="marca" placeholder="Ejemplo: BMW" required data-i18n-placeholder="marcaPH">
-
-      <label for="modelo" data-i18n="modelo">Modelo del vehículo</label>
-      <input type="text" id="modelo" name="modelo" placeholder="Ejemplo: M3" required data-i18n-placeholder="modeloPH">
-
-
-    <!-- Tipo de servicio -->
-      <legend data-i18n="ventanasTitle">Tipo de servicio</legend>
-      <div class="checkbox-group">
-        <label><input type="checkbox" name="servicios" value="Remocion-sin-parabrisas"> <span data-i18n="ventElimSin">Remoción sin parabrisas</span></label>
-        <label><input type="checkbox" name="servicios" value="Remocion-con-parabrisas"> <span data-i18n="ventElimCon">Remoción con parabrisas</span></label>
-        <label><input type="checkbox" name="servicios" value="Instalacion-completa-sin-parabrisas"> <span data-i18n="ventCompSin">Instalación completa sin parabrisas</span></label>
-        <label><input type="checkbox" name="servicios" value="Instalacion-completa-con-parabrisas"> <span data-i18n="ventCompCon">Instalación completa con parabrisas</span></label>
-        <label><input type="checkbox" name="servicios" value="Ventanas-delanteras"> <span data-i18n="ventDelanteras">Ventanas delanteras (2 puertas frontales)</span></label>
-        <label><input type="checkbox" name="servicios" value="Ventanas-traseras"> <span data-i18n="ventTrLaterales">Ventanas traseras (2 puertas traseras)</span></label>
-        <label><input type="checkbox" name="servicios" value="Cuatro-ventanas"> <span data-i18n="ventCuatro">Cuatro ventanas de puertas (delanteras + traseras)</span></label>
-        <label><input type="checkbox" name="servicios" value="Parabrisas"> <span data-i18n="ventParabrisas">Solo parabrisas</span></label>
-        <label><input type="checkbox" name="servicios" value="Trasera"> <span data-i18n="ventTrasera">Solo ventana trasera</span></label>
-        <label><input type="checkbox" name="servicios" value="Techo"> <span data-i18n="ventTecho">Techo solar</span></label>
-        <label><input type="checkbox" name="servicios" value="Techo-panoramico"> <span data-i18n="ventTechoPan">Techo solar panorámico</span></label>
-        <label><input type="checkbox" name="servicios" value="Una"> <span data-i18n="ventUna">Solo una ventana</span></label>
-        <label><input type="checkbox" name="servicios" value="Sunstrip"> <span data-i18n="ventSunstrip">Sunstrip (cejas, tira de parabrisas)</span></label>
-      </div>
-
-    <!-- Tipo y porcentaje de lámina -->
-      <legend data-i18n="tipoLaminaTitle">Tipo y porcentaje de lámina</legend>
-      <p class="tint-note" data-i18n="tipoLaminaNote">El porcentaje indica cuánta luz pasa a través del vidrio (VLT). Menor porcentaje = mayor oscuridad.</p>
-
-      <p class="tint-sublabel" data-i18n="tipoLaminaLabel">Tecnología de lámina</p>
-      <div class="tint-type-grid">
-        <label class="tint-type-card">
-          <input type="radio" name="tipo-lamina" value="Ceramico">
-          <div class="tint-type-inner">
-            <i class="fas fa-gem"></i>
-            <strong data-i18n="ceramicoTitle">Cerámico</strong>
-            <small data-i18n="ceramicoDesc">Máximo rechazo de calor y UV. Sin interferencia de señal.</small>
-          </div>
-        </label>
-        <label class="tint-type-card">
-          <input type="radio" name="tipo-lamina" value="Nanocarbon">
-          <div class="tint-type-inner">
-            <i class="fas fa-atom"></i>
-            <strong data-i18n="nanocarbonTitle">Nanocarbon</strong>
-            <small data-i18n="nanocarbonDesc">Excelente durabilidad y tonos profundos de alta calidad.</small>
-          </div>
-        </label>
-      </div>
-
-      <p class="tint-sublabel" data-i18n="porcentajeLabel">Nivel de oscuridad (% VLT)</p>
-      <div class="tint-percent-grid">
-        <label class="tint-percent-card">
-          <input type="radio" name="porcentaje" value="5%">
-          <div class="tint-swatch tint-swatch--5"></div>
-          <span class="tint-pct">5%</span>
-          <span class="tint-desc" data-i18n="pct5">Muy oscuro</span>
-        </label>
-        <label class="tint-percent-card">
-          <input type="radio" name="porcentaje" value="15%">
-          <div class="tint-swatch tint-swatch--15"></div>
-          <span class="tint-pct">15%</span>
-          <span class="tint-desc" data-i18n="pct15">Oscuro</span>
-        </label>
-        <label class="tint-percent-card">
-          <input type="radio" name="porcentaje" value="20%">
-          <div class="tint-swatch tint-swatch--20"></div>
-          <span class="tint-pct">20%</span>
-          <span class="tint-desc" data-i18n="pct20">Semi-oscuro</span>
-        </label>
-        <label class="tint-percent-card">
-          <input type="radio" name="porcentaje" value="30%">
-          <div class="tint-swatch tint-swatch--30"></div>
-          <span class="tint-pct">30%</span>
-          <span class="tint-desc" data-i18n="pct30">Medio</span>
-        </label>
-        <label class="tint-percent-card">
-          <input type="radio" name="porcentaje" value="35%">
-          <div class="tint-swatch tint-swatch--35"></div>
-          <span class="tint-pct">35%</span>
-          <span class="tint-desc" data-i18n="pct35">Moderado</span>
-        </label>
-        <label class="tint-percent-card">
-          <input type="radio" name="porcentaje" value="50%">
-          <div class="tint-swatch tint-swatch--50"></div>
-          <span class="tint-pct">50%</span>
-          <span class="tint-desc" data-i18n="pct50">Claro</span>
-        </label>
-      </div>
-
-    <!-- Método de contacto preferido -->
-      <legend data-i18n="contactPref">Método de contacto preferido *</legend>
-      <div class="radio-group">
-        <label><input type="radio" name="contacto" value="texto" required> <span data-i18n="contactText">Mensaje de texto</span></label>
-        <label><input type="radio" name="contacto" value="llamada"> <span data-i18n="contactCall">Llamada telefónica</span></label>
-        <label><input type="radio" name="contacto" value="email"> <span data-i18n="contactEmail">Correo electrónico</span></label>
-      </div>
-
-    <!-- Notas adicionales -->
-      <legend data-i18n="notesTitle">Notas adicionales</legend>
-      <textarea id="notas" name="notas" rows="4" data-i18n-placeholder="notasPH" placeholder="¿Algún requisito o pregunta especial?"></textarea>
-
-    <!-- Aceptación de términos -->
-    <div class="consent">
-      <input type="checkbox" id="consentimiento">
-      <label for="consentimiento" data-i18n="terms">
-        Acepto los <a href="#" target="_blank" rel="noopener noreferrer">Términos de Servicio</a> y la <a href="#" target="_blank" rel="noopener noreferrer">Política de Privacidad</a>.
-        Consiento recibir comunicaciones respecto a mi solicitud.
-      </label>
+<section class="gallery" id="galeria">
+  <div class="container">
+    <h2 class="h-display" data-i18n="galTitle">Salidos de nuestro taller</h2>
+    <div class="g-filters" role="tablist" aria-label="Filtrar galería">
+      <button type="button" role="tab" aria-selected="true" data-filter="all" data-i18n="galAll">Todos</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="sedan" data-i18n="galSedan">Sedanes</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="suv" data-i18n="galSuv">SUVs</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="truck" data-i18n="galTruck">Camionetas</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="ba" data-i18n="galBa">Antes y después</button>
     </div>
 
+    <div class="g-grid" id="g-grid">
+      <figure class="g-item g-big" data-cat="sedan"><button type="button" class="g-open" aria-label="Ampliar foto: Nissan Z polarizado por Berrio Window Tint"><img src="img/car21.jpeg" alt="Nissan Z polarizado por Berrio Window Tint" loading="lazy" width="1200" height="1600"></button><figcaption>Nissan Z</figcaption></figure>
+      <figure class="g-item g-tall" data-cat="suv"><button type="button" class="g-open" aria-label="Ampliar foto: GMC Yukon Denali polarizado por Berrio Window Tint"><img src="img/car14.jpeg" alt="GMC Yukon Denali polarizado por Berrio Window Tint" loading="lazy" width="1200" height="1600"></button><figcaption>GMC Yukon Denali</figcaption></figure>
+      <figure class="g-item g-tall" data-cat="truck"><button type="button" class="g-open" aria-label="Ampliar foto: GMC Sierra polarizado por Berrio Window Tint"><img src="img/car17.jpeg" alt="GMC Sierra polarizado por Berrio Window Tint" loading="lazy" width="1200" height="1600"></button><figcaption>GMC Sierra</figcaption></figure>
+      <figure class="g-item" data-cat="suv"><button type="button" class="g-open" aria-label="Ampliar foto: Ford Bronco Raptor polarizado por Berrio Window Tint"><img src="img/carro6.4.jpeg" alt="Ford Bronco Raptor polarizado por Berrio Window Tint" loading="lazy" width="1600" height="1200"></button><figcaption>Ford Bronco Raptor</figcaption></figure>
+      <figure class="g-item g-tall" data-cat="sedan"><button type="button" class="g-open" aria-label="Ampliar foto: Kia Optima polarizado por Berrio Window Tint"><img src="img/Imgnueva2.jpeg" alt="Kia Optima polarizado por Berrio Window Tint" loading="lazy" width="1200" height="1600"></button><figcaption>Kia Optima</figcaption></figure>
+      <figure class="g-item g-tall" data-cat="suv"><button type="button" class="g-open" aria-label="Ampliar foto: Ford Explorer polarizado por Berrio Window Tint"><img src="img/car15.jpeg" alt="Ford Explorer polarizado por Berrio Window Tint" loading="lazy" width="900" height="1600"></button><figcaption>Ford Explorer</figcaption></figure>
+      <figure class="g-item g-tall" data-cat="sedan"><button type="button" class="g-open" aria-label="Ampliar foto: Toyota Corolla polarizado por Berrio Window Tint"><img src="img/car20.jpeg" alt="Toyota Corolla polarizado por Berrio Window Tint" loading="lazy" width="1200" height="1600"></button><figcaption>Toyota Corolla</figcaption></figure>
+      <figure class="g-item g-tall" data-cat="suv"><button type="button" class="g-open" aria-label="Ampliar foto: Ford Bronco polarizado por Berrio Window Tint"><img src="img/car18.jpeg" alt="Ford Bronco polarizado por Berrio Window Tint" loading="lazy" width="1200" height="1600"></button><figcaption>Ford Bronco</figcaption></figure>
+      <figure class="g-item g-tall" data-cat="truck"><button type="button" class="g-open" aria-label="Ampliar foto: RAM 2500 polarizado por Berrio Window Tint"><img src="img/Imgnueva1.jpeg" alt="RAM 2500 polarizado por Berrio Window Tint" loading="lazy" width="1200" height="1600"></button><figcaption>RAM 2500</figcaption></figure>
+      <figure class="g-item" data-cat="sedan"><button type="button" class="g-open" aria-label="Ampliar foto: Ford Mustang polarizado por Berrio Window Tint"><img src="img/car22.jpeg" alt="Ford Mustang polarizado por Berrio Window Tint" loading="lazy" width="1600" height="1200"></button><figcaption>Ford Mustang</figcaption></figure>
+      <figure class="g-item g-tall" data-cat="sedan" data-ba="before"><button type="button" class="g-open" aria-label="Ampliar foto: Ford Fusion antes del polarizado"><img src="img/carro1.3.jpeg" alt="Ford Fusion antes del polarizado" loading="lazy" width="768" height="1024"></button><figcaption>Ford Fusion <span class="g-ba" data-i18n="galBefore">Antes</span></figcaption></figure>
+      <figure class="g-item g-tall" data-cat="sedan" data-ba="after"><button type="button" class="g-open" aria-label="Ampliar foto: Ford Fusion después del polarizado"><img src="img/carro1.jpeg" alt="Ford Fusion después del polarizado" loading="lazy" width="768" height="1024"></button><figcaption>Ford Fusion <span class="g-ba" data-i18n="galAfter">Después</span></figcaption></figure>
+      <figure class="g-item g-tall" data-cat="truck" data-ba="before"><button type="button" class="g-open" aria-label="Ampliar foto: Nissan Frontier antes del polarizado"><img src="img/carro3.3.jpeg" alt="Nissan Frontier antes del polarizado" loading="lazy" width="768" height="1024"></button><figcaption>Nissan Frontier <span class="g-ba" data-i18n="galBefore">Antes</span></figcaption></figure>
+      <figure class="g-item g-tall" data-cat="truck" data-ba="after"><button type="button" class="g-open" aria-label="Ampliar foto: Nissan Frontier después del polarizado"><img src="img/carro3.1.jpeg" alt="Nissan Frontier después del polarizado" loading="lazy" width="1024" height="768"></button><figcaption>Nissan Frontier <span class="g-ba" data-i18n="galAfter">Después</span></figcaption></figure>
+      <figure class="g-item g-tall is-extra" data-cat="truck"><button type="button" class="g-open" aria-label="Ampliar foto: GMC Sierra polarizado por Berrio Window Tint"><img src="img/car17.1.jpeg" alt="GMC Sierra polarizado por Berrio Window Tint" loading="lazy" width="900" height="1600"></button><figcaption>GMC Sierra</figcaption></figure>
+      <figure class="g-item g-tall is-extra" data-cat="suv"><button type="button" class="g-open" aria-label="Ampliar foto: Ford Bronco Raptor polarizado por Berrio Window Tint"><img src="img/carro6.3.jpeg" alt="Ford Bronco Raptor polarizado por Berrio Window Tint" loading="lazy" width="1200" height="1600"></button><figcaption>Ford Bronco Raptor</figcaption></figure>
+      <figure class="g-item g-tall is-extra" data-cat="sedan"><button type="button" class="g-open" aria-label="Ampliar foto: Kia Optima polarizado por Berrio Window Tint"><img src="img/Imgnueva2.1.jpeg" alt="Kia Optima polarizado por Berrio Window Tint" loading="lazy" width="1200" height="1600"></button><figcaption>Kia Optima</figcaption></figure>
+      <figure class="g-item g-tall is-extra" data-cat="suv"><button type="button" class="g-open" aria-label="Ampliar foto: Toyota Highlander polarizado por Berrio Window Tint"><img src="img/car19.jpeg" alt="Toyota Highlander polarizado por Berrio Window Tint" loading="lazy" width="1200" height="1600"></button><figcaption>Toyota Highlander</figcaption></figure>
+      <figure class="g-item g-tall is-extra" data-cat="truck"><button type="button" class="g-open" aria-label="Ampliar foto: Chevrolet Colorado polarizado por Berrio Window Tint"><img src="img/car13.jpeg" alt="Chevrolet Colorado polarizado por Berrio Window Tint" loading="lazy" width="1200" height="1600"></button><figcaption>Chevrolet Colorado</figcaption></figure>
+      <figure class="g-item g-tall is-extra" data-cat="sedan"><button type="button" class="g-open" aria-label="Ampliar foto: Vehículo polarizado por Berrio Window Tint"><img src="img/car16.jpeg" alt="Vehículo polarizado por Berrio Window Tint" loading="lazy" width="1200" height="1600"></button></figure>
+      <figure class="g-item g-tall is-extra" data-cat="sedan"><button type="button" class="g-open" aria-label="Ampliar foto: Honda Civic polarizado por Berrio Window Tint"><img src="img/car16.1.jpeg" alt="Honda Civic polarizado por Berrio Window Tint" loading="lazy" width="1200" height="1600"></button><figcaption>Honda Civic</figcaption></figure>
+      <figure class="g-item g-tall is-extra" data-cat="suv"><button type="button" class="g-open" aria-label="Ampliar foto: Honda CR-V polarizado por Berrio Window Tint"><img src="img/carro2.jpeg" alt="Honda CR-V polarizado por Berrio Window Tint" loading="lazy" width="768" height="1024"></button><figcaption>Honda CR-V</figcaption></figure>
+      <figure class="g-item g-tall is-extra" data-cat="suv"><button type="button" class="g-open" aria-label="Ampliar foto: Honda CR-V polarizado por Berrio Window Tint"><img src="img/carro2.1.jpeg" alt="Honda CR-V polarizado por Berrio Window Tint" loading="lazy" width="768" height="1024"></button><figcaption>Honda CR-V</figcaption></figure>
+      <figure class="g-item g-tall is-extra" data-cat="suv"><button type="button" class="g-open" aria-label="Ampliar foto: Honda Pilot polarizado por Berrio Window Tint"><img src="img/carro4.3.jpeg" alt="Honda Pilot polarizado por Berrio Window Tint" loading="lazy" width="768" height="1024"></button><figcaption>Honda Pilot</figcaption></figure>
+      <figure class="g-item g-tall is-extra" data-cat="suv"><button type="button" class="g-open" aria-label="Ampliar foto: Honda Pilot polarizado por Berrio Window Tint"><img src="img/carro4.jpeg" alt="Honda Pilot polarizado por Berrio Window Tint" loading="lazy" width="768" height="1024"></button><figcaption>Honda Pilot</figcaption></figure>
+      <figure class="g-item g-tall is-extra" data-cat="suv"><button type="button" class="g-open" aria-label="Ampliar foto: Nissan Rogue polarizado por Berrio Window Tint"><img src="img/carro5.png" alt="Nissan Rogue polarizado por Berrio Window Tint" loading="lazy" width="396" height="556"></button><figcaption>Nissan Rogue</figcaption></figure>
+      <figure class="g-item g-tall is-extra" data-cat="suv"><button type="button" class="g-open" aria-label="Ampliar foto: Nissan Rogue polarizado por Berrio Window Tint"><img src="img/carro5.1.jpeg" alt="Nissan Rogue polarizado por Berrio Window Tint" loading="lazy" width="576" height="1024"></button><figcaption>Nissan Rogue</figcaption></figure>
+      <figure class="g-item g-tall is-extra" data-cat="suv"><button type="button" class="g-open" aria-label="Ampliar foto: Lincoln MKX polarizado por Berrio Window Tint"><img src="img/carro5.2.png" alt="Lincoln MKX polarizado por Berrio Window Tint" loading="lazy" width="400" height="548"></button><figcaption>Lincoln MKX</figcaption></figure>
+      <figure class="g-item g-tall is-extra" data-cat="suv"><button type="button" class="g-open" aria-label="Ampliar foto: Lincoln MKX polarizado por Berrio Window Tint"><img src="img/carro5.4.jpeg" alt="Lincoln MKX polarizado por Berrio Window Tint" loading="lazy" width="576" height="1024"></button><figcaption>Lincoln MKX</figcaption></figure>
+      <figure class="g-item g-tall is-extra" data-cat="sedan"><button type="button" class="g-open" aria-label="Ampliar foto: Hyundai Sonata polarizado por Berrio Window Tint"><img src="img/carro7.jpeg" alt="Hyundai Sonata polarizado por Berrio Window Tint" loading="lazy" width="576" height="1024"></button><figcaption>Hyundai Sonata</figcaption></figure>
+      <figure class="g-item g-tall is-extra" data-cat="sedan"><button type="button" class="g-open" aria-label="Ampliar foto: Hyundai Sonata polarizado por Berrio Window Tint"><img src="img/carro7.1.jpeg" alt="Hyundai Sonata polarizado por Berrio Window Tint" loading="lazy" width="576" height="1024"></button><figcaption>Hyundai Sonata</figcaption></figure>
+      <figure class="g-item g-tall is-extra" data-cat="truck"><button type="button" class="g-open" aria-label="Ampliar foto: Dodge Ram 1500 polarizado por Berrio Window Tint"><img src="img/car11.jpeg" alt="Dodge Ram 1500 polarizado por Berrio Window Tint" loading="lazy" width="720" height="1280"></button><figcaption>Dodge Ram 1500</figcaption></figure>
+      <figure class="g-item g-tall is-extra" data-cat="truck"><button type="button" class="g-open" aria-label="Ampliar foto: Dodge Ram 1500 polarizado por Berrio Window Tint"><img src="img/car11.2.jpeg" alt="Dodge Ram 1500 polarizado por Berrio Window Tint" loading="lazy" width="720" height="1280"></button><figcaption>Dodge Ram 1500</figcaption></figure>
+      <figure class="g-item g-tall is-extra" data-cat="suv"><button type="button" class="g-open" aria-label="Ampliar foto: Hyundai Santa Fe polarizado por Berrio Window Tint"><img src="img/carro10.jpeg" alt="Hyundai Santa Fe polarizado por Berrio Window Tint" loading="lazy" width="576" height="1024"></button><figcaption>Hyundai Santa Fe</figcaption></figure>
+      <figure class="g-item g-tall is-extra" data-cat="suv"><button type="button" class="g-open" aria-label="Ampliar foto: Hyundai Santa Fe polarizado por Berrio Window Tint"><img src="img/carro10.1.jpeg" alt="Hyundai Santa Fe polarizado por Berrio Window Tint" loading="lazy" width="576" height="1024"></button><figcaption>Hyundai Santa Fe</figcaption></figure>
+    </div>
+    <div class="g-more-wrap">
+      <button type="button" class="btn btn-outline" id="g-more"><span data-i18n="galMore">Ver</span> <span id="g-more-n"></span> <span data-i18n="galMoreSuffix">más</span></button>
+    </div>
+  </div>
 
-    <!-- Botón enviar -->
-    <button type="submit" class="submit-btn">
-      <i class="fas fa-paper-plane"></i> <span data-i18n="sendBtn">Enviar solicitud de presupuesto</span>
-    </button>
-  </form>
+  <div class="videos" id="videos">
+    <div class="container row-head">
+      <h3 class="h-section" data-i18n="vidTitle">Mira cómo trabajamos</h3>
+      <div class="arrows">
+        <button type="button" class="arrow" data-scroll="#v-track" data-dir="-1" aria-label="Videos anteriores"><i class="fas fa-chevron-left"></i></button>
+        <button type="button" class="arrow" data-scroll="#v-track" data-dir="1" aria-label="Videos siguientes"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+    <div class="track v-track" id="v-track">
+      <article class="v-card">
+        <video class="v-video" muted playsinline preload="none" poster="img/posters/Video23.jpg" data-src="img/Video23.mp4"></video>
+        <button type="button" class="v-play" aria-label="Reproducir video"><i class="fas fa-play"></i></button>
+        <p class="v-cap" data-i18n="vcapHeat"></p>
+      </article>
+      <article class="v-card">
+        <video class="v-video" muted playsinline preload="none" poster="img/posters/Video21.jpg" data-src="img/Video21.mp4"></video>
+        <button type="button" class="v-play" aria-label="Reproducir video"><i class="fas fa-play"></i></button>
+        <p class="v-cap" data-i18n="vcapShrink"></p>
+      </article>
+      <article class="v-card">
+        <video class="v-video" muted playsinline preload="none" poster="img/posters/Video22.jpg" data-src="img/Video22.mp4"></video>
+        <button type="button" class="v-play" aria-label="Reproducir video"><i class="fas fa-play"></i></button>
+        <p class="v-cap" data-i18n="vcapDarker"></p>
+      </article>
+      <article class="v-card">
+        <video class="v-video" muted playsinline preload="none" poster="img/posters/Video19.jpg" data-src="img/Video19.mp4"></video>
+        <button type="button" class="v-play" aria-label="Reproducir video"><i class="fas fa-play"></i></button>
+        <p class="v-cap" data-i18n="vcapSilverado"></p>
+      </article>
+      <article class="v-card">
+        <video class="v-video" muted playsinline preload="none" poster="img/posters/video15.jpg" data-src="img/video15.mp4"></video>
+        <button type="button" class="v-play" aria-label="Reproducir video"><i class="fas fa-play"></i></button>
+        <p class="v-cap" data-i18n="vcapSierra"></p>
+      </article>
+      <article class="v-card">
+        <video class="v-video" muted playsinline preload="none" poster="img/posters/video5.jpg" data-src="img/video5.mp4"></video>
+        <button type="button" class="v-play" aria-label="Reproducir video"><i class="fas fa-play"></i></button>
+        <p class="v-cap" data-i18n="vcapAccord"></p>
+      </article>
+      <article class="v-card">
+        <video class="v-video video-zoom" muted playsinline preload="none" poster="img/posters/video1.jpg" data-src="img/video1.mp4"></video>
+        <button type="button" class="v-play" aria-label="Reproducir video"><i class="fas fa-play"></i></button>
+        <p class="v-cap" data-i18n="vcapBronco"></p>
+      </article>
+      <article class="v-card">
+        <video class="v-video" muted playsinline preload="none" poster="img/posters/Videonuevo1.jpg" data-src="img/Videonuevo1.mp4"></video>
+        <button type="button" class="v-play" aria-label="Reproducir video"><i class="fas fa-play"></i></button>
+        <p class="v-cap" data-i18n="vcapYukon"></p>
+      </article>
+      <article class="v-card">
+        <video class="v-video" muted playsinline preload="none" poster="img/posters/video2.jpg" data-src="img/video2.mp4"></video>
+        <button type="button" class="v-play" aria-label="Reproducir video"><i class="fas fa-play"></i></button>
+        <p class="v-cap" data-i18n="vcapCamry26"></p>
+      </article>
+      <article class="v-card">
+        <video class="v-video" muted playsinline preload="none" poster="img/posters/video13.jpg" data-src="img/video13.mp4"></video>
+        <button type="button" class="v-play" aria-label="Reproducir video"><i class="fas fa-play"></i></button>
+        <p class="v-cap" data-i18n="vcapBmw"></p>
+      </article>
+      <article class="v-card">
+        <video class="v-video" muted playsinline preload="none" poster="img/posters/video17.jpg" data-src="img/video17.mp4"></video>
+        <button type="button" class="v-play" aria-label="Reproducir video"><i class="fas fa-play"></i></button>
+        <p class="v-cap" data-i18n="vcapLincoln"></p>
+      </article>
+      <article class="v-card">
+        <video class="v-video" muted playsinline preload="none" poster="img/posters/Vidnuevo2.jpg" data-src="img/Vidnuevo2.mp4"></video>
+        <button type="button" class="v-play" aria-label="Reproducir video"><i class="fas fa-play"></i></button>
+        <p class="v-cap" data-i18n="vcapBefore"></p>
+      </article>
+      <article class="v-card">
+        <video class="v-video" muted playsinline preload="none" poster="img/posters/video14.jpg" data-src="img/video14.mp4"></video>
+        <button type="button" class="v-play" aria-label="Reproducir video"><i class="fas fa-play"></i></button>
+        <p class="v-cap" data-i18n="vcapRemoval"></p>
+      </article>
+      <article class="v-card">
+        <video class="v-video" muted playsinline preload="none" poster="img/posters/video16.jpg" data-src="img/video16.mp4"></video>
+        <button type="button" class="v-play" aria-label="Reproducir video"><i class="fas fa-play"></i></button>
+        <p class="v-cap" data-i18n="vcapSpark"></p>
+      </article>
+      <article class="v-card">
+        <video class="v-video" muted playsinline preload="none" poster="img/posters/video4.jpg" data-src="img/video4.mp4"></video>
+        <button type="button" class="v-play" aria-label="Reproducir video"><i class="fas fa-play"></i></button>
+        <p class="v-cap" data-i18n="vcapSonata"></p>
+      </article>
+      <article class="v-card">
+        <video class="v-video" muted playsinline preload="none" poster="img/posters/Vidnuevo4.jpg" data-src="img/Vidnuevo4.mp4"></video>
+        <button type="button" class="v-play" aria-label="Reproducir video"><i class="fas fa-play"></i></button>
+        <p class="v-cap" data-i18n="vcapRam"></p>
+      </article>
+      <article class="v-card">
+        <video class="v-video" muted playsinline preload="none" poster="img/posters/Vidnuevo3.jpg" data-src="img/Vidnuevo3.mp4"></video>
+        <button type="button" class="v-play" aria-label="Reproducir video"><i class="fas fa-play"></i></button>
+        <p class="v-cap" data-i18n="vcapFrontier"></p>
+      </article>
+      <article class="v-card">
+        <video class="v-video" muted playsinline preload="none" poster="img/posters/Video20.jpg" data-src="img/Video20.mp4"></video>
+        <button type="button" class="v-play" aria-label="Reproducir video"><i class="fas fa-play"></i></button>
+        <p class="v-cap" data-i18n="vcapCamry05"></p>
+      </article>
+      <article class="v-card">
+        <video class="v-video" muted playsinline preload="none" poster="img/posters/Vidnuevo1.jpg" data-src="img/Vidnuevo1.mp4"></video>
+        <button type="button" class="v-play" aria-label="Reproducir video"><i class="fas fa-play"></i></button>
+        <p class="v-cap" data-i18n="vcapKia"></p>
+      </article>
+      <article class="v-card">
+        <video class="v-video" muted playsinline preload="none" poster="img/posters/Vidnuevo1.1.jpg" data-src="img/Vidnuevo1.1.mp4"></video>
+        <button type="button" class="v-play" aria-label="Reproducir video"><i class="fas fa-play"></i></button>
+        <p class="v-cap" data-i18n="vcapKia2"></p>
+      </article>
+      <article class="v-card">
+        <video class="v-video" muted playsinline preload="none" poster="img/posters/video6.jpg" data-src="img/video6.mp4"></video>
+        <button type="button" class="v-play" aria-label="Reproducir video"><i class="fas fa-play"></i></button>
+        <p class="v-cap" data-i18n="vcapRecent"></p>
+      </article>
+      <article class="v-card">
+        <video class="v-video" muted playsinline preload="none" poster="img/posters/video3.jpg" data-src="img/video3.mp4"></video>
+        <button type="button" class="v-play" aria-label="Reproducir video"><i class="fas fa-play"></i></button>
+        <p class="v-cap" data-i18n="vcapStory"></p>
+      </article>
+      <article class="v-card">
+        <video class="v-video" muted playsinline preload="none" poster="img/posters/video9.jpg" data-src="img/video9.mp4"></video>
+        <button type="button" class="v-play" aria-label="Reproducir video"><i class="fas fa-play"></i></button>
+        <p class="v-cap" data-i18n="vcapThanks"></p>
+      </article>
+      <article class="v-card">
+        <video class="v-video" muted playsinline preload="none" poster="img/posters/video18.jpg" data-src="img/video18.mp4"></video>
+        <button type="button" class="v-play" aria-label="Reproducir video"><i class="fas fa-play"></i></button>
+        <p class="v-cap" data-i18n="vcapShop"></p>
+      </article>
+    </div>
+  </div>
 </section>
 
+<!-- Reseñas -->
+<section class="reviews" id="testimonios">
+  <div class="container">
+    <div class="reviews-head">
+      <div class="rating">
+        <p class="rating-num">5.0</p>
+        <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+        <p class="rating-count">50 <span data-i18n="revCount">reseñas en Google</span></p>
+      </div>
+      <div class="reviews-title">
+        <h2 class="h-display" data-i18n="revTitle">Lo dicen quienes ya nos eligieron</h2>
+        <a class="link-accent" href="https://maps.google.com/?q=2625+N+Main+St,+Gainesville,+FL" target="_blank" rel="noopener noreferrer" data-i18n="revProfile">Ver el perfil en Google</a>
+      </div>
+      <div class="arrows">
+        <button type="button" class="arrow" data-scroll="#r-track" data-dir="-1" aria-label="Reseñas anteriores"><i class="fas fa-chevron-left"></i></button>
+        <button type="button" class="arrow" data-scroll="#r-track" data-dir="1" aria-label="Reseñas siguientes"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </div>
+  <div class="track r-track" id="r-track">
+    <article class="r-card">
+      <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+      <p class="r-text" data-i18n="testimonial30Text">Franklin was so responsive, kind, and professional. He removed the old tint on my rear window, then applied new tint with the utmost care. He only took a couple hours, and the finished product looks fantastic! Super reasonable price as well. I am only going to Berrio for window tinting from here on out!✨️</p>
+      <button type="button" class="r-more link-accent" data-i18n="leerMas">Leer más</button>
+      <p class="r-name">Ha N.</p>
+    </article>
+    <article class="r-card">
+      <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+      <p class="r-text" data-i18n="testimonial25Text">Mejoró mucho el confort que siento al conducir mi vehículo, especialmente a las horas del mediodía, cuando el sol es muy brillante y caliente.</p>
+      <button type="button" class="r-more link-accent" data-i18n="leerMas">Leer más</button>
+      <p class="r-name">Domingo Garcia</p>
+    </article>
+    <article class="r-card">
+      <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+      <p class="r-text" data-i18n="testimonial16Text">Berrio Window Tint did an amazing job! The service was professional, friendly, and efficient from start to finish. You can tell they take pride in their work, and the quality of the tint came out excellent. Everything looks clean, even, and professionally installed with no sloppy edges or imperfections. I'm very happy with how my vehicle turned out and would definitely recommend Berrio Window Tint to anyone looking for great service and high-quality work!</p>
+      <button type="button" class="r-more link-accent" data-i18n="leerMas">Leer más</button>
+      <p class="r-name">Hector Santiago</p>
+    </article>
+    <article class="r-card">
+      <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+      <p class="r-text" data-i18n="testimonial26Text">Berrio tint was fantastic! Franklin is an expert at tinting windows. He was fast, courteous, and professional. The results look outstanding. Highest recommendation!</p>
+      <button type="button" class="r-more link-accent" data-i18n="leerMas">Leer más</button>
+      <p class="r-name">F4 Chef</p>
+    </article>
+    <article class="r-card">
+      <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+      <p class="r-text" data-i18n="testimonial28Text">Friendly and hard working. Franklin was willing to go above and beyond to get the job done the same day</p>
+      <button type="button" class="r-more link-accent" data-i18n="leerMas">Leer más</button>
+      <p class="r-name">Krishna Singh</p>
+    </article>
+    <article class="r-card">
+      <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+      <p class="r-text" data-i18n="testimonial31Text">Very high quality of work for a fraction of the cost of some of these other places. I am definitely going to bring my other vehicles here when the time comes</p>
+      <button type="button" class="r-more link-accent" data-i18n="leerMas">Leer más</button>
+      <p class="r-name">Luke Gunter</p>
+    </article>
+    <article class="r-card">
+      <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+      <p class="r-text" data-i18n="testimonial29Text">I had my wife’s tint redone he did a great job &amp; @ a reasonable price!! I will be using him in the future for sure!</p>
+      <button type="button" class="r-more link-accent" data-i18n="leerMas">Leer más</button>
+      <p class="r-name">Craig Middleton</p>
+    </article>
+    <article class="r-card">
+      <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+      <p class="r-text" data-i18n="testimonial32Text">Los más profesionales en todo North Central Florida. Si quieren un trabajo de calidad con materiales premium no tienen que buscar ningún otro sitio; los conocimientos de Franklin y las atenciones de su personal les harán sentirse completamente seguros con su inversión.</p>
+      <button type="button" class="r-more link-accent" data-i18n="leerMas">Leer más</button>
+      <p class="r-name">Miguel Troncoso</p>
+    </article>
+    <article class="r-card">
+      <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+      <p class="r-text" data-i18n="testimonial27Text">Excellent quality and price, quick service</p>
+      <button type="button" class="r-more link-accent" data-i18n="leerMas">Leer más</button>
+      <p class="r-name">Jose Alvarez</p>
+    </article>
+    <article class="r-card">
+      <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+      <p class="r-text" data-i18n="testimonial1Text">Tuve una excelente experiencia con esta compañía. Desde el principio fueron muy profesionales, puntuales y muy atentos. Me explicaron todo el proceso claramente.</p>
+      <button type="button" class="r-more link-accent" data-i18n="leerMas">Leer más</button>
+      <p class="r-name">Frank Carvajal</p>
+    </article>
+    <article class="r-card">
+      <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+      <p class="r-text" data-i18n="testimonial2Text">I was very impressed with your professionalism and the efficiency with which the work was completed. The quality of the installation is excellent.</p>
+      <button type="button" class="r-more link-accent" data-i18n="leerMas">Leer más</button>
+      <p class="r-name">J M</p>
+    </article>
+    <article class="r-card">
+      <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+      <p class="r-text" data-i18n="testimonial3Text">Excelente atención y la calidad del trabajo 100/100 como cliente muy satisfecho, Sr Franklin el mejor definitivamente.</p>
+      <button type="button" class="r-more link-accent" data-i18n="leerMas">Leer más</button>
+      <p class="r-name">Luis Petit</p>
+    </article>
+    <article class="r-card">
+      <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+      <p class="r-text" data-i18n="testimonial4Text">Pensé que duraría en entregarme mi auto en 5 horas y fue en tiempo récord. 3 horas ya estaba listo. Recomendado.</p>
+      <button type="button" class="r-more link-accent" data-i18n="leerMas">Leer más</button>
+      <p class="r-name">Gerardo A Berrio M</p>
+    </article>
+    <article class="r-card">
+      <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+      <p class="r-text" data-i18n="testimonial5Text">Got two vehicles done in the same day and he does phenomenal work. He also cleans up after himself and cleans your windows when he is finished.</p>
+      <button type="button" class="r-more link-accent" data-i18n="leerMas">Leer más</button>
+      <p class="r-name">Kent Bissell</p>
+    </article>
+    <article class="r-card">
+      <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+      <p class="r-text" data-i18n="testimonial6Text">Very good service, punctual, very helpful, very accommodating in pricing and trustworthy. Highly recommend.</p>
+      <button type="button" class="r-more link-accent" data-i18n="leerMas">Leer más</button>
+      <p class="r-name">Alejandro O'Reilly</p>
+    </article>
+    <article class="r-card">
+      <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+      <p class="r-text" data-i18n="testimonial7Text">My friend Franklin installed window tint on my Ford F-150. Everything turned out perfect and the quality is excellent.</p>
+      <button type="button" class="r-more link-accent" data-i18n="leerMas">Leer más</button>
+      <p class="r-name">Pablo Malta</p>
+    </article>
+    <article class="r-card">
+      <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+      <p class="r-text" data-i18n="testimonial8Text">Berrios has the best service, great guy, definitely see him for your window tinting needs.</p>
+      <button type="button" class="r-more link-accent" data-i18n="leerMas">Leer más</button>
+      <p class="r-name">Irishamir Moorehead</p>
+    </article>
+    <article class="r-card">
+      <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+      <p class="r-text" data-i18n="testimonial9Text">Heard about this gentleman and figured I'd give him a try. Man oh man. Did such an awesome job with my 2017 GMC Acadia, I went back and had him do my 2007 Town and Country. Great service, fast action. Frankie knows his business. Highly recommend him. #TopNotch.</p>
+      <button type="button" class="r-more link-accent" data-i18n="leerMas">Leer más</button>
+      <p class="r-name">Chuckster Wood</p>
+    </article>
+    <article class="r-card">
+      <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+      <p class="r-text" data-i18n="testimonial10Text">Quiero expresar mi más sincero agradecimiento al señor Franklin por el excelente trabajo realizado. Desde el primer momento demostró profesionalismo, puntualidad y atención a cada detalle.</p>
+      <button type="button" class="r-more link-accent" data-i18n="leerMas">Leer más</button>
+      <p class="r-name">Marisol Kitchen</p>
+    </article>
+    <article class="r-card">
+      <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+      <p class="r-text" data-i18n="testimonial11Text">An exceptional, hassle-free experience. Their attention to detail on the tint job was outstanding, and the turnaround time was impressively fast.</p>
+      <button type="button" class="r-more link-accent" data-i18n="leerMas">Leer más</button>
+      <p class="r-name">Carlos Andersen</p>
+    </article>
+    <article class="r-card">
+      <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+      <p class="r-text" data-i18n="testimonial12Text">Excelente servicio y atención, recomendado 100%, mi RAV4 quedó excelente.</p>
+      <button type="button" class="r-more link-accent" data-i18n="leerMas">Leer más</button>
+      <p class="r-name">Aldriess Reyes</p>
+    </article>
+    <article class="r-card">
+      <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+      <p class="r-text" data-i18n="testimonial13Text">Very fast and dependable! Did a great job and uses ceramic tint which is better than the regular tint! No complaints here!!</p>
+      <button type="button" class="r-more link-accent" data-i18n="leerMas">Leer más</button>
+      <p class="r-name">Keyz Major</p>
+    </article>
+    <article class="r-card">
+      <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+      <p class="r-text" data-i18n="testimonial14Text">Excelente servicio, muy amable y muy profesional. De verdad me encantó cómo me dejó el carro, lo recomiendo. Además tiene excelente precio.</p>
+      <button type="button" class="r-more link-accent" data-i18n="leerMas">Leer más</button>
+      <p class="r-name">Jorge Yanez</p>
+    </article>
+    <article class="r-card">
+      <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+      <p class="r-text" data-i18n="testimonial15Text">Got it done very fast. Very professional and communicative.</p>
+      <button type="button" class="r-more link-accent" data-i18n="leerMas">Leer más</button>
+      <p class="r-name">Stanley Cook</p>
+    </article>
+    <article class="r-card">
+      <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+      <p class="r-text" data-i18n="testimonial17Text">Amazing experience, great price, professional job. Will definitely recommend to anyone who needs tinting.</p>
+      <button type="button" class="r-more link-accent" data-i18n="leerMas">Leer más</button>
+      <p class="r-name">Virginie Crisalle</p>
+    </article>
+    <article class="r-card">
+      <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+      <p class="r-text" data-i18n="testimonial18Text">Did an outstanding job, this is my third vehicle and I was very pleased. Has always been professional and works with integrity and I can say one of the best in town.</p>
+      <button type="button" class="r-more link-accent" data-i18n="leerMas">Leer más</button>
+      <p class="r-name">Empire OAV LLC</p>
+    </article>
+    <article class="r-card">
+      <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+      <p class="r-text" data-i18n="testimonial19Text">He replaced my sunroof, and had no issues that I brought my own part. He is super flexible and can do lots of other customized work upon request. While waiting, I saw him tint a huge pickup truck and can attest that he is skilled in what he does.</p>
+      <button type="button" class="r-more link-accent" data-i18n="leerMas">Leer más</button>
+      <p class="r-name">Junghoon Cha</p>
+    </article>
+    <article class="r-card">
+      <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+      <p class="r-text" data-i18n="testimonial20Text">Outstanding service! After seeing the fantastic job Mr. Franklin Berrio did on our 2008 Honda Accord, we immediately brought back our 2016 Mitsubishi Outlander for tinting. Fast work, high quality, and great professionalism. Mr. Franklin Berrio is a master of his craft. We highly recommend him!</p>
+      <button type="button" class="r-more link-accent" data-i18n="leerMas">Leer más</button>
+      <p class="r-name">Priscilla Gonzalez</p>
+    </article>
+    <article class="r-card">
+      <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+      <p class="r-text" data-i18n="testimonial21Text">Berrio Window Tint is the best in Gainesville. Sharp, clean and professional work, awesome tinting. Mr Franklin is the best in the business of tinting cars. Very satisfied with his work, thanks 👍</p>
+      <button type="button" class="r-more link-accent" data-i18n="leerMas">Leer más</button>
+      <p class="r-name">Freddy Otero</p>
+    </article>
+    <article class="r-card">
+      <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+      <p class="r-text" data-i18n="testimonial22Text">Franklin es un duro tiñando vidrios. Trabajó en mi Toyota Camry 2026, excelente, dedicado, cuidadoso y limpio. Lo recomiendo al 100%. Muy satisfecha. Franklin is the best when it comes to tinting car windows. He did an excellent job on my Toyota Camry 2026, clean, dedicated, careful. I recommend him 100%, number one. Very pleasant person.</p>
+      <button type="button" class="r-more link-accent" data-i18n="leerMas">Leer más</button>
+      <p class="r-name">Jackeline Rodriguez</p>
+    </article>
+    <article class="r-card">
+      <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+      <p class="r-text" data-i18n="testimonial23Text">Son los mejores me encantó como luce mi carrito los recomiendo 💯 y los precios súper económicos ¡Muchas Gracias!</p>
+      <button type="button" class="r-more link-accent" data-i18n="leerMas">Leer más</button>
+      <p class="r-name">Michelle Torres</p>
+    </article>
+    <article class="r-card">
+      <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+      <p class="r-text" data-i18n="testimonial24Text">Was quick, communication was on point, and very kind. 10/10 would recommend.</p>
+      <button type="button" class="r-more link-accent" data-i18n="leerMas">Leer más</button>
+      <p class="r-name">Miles Legg</p>
+    </article>
+  </div>
+  <div class="container">
+    <p class="reviews-note" data-i18n="revNote">Algunas reseñas están traducidas de su idioma original.</p>
+  </div>
+</section>
 
-<!-- Footer -->
+<!-- Cotización -->
+<section class="quote" id="cita">
+  <div class="container quote-grid">
+    <div class="quote-copy">
+      <h2 class="h-display" data-i18n="formTitle">Tu cotización, en un par de minutos</h2>
+      <p class="section-lead" data-i18n="formLead">Cuéntanos qué quieres polarizar y te respondemos con un precio para tu caso. Tiempo estimado de respuesta: 24 horas.</p>
+      <p class="quote-talk" data-i18n="formTalk">¿Prefieres hablar?</p>
+      <a href="tel:+13522144948" class="btn btn-outline btn-lg">(352) 214-4948</a>
+    </div>
+
+    <form class="quote-form wizard" id="quote-form" novalidate>
+      <input type="hidden" id="tipo-cita" name="tipo-cita" value="Automotriz">
+
+      <div class="wz-progress">
+        <p class="wz-label"><span data-i18n="wzStep">Paso</span> <span id="wz-num">1</span> <span data-i18n="wzOf">de</span> <span id="wz-total">6</span>: <span id="wz-title"></span></p>
+        <div class="wz-bar"><span id="wz-bar"></span></div>
+      </div>
+
+      <!-- Paso 1: servicio y vehículo -->
+      <fieldset class="wz-step" data-step="vehicle" data-title="wzT1">
+        <legend class="wz-h" data-i18n="wzQ1">¿En qué trabajamos?</legend>
+        <div class="choice-grid choice-grid--3">
+          <label class="choice"><input type="radio" name="servicio-tipo" value="Automotriz" checked><span data-i18n="optAuto">Polarizado automotriz</span></label>
+          <label class="choice"><input type="radio" name="servicio-tipo" value="Remoción"><span data-i18n="optElim">Remoción de tinte</span></label>
+          <label class="choice"><input type="radio" name="servicio-tipo" value="Proteccion"><span data-i18n="optProt">Protección de pintura</span></label>
+          <label class="choice"><input type="radio" name="servicio-tipo" value="Residencial"><span data-i18n="optRes">Ventanas de casa</span></label>
+          <label class="choice"><input type="radio" name="servicio-tipo" value="Comercial"><span data-i18n="optCom">Ventanas de negocio</span></label>
+        </div>
+
+        <div class="wz-vehicle" id="wz-vehicle">
+          <p class="wz-sub" data-i18n="vehType">Tipo de vehículo</p>
+          <div class="choice-grid choice-grid--4">
+            <label class="choice choice--icon"><input type="radio" name="tipo-vehiculo" value="Sedán o cupé">
+              <svg viewBox="0 0 120 52" aria-hidden="true"><path d="M8 38 v-8 l10 -4 l20 -14 h34 l18 14 l18 4 l4 8 z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M42 16 h14 v10 h-26z M60 16 h12 l12 10 h-24z" fill="#38b000"/><circle cx="30" cy="40" r="7" fill="#151b22" stroke="currentColor" stroke-width="3"/><circle cx="92" cy="40" r="7" fill="#151b22" stroke="currentColor" stroke-width="3"/></svg>
+              <span data-i18n="vehSedan">Sedán o cupé</span></label>
+            <label class="choice choice--icon"><input type="radio" name="tipo-vehiculo" value="SUV">
+              <svg viewBox="0 0 120 52" aria-hidden="true"><path d="M8 38 v-12 l12 -4 l14 -14 h66 l10 14 v16 z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M38 12 h18 v12 h-30z M60 12 h16 v12 h-16z M80 12 h16 l7 12 h-23z" fill="#38b000"/><circle cx="30" cy="40" r="7" fill="#151b22" stroke="currentColor" stroke-width="3"/><circle cx="92" cy="40" r="7" fill="#151b22" stroke="currentColor" stroke-width="3"/></svg>
+              <span data-i18n="vehSuv">SUV</span></label>
+            <label class="choice choice--icon"><input type="radio" name="tipo-vehiculo" value="Camioneta">
+              <svg viewBox="0 0 120 52" aria-hidden="true"><path d="M8 38 v-12 l12 -4 l12 -12 h30 v14 h48 v14 z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M36 14 h10 v10 h-20z M50 14 h9 v10 h-9z" fill="#38b000"/><circle cx="30" cy="40" r="7" fill="#151b22" stroke="currentColor" stroke-width="3"/><circle cx="92" cy="40" r="7" fill="#151b22" stroke="currentColor" stroke-width="3"/></svg>
+              <span data-i18n="vehTruck">Camioneta</span></label>
+            <label class="choice choice--icon"><input type="radio" name="tipo-vehiculo" value="Van">
+              <svg viewBox="0 0 120 52" aria-hidden="true"><path d="M8 38 v-12 l10 -16 h94 v28 z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M24 14 h12 v10 h-18z M42 14 h16 v10 h-16z M64 14 h16 v10 h-16z" fill="#38b000"/><circle cx="30" cy="40" r="7" fill="#151b22" stroke="currentColor" stroke-width="3"/><circle cx="92" cy="40" r="7" fill="#151b22" stroke="currentColor" stroke-width="3"/></svg>
+              <span data-i18n="vehVan">Van</span></label>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="anio" data-i18n="anio">Año</label>
+              <select id="anio" name="anio" required>
+                <option value="" data-i18n="selectYear">Selecciona el año</option>
+                <option value="2027">2027</option>
+                <option value="2026">2026</option>
+                <option value="2025">2025</option>
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+                <option value="2022">2022</option>
+                <option value="2021">2021</option>
+                <option value="2020">2020</option>
+                <option value="2019">2019</option>
+                <option value="2018">2018</option>
+                <option value="2017">2017</option>
+                <option value="2016">2016</option>
+                <option value="2015">2015</option>
+                <option value="2014">2014</option>
+                <option value="2013">2013</option>
+                <option value="2012">2012</option>
+                <option value="2011">2011</option>
+                <option value="2010">2010</option>
+                <option value="2009">2009</option>
+                <option value="2008">2008</option>
+                <option value="2007">2007</option>
+                <option value="2006">2006</option>
+                <option value="2005">2005</option>
+                <option value="2004">2004</option>
+                <option value="2003">2003</option>
+                <option value="2002">2002</option>
+                <option value="2001">2001</option>
+                <option value="2000">2000</option>
+                <option value="1999">1999</option>
+                <option value="1998">1998</option>
+                <option value="1997">1997</option>
+                <option value="1996">1996</option>
+                <option value="1995">1995</option>
+                <option value="1994">1994</option>
+                <option value="1993">1993</option>
+                <option value="1992">1992</option>
+                <option value="1991">1991</option>
+                <option value="1990">1990</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="marca" data-i18n="marca">Marca</label>
+              <input type="text" id="marca" name="marca" placeholder="BMW" autocomplete="off" required>
+            </div>
+            <div class="field">
+              <label for="modelo" data-i18n="modelo">Modelo</label>
+              <input type="text" id="modelo" name="modelo" placeholder="M3" autocomplete="off" required>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Paso 2: ventanas -->
+      <fieldset class="wz-step" data-step="windows" data-title="wzT2" hidden>
+        <legend class="wz-h" data-i18n="wzQ2">¿Qué ventanas?</legend>
+        <p class="wz-help" data-i18n="wzHelp2">Elige todas las que apliquen.</p>
+        <div class="chip-grid">
+          <label class="chip"><input type="checkbox" name="servicios" value="Instalacion-completa-sin-parabrisas"><span data-i18n="ventCompSin">Instalación completa sin parabrisas</span></label>
+          <label class="chip"><input type="checkbox" name="servicios" value="Instalacion-completa-con-parabrisas"><span data-i18n="ventCompCon">Instalación completa con parabrisas</span></label>
+          <label class="chip"><input type="checkbox" name="servicios" value="Ventanas-delanteras"><span data-i18n="ventDelanteras">Ventanas delanteras (2 puertas frontales)</span></label>
+          <label class="chip"><input type="checkbox" name="servicios" value="Ventanas-traseras"><span data-i18n="ventTrLaterales">Ventanas traseras (2 puertas traseras)</span></label>
+          <label class="chip"><input type="checkbox" name="servicios" value="Cuatro-ventanas"><span data-i18n="ventCuatro">Cuatro ventanas de puertas</span></label>
+          <label class="chip"><input type="checkbox" name="servicios" value="Parabrisas"><span data-i18n="ventParabrisas">Solo parabrisas</span></label>
+          <label class="chip"><input type="checkbox" name="servicios" value="Trasera"><span data-i18n="ventTrasera">Solo ventana trasera</span></label>
+          <label class="chip"><input type="checkbox" name="servicios" value="Techo"><span data-i18n="ventTecho">Techo solar</span></label>
+          <label class="chip"><input type="checkbox" name="servicios" value="Techo-panoramico"><span data-i18n="ventTechoPan">Techo solar panorámico</span></label>
+          <label class="chip"><input type="checkbox" name="servicios" value="Una"><span data-i18n="ventUna">Solo una ventana</span></label>
+          <label class="chip"><input type="checkbox" name="servicios" value="Sunstrip"><span data-i18n="ventSunstrip">Sunstrip (franja del parabrisas)</span></label>
+          <label class="chip"><input type="checkbox" name="servicios" value="Remocion-sin-parabrisas"><span data-i18n="ventElimSin">Remoción sin parabrisas</span></label>
+          <label class="chip"><input type="checkbox" name="servicios" value="Remocion-con-parabrisas"><span data-i18n="ventElimCon">Remoción con parabrisas</span></label>
+        </div>
+      </fieldset>
+
+      <!-- Paso 3: lámina y tono -->
+      <fieldset class="wz-step" data-step="film" data-title="wzT3" hidden>
+        <legend class="wz-h" data-i18n="wzQ3">Lámina y tono</legend>
+        <p class="wz-sub" data-i18n="simFilm">Lámina</p>
+        <div class="choice-grid choice-grid--2">
+          <label class="choice choice--desc"><input type="radio" name="tipo-lamina" value="Ceramico"><span><strong data-i18n="filmCeramic">Cerámica</strong><small data-i18n="ceramicoDesc">Máximo rechazo de calor y UV. Sin interferencia de señal.</small></span></label>
+          <label class="choice choice--desc"><input type="radio" name="tipo-lamina" value="Nanocarbon"><span><strong data-i18n="filmNano">Nano carbón</strong><small data-i18n="nanocarbonDesc">Excelente durabilidad y tonos profundos de alta calidad.</small></span></label>
+        </div>
+        <p class="wz-sub" data-i18n="porcentajeLabel">Nivel de oscuridad (% VLT)</p>
+        <div class="vlt-seg vlt-seg--form">
+          <label><input type="radio" name="porcentaje" value="50%"><span>50%</span></label>
+          <label><input type="radio" name="porcentaje" value="35%"><span>35%</span></label>
+          <label><input type="radio" name="porcentaje" value="30%"><span>30%</span></label>
+          <label><input type="radio" name="porcentaje" value="20%"><span>20%</span></label>
+          <label><input type="radio" name="porcentaje" value="15%"><span>15%</span></label>
+          <label><input type="radio" name="porcentaje" value="5%"><span>5%</span></label>
+        </div>
+        <p class="wz-combo" id="wz-combo" hidden></p>
+        <p class="wz-help" data-i18n="wzHelp3">¿No estás seguro? Déjalo en blanco y te recomendamos el tono ideal.</p>
+      </fieldset>
+
+      <!-- Paso 4: datos personales -->
+      <fieldset class="wz-step" data-step="person" data-title="wzT4" hidden>
+        <legend class="wz-h" data-i18n="wzQ4">¿A quién le enviamos la cotización?</legend>
+        <div class="field-grid">
+          <div class="field">
+            <label for="nombre" data-i18n="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" autocomplete="given-name" required>
+          </div>
+          <div class="field">
+            <label for="apellido" data-i18n="apellido">Apellido</label>
+            <input type="text" id="apellido" name="apellido" autocomplete="family-name" required>
+          </div>
+          <div class="field">
+            <label for="email" data-i18n="email">Correo electrónico</label>
+            <input type="email" id="email" name="email" placeholder="ejemplo@correo.com" data-i18n-placeholder="emailPH" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="telefono" data-i18n="telefono">Teléfono</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="(352) 000-0000" autocomplete="tel" required>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Paso 5: contacto y notas -->
+      <fieldset class="wz-step" data-step="contact" data-title="wzT5" hidden>
+        <legend class="wz-h" data-i18n="wzQ5">¿Cómo prefieres que te contactemos?</legend>
+        <div class="choice-grid choice-grid--3">
+          <label class="choice"><input type="radio" name="contacto" value="texto" required><span data-i18n="contactText">Mensaje de texto</span></label>
+          <label class="choice"><input type="radio" name="contacto" value="llamada"><span data-i18n="contactCall">Llamada telefónica</span></label>
+          <label class="choice"><input type="radio" name="contacto" value="email"><span data-i18n="contactEmail">Correo electrónico</span></label>
+        </div>
+        <div class="field">
+          <label for="notas" data-i18n="notesTitle">Notas adicionales</label>
+          <textarea id="notas" name="notas" rows="4" data-i18n-placeholder="notasPH" placeholder="¿Algún requisito o pregunta especial?"></textarea>
+        </div>
+      </fieldset>
+
+      <!-- Paso 6: confirmar -->
+      <fieldset class="wz-step" data-step="confirm" data-title="wzT6" hidden>
+        <legend class="wz-h" data-i18n="wzQ6">Revisa y envía</legend>
+        <dl class="wz-summary" id="wz-summary"></dl>
+        <div class="consent">
+          <input type="checkbox" id="consentimiento">
+          <label for="consentimiento" data-i18n="terms">Acepto los Términos de Servicio y la Política de Privacidad, y consiento recibir comunicaciones sobre mi solicitud.</label>
+        </div>
+      </fieldset>
+
+      <p class="wz-error" id="wz-error" role="alert" hidden></p>
+
+      <div class="wz-nav">
+        <button type="button" class="btn btn-ghost" id="wz-back" hidden data-i18n="wzBack">Atrás</button>
+        <button type="button" class="btn btn-primary btn-lg" id="wz-next" data-i18n="wzNext">Continuar</button>
+        <button type="submit" class="btn btn-primary btn-lg submit-btn" id="wz-submit" hidden>
+          <i class="fas fa-paper-plane"></i> <span data-i18n="sendBtn">Enviar solicitud</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- Ubicación -->
+<section class="visit" id="ubicacion">
+  <div class="container">
+  <div class="visit-grid">
+    <div class="visit-map">
+      <iframe
+        src="https://www.google.com/maps?q=2625+N+Main+St,+Gainesville,+FL+32609&output=embed"
+        title="Mapa de Berrío Window Tint"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen></iframe>
+    </div>
+    <div class="visit-card">
+      <h2 class="h-section" data-i18n="locationTitle">Visítanos</h2>
+      <p class="visit-address">2625 N Main St, Gainesville, FL 32609</p>
+      <p class="visit-phone"><a href="tel:+13522144948">(352) 214-4948</a></p>
+      <div class="btn-row">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=2625+N+Main+St,+Gainesville,+FL+32609" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <i class="fas fa-directions"></i> <span data-i18n="getDirections">Cómo llegar</span>
+        </a>
+        <a href="https://maps.google.com/?q=2625+N+Main+St,+Gainesville,+FL+32609" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          <i class="fab fa-google"></i> <span data-i18n="openMaps">Abrir en Google Maps</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Pie de página -->
 <footer class="footer">
-  <div class="footer-container">
-    
-    <!-- Columna 1: Logo y descripción -->
-    <section class="footer-col">
-      <figure>
-        <img src="img/LogoBerrioTint.jpg" alt="Logo Berrío Window Tint" class="footer-logo">
-      </figure>
-      <p data-i18n="footerDesc">
-        Berrío Window Tint, empresa en Gainesville, Florida, dedicada al tinte profesional de ventanas para vehículos, residencias y espacios comerciales.
-      </p>
+  <div class="container footer-grid">
+    <div class="footer-col footer-brand">
+      <img src="img/logo-berrio.png" alt="Berrio Window Tint" class="footer-logo" width="520" height="294" loading="lazy">
+      <p data-i18n="footerDesc">Berrío Window Tint, empresa en Gainesville, Florida, dedicada al tinte profesional de ventanas para vehículos, residencias y espacios comerciales.</p>
       <nav class="social-icons" aria-label="Redes sociales">
-        <a href="https://www.tiktok.com/@berriowindowtint" target="_blank" rel="noopener noreferrer"><i class="fab fa-tiktok"></i></a>
-        <a href="https://www.facebook.com/share/1HMnb6ZbDD" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook"></i></a>
-        <a href="https://www.instagram.com/berriowindowtint" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@berriowindowtint" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="https://www.facebook.com/share/1HMnb6ZbDD" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+        <a href="https://www.instagram.com/berriowindowtint" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
       </nav>
-    </section>
-    
-    <!-- Columna 2: Enlaces rápidos -->
-    <div class="footer-col quick-links">
+    </div>
+
+    <div class="footer-col">
       <h3 data-i18n="quicklinks">Enlaces rápidos</h3>
       <ul>
-        <li><a href="#servicios" data-i18n="servicios">Servicios</a></li>
-        <li><a href="#testimonios" data-i18n="testimonios">Testimonios</a></li>
-        <li><a href="#galeria" data-i18n="galeria">Galería</a></li>
-        <li><a href="#whychooseus" data-i18n="whychooseus">¿Por qué nosotros?</a></li>
-        <li><a href="#cita" data-i18n="schedule" >Programar una cita</a></li>
+        <li><a href="#servicios" data-i18n="navServices">Servicios</a></li>
+        <li><a href="#simulador" data-i18n="navSimulator">Simulador</a></li>
+        <li><a href="#galeria" data-i18n="navGallery">Galería</a></li>
+        <li><a href="#testimonios" data-i18n="navReviews">Reseñas</a></li>
+        <li><a href="#cita" data-i18n="schedule">Programar una cita</a></li>
       </ul>
     </div>
 
-    
-    <!-- Columna 3: Servicios -->
-    <section class="footer-col">
+    <div class="footer-col">
       <h3 data-i18n="footerServices">Servicios</h3>
       <ul>
         <li data-i18n="footerAuto">Polarizado de automóviles</li>
@@ -1466,88 +1026,71 @@
         <li data-i18n="footerCom">Tintado comercial</li>
         <li data-i18n="footerRes">Polarizado residencial</li>
       </ul>
-    </section>
-    
-    <!-- Columna 4: Contacto -->
+    </div>
+
     <address class="footer-col" id="contacto">
       <h3 data-i18n="contactInfo">Información de contacto</h3>
-      <p id="numberphone">Berrío Window Tint: (352) 214-4948</p>
-      <a href="https://maps.google.com/?q=2625+N+Main+St,+Gainesville,+FL" target="_blank" rel="noopener noreferrer" class="footer-address-link">
-        <i class="fas fa-map-marker-alt"></i> 2625 N Main St, Gainesville, FL
-      </a>
-        <a href="mailto:BerrioWindowtintautoservice@gmail.com" class="footer-email-link">
-          <i class="fas fa-envelope"></i> BerrioWindowtintautoservice@gmail.com
-        </a>
+      <p id="numberphone"><a href="tel:+13522144948"><i class="fas fa-phone"></i> (352) 214-4948</a></p>
+      <p><a href="https://maps.google.com/?q=2625+N+Main+St,+Gainesville,+FL" target="_blank" rel="noopener noreferrer"><i class="fas fa-map-marker-alt"></i> 2625 N Main St, Gainesville, FL</a></p>
+      <p><a href="mailto:BerrioWindowtintautoservice@gmail.com" class="footer-email"><i class="fas fa-envelope"></i> BerrioWindowtintautoservice@gmail.com</a></p>
     </address>
-    
   </div>
-  
   <p class="footer-rights" data-i18n="footerRights">&copy; 2026 Berrío Window Tint - Todos los derechos reservados.</p>
 </footer>
 
-</div>
+<!-- Barra de acciones (móvil) -->
+<nav class="mobile-bar" aria-label="Acciones rápidas">
+  <a href="tel:+13522144948" data-i18n="barCall">Llamar</a>
+  <a href="https://wa.me/13522144948" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  <a href="#cita" class="is-primary" data-i18n="cotizar">Cotizar</a>
+</nav>
 
-<!-- Botón flotante de contacto: WhatsApp visible por defecto, SMS se revela al pasar el cursor (desktop) o al tocar (móvil) -->
+<!-- Botón flotante de contacto (escritorio): WhatsApp visible, SMS se revela al pasar el cursor -->
 <div class="contact-float" id="contact-float">
-  <a
-    href="https://wa.me/13522144948"
-    class="contact-btn whatsapp-float"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Contáctanos por WhatsApp"
-  >
+  <a href="https://wa.me/13522144948" class="contact-btn whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contáctanos por WhatsApp">
     <i class="fab fa-whatsapp"></i>
     <span class="whatsapp-tooltip" data-i18n="whatsappTooltip">¡Escríbenos!</span>
   </a>
-  <a
-    href="sms:+13522144948"
-    class="contact-btn imessage-float"
-    aria-label="Envíanos un mensaje de texto"
-  >
+  <a href="sms:+13522144948" class="contact-btn imessage-float" aria-label="Envíanos un mensaje de texto">
     <i class="fas fa-comment-dots"></i>
     <span class="whatsapp-tooltip" data-i18n="smsTooltip">¡Envíanos un mensaje!</span>
   </a>
 </div>
 
-<!-- Lightbox galería -->
-<div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
-  <button type="button" class="lightbox-close" aria-label="Cerrar"><i class="fas fa-times"></i></button>
-  <img id="lightbox-img" src="" alt="Imagen ampliada">
+<!-- Visor de fotos -->
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+  <button type="button" class="lb-btn lightbox-close" aria-label="Cerrar"><i class="fas fa-times"></i></button>
+  <button type="button" class="lb-btn lb-prev" aria-label="Foto anterior"><i class="fas fa-chevron-left"></i></button>
+  <figure class="lb-figure">
+    <img id="lightbox-img" src="" alt="">
+    <figcaption id="lightbox-cap"></figcaption>
+  </figure>
+  <button type="button" class="lb-btn lb-next" aria-label="Foto siguiente"><i class="fas fa-chevron-right"></i></button>
+</div>
+
+<!-- Reseña ampliada -->
+<div class="r-modal" id="r-modal" role="dialog" aria-modal="true" aria-labelledby="r-modal-name" hidden>
+  <div class="r-modal-box">
+    <button type="button" class="lb-btn r-modal-close" aria-label="Cerrar"><i class="fas fa-times"></i></button>
+    <p class="stars" aria-hidden="true">★★★★★</p>
+    <p class="r-modal-text" id="r-modal-text"></p>
+    <p class="r-name" id="r-modal-name"></p>
+  </div>
 </div>
 
 <!-- Modal de éxito -->
 <div id="modal-exito" class="success-modal-overlay">
   <div class="success-modal-box">
-
-    <!-- Ícono -->
-    <div class="success-modal-icon">
-      <i class="fas fa-check"></i>
-    </div>
-
-    <!-- Título -->
-    <h2 data-i18n="quoteSuccessTitle" class="success-modal-title">
-      ¡Cotización Enviada!
-    </h2>
-
-    <!-- Subtítulo -->
-    <p data-i18n="quoteSuccessDesc" class="success-modal-desc">
-      Hemos recibido tu solicitud correctamente. Nos pondremos en contacto contigo muy pronto.
-    </p>
-
-    <!-- Divider -->
+    <div class="success-modal-icon"><i class="fas fa-check"></i></div>
+    <h2 data-i18n="quoteSuccessTitle" class="success-modal-title">¡Cotización Enviada!</h2>
+    <p data-i18n="quoteSuccessDesc" class="success-modal-desc">Hemos recibido tu solicitud correctamente. Nos pondremos en contacto contigo muy pronto.</p>
     <div class="success-modal-divider"></div>
-
-    <!-- Info -->
     <p class="success-modal-info">
       <i class="fas fa-clock"></i>
       <span data-i18n="quoteSuccessTimeLabel">Tiempo de respuesta estimado:</span>
       <strong data-i18n="quoteSuccessTimeValue">24 horas</strong>
     </p>
-
-    <!-- Botón -->
-    <button type="button" onclick="cerrarModal()" data-i18n="quoteSuccessBtn" class="success-modal-btn">
-      Entendido
-    </button>
+    <button type="button" onclick="cerrarModal()" data-i18n="quoteSuccessBtn" class="btn btn-primary success-modal-btn">Entendido</button>
   </div>
 </div>
 
@@ -1587,12 +1130,18 @@
       tipo_lamina:         document.querySelector('input[name="tipo-lamina"]:checked')?.value || '',
       porcentaje_polarizado: document.querySelector('input[name="porcentaje"]:checked')?.value || '',
       metodo_contacto:     contacto ? contacto.value : '',
-      notas:           document.getElementById('notas').value,
+      // Las notas incluyen el tipo de vehículo y la combinación del simulador
+      notas:           quoteNotes(),
     };
+
+    const submitBtn = document.getElementById('wz-submit');
+    submitBtn.disabled = true;
 
     const { error } = await client
       .from('cotizaciones')
       .insert([datos]);
+
+    submitBtn.disabled = false;
 
     if (error) {
       alert(translations[currentLang].quoteErrorSubmit);
@@ -1604,6 +1153,7 @@
       const modal = document.getElementById('modal-exito');
       modal.classList.add('active');
       e.target.reset();
+      resetQuoteWizard();
     }
   });
 

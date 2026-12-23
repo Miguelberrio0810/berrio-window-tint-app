@@ -1,407 +1,227 @@
-// Deslizar con el dedo en carruseles (móvil)
-function addSwipe(el, onPrev, onNext) {
-  let x0 = null, y0 = null;
-  el.addEventListener('touchstart', (e) => {
-    x0 = e.touches[0].clientX;
-    y0 = e.touches[0].clientY;
-  }, { passive: true });
-  el.addEventListener('touchend', (e) => {
-    if (x0 === null) return;
-    const dx = e.changedTouches[0].clientX - x0;
-    const dy = e.changedTouches[0].clientY - y0;
-    x0 = null;
-    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
-    if (dx > 0) onPrev(); else onNext();
-  }, { passive: true });
-}
+// =========================================================
+// Berrio Window Tint — interacción del sitio
+// =========================================================
 
-// Galería de imágenes — una foto a la vez
-const gallery = document.querySelector('.galleryimg');
-const slides = document.querySelectorAll('.gallery-slide');
-const thumbs = document.querySelectorAll('.gallery-thumb');
-const thumbStrip = document.querySelector('.gallery-thumbs');
-let currentIndex = 0;
-let galleryTimer;
-
-// La misma foto, borrosa, sirve de fondo para rellenar el cuadro
-slides.forEach(slide => {
-  const img = slide.querySelector('img');
-  slide.style.backgroundImage = `url("${img.getAttribute('src')}")`;
-});
-
-function showGroup(index) {
-  if (index < 0) index = slides.length - 1;
-  if (index >= slides.length) index = 0;
-  currentIndex = index;
-  gallery.style.transform = `translateX(-${index * 100}%)`;
-
-  // Miniatura activa, centrada dentro de la tira (sin mover la página)
-  thumbs.forEach((t, i) => t.classList.toggle('active', i === index));
-  const active = thumbs[index];
-  if (active && thumbStrip) {
-    thumbStrip.scrollLeft = active.offsetLeft - (thumbStrip.clientWidth - active.offsetWidth) / 2;
-  }
-}
-
-function resetGalleryTimer() {
-  clearInterval(galleryTimer);
-  galleryTimer = setInterval(() => showGroup(currentIndex + 1), 4500);
-}
-
-function galleryStep(delta) {
-  showGroup(currentIndex + delta);
-  resetGalleryTimer();
-}
-
-document.querySelector('.prev').addEventListener('click', () => galleryStep(-1));
-document.querySelector('.next').addEventListener('click', () => galleryStep(1));
-addSwipe(document.querySelector('.gallery-viewport'), () => galleryStep(-1), () => galleryStep(1));
-thumbs.forEach((t, i) => t.addEventListener('click', () => { showGroup(i); resetGalleryTimer(); }));
-
-showGroup(0);
-resetGalleryTimer();
-
-// Galería de videos — uno por uno, muted, en un cuadro vertical
-const videoGallery = document.querySelector('.videogalleryimg');
-const videoGroups = document.querySelectorAll('.videogroup');
-const videoProgress = document.querySelector('.video-progress span');
-let videoIndex = 0;
-
-// Poster vertical (9:16) de marca mientras carga, para que no aparezcan barras negras
-const VIDEO_POSTER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='640' viewBox='0 0 360 640'%3E%3Crect width='360' height='640' fill='%230c1016'/%3E%3Ccircle cx='180' cy='300' r='48' fill='%2338B000'/%3E%3Cpath d='M164 276 L164 324 L204 300 Z' fill='%23090c0f'/%3E%3Ctext x='180' y='392' font-family='Arial, sans-serif' font-size='18' font-weight='700' fill='%23ffffff' text-anchor='middle' letter-spacing='1'%3EBERRIO WINDOW TINT%3C/text%3E%3C/svg%3E";
-
-// Algunos videos empiezan con una pantalla negra; data-start indica dónde empieza la imagen real
-function videoStart(video) {
-  return parseFloat(video.dataset.start) || 0;
-}
-
-document.querySelectorAll('.videogroup video').forEach((video, i) => {
-  video.poster = VIDEO_POSTER;
-  // Barra de avance del video visible
-  video.addEventListener('timeupdate', () => {
-    if (i !== videoIndex || !videoProgress || !video.duration) return;
-    videoProgress.style.transform = `scaleX(${(video.currentTime / video.duration).toFixed(4)})`;
-  });
-  video.addEventListener('loadedmetadata', () => {
-    if (video.currentTime < videoStart(video)) video.currentTime = videoStart(video);
-  });
-});
-
-// Carga perezosa: cada <source> guarda el archivo real en data-src y solo
-// se asigna a src (y se llama a .load()) cuando el slide realmente se necesita,
-// para no descargar todos los videos de golpe.
-function loadVideoSlide(index) {
-  const group = videoGroups[index];
-  if (!group) return;
-  const source = group.querySelector('source[data-src]');
-  if (!source) return;
-  source.src = source.dataset.src;
-  source.removeAttribute('data-src');
-  group.querySelector('video').load();
-}
-
-function showVideoGroup(index) {
-  const currentVideo = videoGroups[videoIndex]?.querySelector('video');
-  if (currentVideo) currentVideo.pause();
-
-  if (index < 0) index = videoGroups.length - 1;
-  if (index >= videoGroups.length) index = 0;
-  videoIndex = index;
-  videoGallery.style.transform = `translateX(-${index * 100}%)`;
-  if (videoProgress) videoProgress.style.transform = 'scaleX(0)';
-  videoGroups.forEach((g, i) => g.classList.toggle('is-current', i === index));
-
-  // Precarga el slide actual y sus vecinos para que prev/next se sientan instantáneos
-  loadVideoSlide(videoIndex);
-  loadVideoSlide(videoIndex + 1 >= videoGroups.length ? 0 : videoIndex + 1);
-  loadVideoSlide(videoIndex - 1 < 0 ? videoGroups.length - 1 : videoIndex - 1);
-
-  const nextVideo = videoGroups[videoIndex]?.querySelector('video');
-  if (nextVideo) {
-    nextVideo.currentTime = videoStart(nextVideo);
-    nextVideo.play().catch(() => {});
-  }
-}
-
-// Solo empieza a cargar videos cuando la sección realmente entra en el viewport
-// (la sección está bastante abajo en la página, así que no hay razón para
-// descargar nada de video mientras el usuario ve el resto del sitio).
-videoGroups[0]?.classList.add('is-current');
-
-(function () {
-  const videosSection = document.getElementById('videos');
-  if (!videosSection) return;
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        loadVideoSlide(0);
-        loadVideoSlide(1);
-        const firstVideo = videoGroups[0]?.querySelector('video');
-        if (firstVideo) firstVideo.play().catch(() => {});
-        obs.disconnect();
-      }
-    });
-  }, { threshold: 0.1 });
-  obs.observe(videosSection);
-})();
-
-function flashTapIcon(wrapper, iconClass) {
-  const tapIcon = wrapper.querySelector('.video-tap-icon');
-  const icon = tapIcon.querySelector('i');
-  icon.className = iconClass;
-  tapIcon.classList.remove('flash');
-  void tapIcon.offsetWidth;
-  tapIcon.classList.add('flash');
-}
-
-document.querySelectorAll('.videogroup video').forEach(video => {
-  video.addEventListener('ended', () => showVideoGroup(videoIndex + 1));
-});
-
-document.querySelectorAll('.video-wrapper').forEach(wrapper => {
-  wrapper.addEventListener('click', () => {
-    const video = wrapper.querySelector('video');
-    if (video.paused) {
-      video.play().catch(() => {});
-      flashTapIcon(wrapper, 'fas fa-play');
-    } else {
-      video.pause();
-      flashTapIcon(wrapper, 'fas fa-pause');
-    }
-  });
-});
-
-document.querySelector('.video-prev').addEventListener('click', () => showVideoGroup(videoIndex - 1));
-document.querySelector('.video-next').addEventListener('click', () => showVideoGroup(videoIndex + 1));
-addSwipe(document.querySelector('.video-viewport'), () => showVideoGroup(videoIndex - 1), () => showVideoGroup(videoIndex + 1));
-
-// Carrusel de servicios — una tarjeta a la vez, con flechas, puntos y avance automático
-(function () {
-  const track = document.querySelector('.services-container');
-  const cards = track ? track.querySelectorAll('.scard') : [];
-  const dotsBox = document.querySelector('.services-dots');
-  if (!cards.length) return;
-
-  let index = 0;
-  let timer;
-
-  const dots = Array.from(cards, (_, i) => {
-    const dot = document.createElement('button');
-    dot.type = 'button';
-    dot.setAttribute('aria-label', `Servicio ${i + 1}`);
-    dot.addEventListener('click', () => { show(i); restart(); });
-    dotsBox?.appendChild(dot);
-    return dot;
-  });
-
-  function show(i) {
-    index = (i + cards.length) % cards.length;
-    track.style.transform = `translateX(-${index * 100}%)`;
-    dots.forEach((d, k) => d.classList.toggle('active', k === index));
-  }
-
-  function restart() {
-    clearInterval(timer);
-    timer = setInterval(() => show(index + 1), 6000);
-  }
-
-  document.querySelector('.svc-prev')?.addEventListener('click', () => { show(index - 1); restart(); });
-  document.querySelector('.svc-next')?.addEventListener('click', () => { show(index + 1); restart(); });
-  addSwipe(document.querySelector('.services-viewport'), () => { show(index - 1); restart(); }, () => { show(index + 1); restart(); });
-
-  // Pausa el avance automático mientras el usuario lee una tarjeta
-  const carousel = document.querySelector('.services-carousel');
-  carousel?.addEventListener('mouseenter', () => clearInterval(timer));
-  carousel?.addEventListener('mouseleave', restart);
-
-  show(0);
-  restart();
-})();
-
-
-// Lightbox galería
-(function () {
-  const lightbox = document.getElementById('lightbox');
-  const lightboxImg = document.getElementById('lightbox-img');
-  const closeBtn = document.querySelector('.lightbox-close');
-
-  function openLightbox(src, alt) {
-    lightboxImg.src = src;
-    lightboxImg.alt = alt || '';
-    lightbox.classList.add('active');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeLightbox() {
-    lightbox.classList.remove('active');
-    document.body.style.overflow = '';
-    lightboxImg.src = '';
-  }
-
-  document.querySelectorAll('.gallery-slide img, .description-image img').forEach(img => {
-    img.addEventListener('click', () => openLightbox(img.src, img.alt));
-  });
-
-  closeBtn.addEventListener('click', closeLightbox);
-
-  lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) closeLightbox();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeLightbox();
-  });
-})();
-
-
-// Diccionario de traducciones
+// ── Diccionario de traducciones ──
 const translations = {
   es: {
-    promoNav: "Promoción",
-    promoEyebrow: "🔥 Promoción especial en Gainesville",
-    promoTitle: "Vehículos nuevos con vidrios originales, Delivery, Uber y DoorDash: ¡precios especiales!",
-    promoLead: "Protege tu vehículo del sol de Florida y disfruta de mayor comodidad, privacidad y elegancia con BerrioWindowtint.",
-    promoSedanTitle: "Sedán completo",
-    promoSedanDesc: "Incluye las cuatro ventanas laterales y el vidrio trasero.",
-    promoTruckTitle: "Pick-up, SUV y Van",
-    promoTruckDesc: "Incluye ventanas laterales y vidrios traseros.",
-    promoBenefit1: "Bloqueo del 99% de los rayos UV.",
-    promoBenefit2: "Rechazo de calor.",
-    promoBenefit3: "Reducción del deslumbramiento.",
-    promoBenefit4: "Ayuda a proteger los asientos y el tablero.",
-    promoBenefit5: "Materiales de calidad e instalación profesional.",
-    promoBenefit6: "Garantía de por vida.",
-    promoCta: "¡Escríbenos y agenda tu cita!",
-    promoNote: "Parabrisas, franja y remoción tienen costo adicional.",
-    servicios: "Servicios",
-    galeria: "Galería",
-    videos: "Videos",
-    contacto: "Contacto",
+    navServices: "Servicios",
+    navSimulator: "Simulador",
+    navPromo: "Promoción",
+    navGallery: "Galería",
+    navReviews: "Reseñas",
+    navContact: "Contacto",
+    navSms: "Enviar mensaje de texto",
     cotizar: "Cotizar",
-    llamanos: "Llámanos",
-    schedule: "Agenda tu cita",
-    descripcionTitle: "Te presentamos Berrío Window Tint, una empresa nueva en Gainesville, Florida, dedicada al tinte profesional de ventanas para vehículos, residencias y espacios comerciales.",
-    descripcionText: "Nuestro propósito es simple: ayudarte a vivir y conducir con mayor comodidad, seguridad y privacidad.",
-    whychooseus: "Por Qué Elegirnos",
-    card1title: "Instaladores Certificados",
-    card1desc: "Profesionales capacitados en fábrica",
-    card2title: "Servicio el Mismo Día",
-    card2desc: "Tiempo de respuesta rápido",
-    card3title: "Calificación 5 Estrellas",
-    card3desc: "Confianza de miles",
-    gallerytitle: "Galería",
-    servicestitle: "Servicios",
-    servicesdesc: "Soluciones profesionales de polarizado para cada necesidad",
-    chipHeat: "-60% Calor",
-    chipWarranty: "Garantía",
-    locationTitle: "Visítanos",
-    locationDesc: "Encuéntranos en Gainesville, Florida",
-    getDirections: "Cómo llegar",
-    openMaps: "Abrir en Google Maps",
-    serviceAuto: "Tintado Automotriz",
+    barCall: "Llamar",
+
+    heroLead: "Polarizado profesional para tu vehículo, tu casa y tu negocio en Gainesville, Florida. Menos calor, menos deslumbramiento y más privacidad.",
+    heroCta: "Cotiza gratis",
+    heroServices: "Ver servicios",
+    statUv: "de rayos UV bloqueados",
+    statHeat: "de calor",
+    statLifetime: "De por vida",
+    statWarranty: "de garantía",
+
+    servicesTitle: "Vidrio para manejar, vivir y trabajar mejor",
+    servicesLead: "Instaladores certificados y servicio el mismo día.",
+    serviceAuto: "Polarizado automotriz",
+    serviceAutoDesc: "Láminas cerámicas y nano carbón, instaladas en nuestro taller de N Main St.",
     auto1: "Bloquea rayos UV y protege la tapicería.",
     auto2: "Reduce el calor interior y ahorra combustible.",
     auto3: "Mayor privacidad y seguridad en el vehículo.",
-    serviceRes: "Tintado Residencial",
+    ctaVehicle: "Cotizar mi vehículo",
+    svcMoreA: "También hacemos",
+    svcMoreRemoval: "remoción de tinte",
+    svcMoreAnd: "y",
+    svcMorePpf: "película de protección de pintura",
+    serviceRes: "Polarizado residencial",
     res1: "Disminuye el consumo de energía en casa.",
     res2: "Protege muebles y pisos de la decoloración.",
     res3: "Refuerza la seguridad y brinda privacidad.",
-    serviceCom: "Tintado Comercial",
+    ctaHome: "Cotizar mi casa",
+    serviceCom: "Polarizado comercial",
     com1: "Mejora la eficiencia energética en oficinas.",
     com2: "Protege equipos y mobiliario.",
     com3: "Privacidad y estética profesional.",
-    formtitle: "Solicita un presupuesto",
-    formdesc: "Rellena el formulario de abajo y te devolveremos un presupuesto personalizado para tus necesidades.",
-    tipoCita: "Tipo de cita",
-    selectOption: "Selecciona una opción",
-    optAuto: "Tintado de ventanas automotrices",
+    ctaBusiness: "Cotizar mi negocio",
+
+    simTitle: "Prueba el tono antes de elegirlo",
+    simLead: "VLT es el porcentaje de luz que deja pasar el vidrio. Menor porcentaje, más oscuro.",
+    simNote: "Representación ilustrativa sobre la foto de un cliente. No es una medición exacta: el tono real cambia con la luz y el vidrio.",
+    simFront: "Puertas delanteras",
+    simRear: "Puertas traseras",
+    simNone: "Sin",
+    simSedan: "Sedán",
+    simSuv: "SUV o van",
+    simFilm: "Lámina",
+    filmCeramic: "Cerámica",
+    filmNano: "Nano carbón",
+    filmCeramicDesc: "Máximo rechazo de calor y UV, sin interferencia de señal. El tono se ve igual; la diferencia es el calor que sientes.",
+    filmNanoDesc: "Excelente durabilidad y tonos profundos de alta calidad, a un precio más accesible.",
+    simCta: "Cotizar esta combinación",
+    legalOk: "Dentro de los límites de Florida según la lámina. El vidrio de fábrica puede bajar la medición final.",
+    legalFront: "En Florida, las puertas delanteras deben dejar pasar al menos 28% de luz. Elige 30% o más claro.",
+    legalRearSedan: "En un sedán, las puertas traseras deben dejar pasar al menos 15% de luz en Florida.",
+    legalRearSuv: "En SUV y van, las puertas traseras deben dejar pasar al menos 6% de luz en Florida.",
+
+    cmpTitle: "Desliza para ver la diferencia",
+    cmpLead: "A la izquierda, el vidrio original. A la derecha, la misma foto con el polarizado simulado.",
+    cmpReal: "El resultado real en esta Nissan Frontier.",
+    cmpBefore: "Antes",
+    cmpAfter: "Después, simulado",
+
+    promoTitle: "Vehículos nuevos con vidrios originales, Delivery, Uber y DoorDash: precios especiales",
+    promoCta: "Escríbenos y agenda",
+    promoSedanTitle: "Sedán completo",
+    promoSedanDesc: "Las cuatro ventanas laterales y el vidrio trasero.",
+    promoTruckTitle: "Pick-up, SUV y van",
+    promoTruckDesc: "Ventanas laterales y vidrios traseros.",
+    promoNote: "Parabrisas, franja y remoción tienen costo adicional.",
+
+    galTitle: "Salidos de nuestro taller",
+    galAll: "Todos",
+    galSedan: "Sedanes",
+    galSuv: "SUVs",
+    galTruck: "Camionetas",
+    galBa: "Antes y después",
+    galMore: "Ver",
+    galMoreSuffix: "más",
+    galBefore: "Antes",
+    galAfter: "Después",
+
+    vidTitle: "Mira cómo trabajamos",
+    vcapHeat: "¿Cuál bloquea más calor?",
+    vcapShrink: "Termoformado del vidrio trasero",
+    vcapDarker: "Más oscuro no es más protección",
+    vcapSilverado: "Chevrolet Silverado: 30% adelante, 15% atrás, 100% legal",
+    vcapSierra: "GMC Sierra 2026, cerámico",
+    vcapAccord: "Honda Accord 2011, cerámico",
+    vcapBronco: "Ford Bronco 2026, polarizado completo",
+    vcapYukon: "GMC Yukon Denali",
+    vcapCamry26: "Toyota Camry 2026, polarizado completo",
+    vcapBmw: "BMW 340i 2016, 5%",
+    vcapLincoln: "Lincoln MKX: 5% y parabrisas 30%",
+    vcapBefore: "Antes y después",
+    vcapRemoval: "Remoción e instalación: 5% y parabrisas 20%",
+    vcapSpark: "Chevrolet Spark 2014, 15%",
+    vcapSonata: "Hyundai Sonata 2012, nano carbón",
+    vcapRam: "RAM 2500",
+    vcapFrontier: "Nissan Frontier",
+    vcapCamry05: "Toyota Camry 2005, nano cerámico",
+    vcapKia: "Kia Optima, polarizado completo",
+    vcapKia2: "Kia Optima en el taller",
+    vcapRecent: "Trabajo reciente",
+    vcapStory: "Nuestra historia",
+    vcapThanks: "Gracias por su apoyo, Gainesville",
+    vcapShop: "Nuestro taller en 2625 N Main St",
+
+    revCount: "reseñas en Google",
+    revTitle: "Lo dicen quienes ya nos eligieron",
+    revProfile: "Ver el perfil en Google",
+    revNote: "Algunas reseñas están traducidas de su idioma original.",
+    leerMas: "Leer más",
+
+    formTitle: "Tu cotización, en un par de minutos",
+    formLead: "Cuéntanos qué quieres polarizar y te respondemos con un precio para tu caso. Tiempo estimado de respuesta: 24 horas.",
+    formTalk: "¿Prefieres hablar?",
+    wzStep: "Paso",
+    wzOf: "de",
+    wzT1: "Información del vehículo",
+    wzT1b: "Tipo de servicio",
+    wzT2: "Ventanas",
+    wzT3: "Lámina y tono",
+    wzT4: "Tus datos",
+    wzT5: "Contacto",
+    wzT6: "Confirmar",
+    wzQ1: "¿En qué trabajamos?",
+    wzQ2: "¿Qué ventanas?",
+    wzQ3: "Lámina y tono",
+    wzQ4: "¿A quién le enviamos la cotización?",
+    wzQ5: "¿Cómo prefieres que te contactemos?",
+    wzQ6: "Revisa y envía",
+    wzHelp2: "Elige todas las que apliquen.",
+    wzHelp3: "¿No estás seguro? Déjalo en blanco y te recomendamos el tono ideal.",
+    wzBack: "Atrás",
+    wzNext: "Continuar",
+    sendBtn: "Enviar solicitud",
+    optAuto: "Polarizado automotriz",
     optElim: "Remoción de tinte",
-    optProt: "Película de protección de pintura",
-    optRes: "Película para ventanas residenciales",
-    optCom: "Película comercial para ventanas",
-    personalInfo: "Datos personales",
-    nombre: "Nombre",
-    apellido: "Apellido",
-    email: "Correo electrónico",
-    telefono: "Teléfono",
-    vehInfo: "Información del vehículo",
-    anio: "Año del vehículo",
+    optProt: "Protección de pintura",
+    optRes: "Ventanas de casa",
+    optCom: "Ventanas de negocio",
+    vehType: "Tipo de vehículo",
+    vehSedan: "Sedán o cupé",
+    vehSuv: "SUV",
+    vehTruck: "Camioneta",
+    vehVan: "Van",
+    anio: "Año",
     selectYear: "Selecciona el año",
-    marca: "Marca del vehículo",
-    modelo: "Modelo del vehículo",
-    ventanasTitle: "Tipo de servicio",
+    marca: "Marca",
+    modelo: "Modelo",
     ventElimSin: "Remoción sin parabrisas",
     ventElimCon: "Remoción con parabrisas",
     ventCompSin: "Instalación completa sin parabrisas",
     ventCompCon: "Instalación completa con parabrisas",
-    tipoLaminaTitle: "Tipo y porcentaje de lámina",
-    tipoLaminaNote: "El porcentaje indica cuánta luz pasa a través del vidrio (VLT). Menor porcentaje = mayor oscuridad.",
-    tipoLaminaLabel: "Tecnología de lámina",
-    ceramicoTitle: "Cerámico",
-    ceramicoDesc: "Máximo rechazo de calor y UV. Sin interferencia de señal.",
-    nanocarbonTitle: "Nanocarbon",
-    nanocarbonDesc: "Excelente durabilidad y tonos profundos de alta calidad.",
-    porcentajeLabel: "Nivel de oscuridad (% VLT)",
-    pct5: "Muy oscuro",
-    pct15: "Oscuro",
-    pct20: "Semi-oscuro",
-    pct30: "Medio",
-    pct35: "Moderado",
-    pct50: "Claro",
     ventDelanteras: "Ventanas delanteras (2 puertas frontales)",
     ventTrLaterales: "Ventanas traseras (2 puertas traseras)",
-    ventCuatro: "Cuatro ventanas de puertas (delanteras + traseras)",
+    ventCuatro: "Cuatro ventanas de puertas",
     ventParabrisas: "Solo parabrisas",
     ventTrasera: "Solo ventana trasera",
     ventTecho: "Techo solar",
     ventTechoPan: "Techo solar panorámico",
     ventUna: "Solo una ventana",
-    ventSunstrip: "Sunstrip (cejas, tira de parabrisas)",
-    contactPref: "Método de contacto preferido *",
+    ventSunstrip: "Sunstrip (franja del parabrisas)",
+    porcentajeLabel: "Nivel de oscuridad (% VLT)",
+    ceramicoDesc: "Máximo rechazo de calor y UV. Sin interferencia de señal.",
+    nanocarbonDesc: "Excelente durabilidad y tonos profundos de alta calidad.",
+    nombre: "Nombre",
+    apellido: "Apellido",
+    email: "Correo electrónico",
+    telefono: "Teléfono",
+    emailPH: "ejemplo@correo.com",
     contactText: "Mensaje de texto",
     contactCall: "Llamada telefónica",
     contactEmail: "Correo electrónico",
     notesTitle: "Notas adicionales",
-    terms: "Acepto los Términos de Servicio y la Política de Privacidad. Consiento recibir comunicaciones respecto a mi solicitud.",
-    sendBtn: "Enviar solicitud de presupuesto",
-    whatsappTooltip: "¡Escríbenos!",
-    smsTooltip: "¡Envíanos un mensaje!",
+    notasPH: "¿Algún requisito o pregunta especial?",
+    terms: "Acepto los Términos de Servicio y la Política de Privacidad, y consiento recibir comunicaciones sobre mi solicitud.",
+    errService: "Elige el tipo de servicio.",
+    errVehicleType: "Elige el tipo de vehículo.",
+    errVehicle: "Completa el año, la marca y el modelo.",
+    errWindows: "Elige al menos una opción.",
+    errPerson: "Completa tu nombre, apellido, correo y teléfono.",
+    errEmail: "Revisa el correo electrónico.",
+    errContact: "Elige cómo prefieres que te contactemos.",
+    sumService: "Servicio",
+    sumVehicle: "Vehículo",
+    sumWindows: "Ventanas",
+    sumFilm: "Lámina",
+    sumTone: "Tono",
+    sumName: "Nombre",
+    sumEmail: "Correo",
+    sumPhone: "Teléfono",
+    sumContact: "Contacto",
+    sumNotes: "Notas",
+    comboText: "Del simulador: delanteras {front}, traseras {rear}, lámina {film}, {body}.",
+    toneNone: "Sin polarizado",
+
+    locationTitle: "Visítanos",
+    getDirections: "Cómo llegar",
+    openMaps: "Abrir en Google Maps",
+    footerDesc: "Berrío Window Tint, empresa en Gainesville, Florida, dedicada al tinte profesional de ventanas para vehículos, residencias y espacios comerciales.",
     quicklinks: "Enlaces rápidos",
+    schedule: "Programar una cita",
     footerServices: "Servicios",
     footerAuto: "Polarizado de automóviles",
     footerPaint: "Película protectora de pintura",
     footerCom: "Tintado comercial",
     footerRes: "Polarizado residencial",
     contactInfo: "Información de contacto",
-    footerPhone: "Berrio Window Tint: (352) 214-4948",
-    footerLocation: "Gainesville, Florida",
-    footerHours: "Horario disponible por la tarde y los fines de semana",
-    footerRights: "© 2026 Berrio Window Tint - Todos los derechos reservados.",
-    footerDesc: "Berrío Window Tint, es una empresa en Gainesville, Florida, dedicada al tinte profesional de ventanas para vehículos, residencias y espacios comerciales.",
-    nombrePH: "Tu nombre",
-    apellidoPH: "Tu apellido",
-    emailPH: "ejemplo@correo.com",
-    telefonoPH: "Tu número de contacto",
-    marcaPH: "Ejemplo: BMW",
-    modeloPH: "Ejemplo: M3",
-    notasPH: "¿Algún requisito o pregunta especial?",
-    videosTitle: "Nuestro Trabajo en Acción",
-    videosSubtitle: "Mira cómo transformamos vehículos con nuestro servicio profesional",
-    gallerySubtitle: "Algunos de nuestros trabajos recientes",
-    featuresEyebrow: "La diferencia Berrío",
-    featuresH1: "Más que Solo Sombra.",
-    featuresH2: "Rendimiento Ingenieril.",
-    featuresDesc: "No solo tintamos ventanas — las mejoramos. Nuestras películas premium transforman el vidrio ordinario en barreras de alto rendimiento contra el calor, el deslumbramiento y el daño.",
-    feat1Title: "Protección UV",
-    feat1Desc: "Bloquea el 99% de los rayos UV dañinos, protegiendo tu piel y previniendo el desvanecimiento interior.",
-    feat2Title: "Rechazo de Calor",
-    feat2Desc: "La tecnología cerámica avanzada mantiene tu espacio considerablemente más fresco, reduciendo el consumo del AC.",
-    feat3Title: "Privacidad Mejorada",
-    feat3Desc: "Ve hacia afuera con total claridad mientras mantienes las miradas externas fuera de tu espacio.",
-    statLabel: "RECHAZO UV",
-    miniStat1: "Calificación",
-    miniStat2: "Clientes",
-    miniStat3: "Años Exp.",
+    footerRights: "© 2026 Berrío Window Tint - Todos los derechos reservados.",
+    whatsappTooltip: "¡Escríbenos!",
+    smsTooltip: "¡Envíanos un mensaje!",
+
     quoteSuccessTitle: "¡Cotización Enviada!",
     quoteSuccessDesc: "Hemos recibido tu solicitud correctamente. Nos pondremos en contacto contigo muy pronto.",
     quoteSuccessTimeLabel: "Tiempo de respuesta estimado:",
@@ -409,17 +229,7 @@ const translations = {
     quoteSuccessBtn: "Entendido",
     quoteErrorTerms: "Debes aceptar los términos y condiciones.",
     quoteErrorSubmit: "Hubo un error al enviar. Intenta de nuevo.",
-    testimonios: "Testimonios",
-    testimonialsBadgeReviews: "reseñas en Google",
-    testimonialsTitle: "Lo Que Dicen Nuestros Clientes",
-    testimonialsSubtitle: "Calificación 5.0 basada en 50 reseñas verificadas en Google",
-    testimonialsKicker: "Clientes reales · Resultados reales",
-    testimonialsLead: "Cada auto que sale de nuestro taller cuenta una historia de confianza. No lo decimos nosotros: lo dicen quienes ya nos eligieron.",
-    statRating: "Calificación en Google",
-    statReviews: "Reseñas verificadas",
-    statFiveStar: "Cinco estrellas",
-    leerMas: "Leer más",
-    leerMenos: "Leer menos",
+
     testimonial1Text: "Tuve una excelente experiencia con esta compañía. Desde el principio fueron muy profesionales, puntuales y muy atentos. Me explicaron todo el proceso claramente.",
     testimonial2Text: "Quedé muy impresionado con su profesionalismo y la eficiencia con la que se completó el trabajo. La calidad de la instalación es excelente.",
     testimonial3Text: "Excelente atención y la calidad del trabajo 100/100 como cliente muy satisfecho, Sr Franklin el mejor definitivamente.",
@@ -453,152 +263,225 @@ const translations = {
     testimonial31Text: "Trabajo de muy alta calidad por una fracción del costo de otros lugares. Definitivamente traeré mis otros vehículos aquí cuando llegue el momento.",
     testimonial32Text: "Los más profesionales en todo North Central Florida. Si quieren un trabajo de calidad con materiales premium no tienen que buscar ningún otro sitio; los conocimientos de Franklin y las atenciones de su personal les harán sentirse completamente seguros con su inversión."
   },
+
   en: {
-    promoNav: "Promo",
-    promoEyebrow: "🔥 Special offer in Gainesville",
-    promoTitle: "New vehicles with factory glass, Delivery, Uber and DoorDash: special prices!",
-    promoLead: "Protect your vehicle from the Florida sun and enjoy more comfort, privacy and style with BerrioWindowtint.",
-    promoSedanTitle: "Full sedan",
-    promoSedanDesc: "Includes all four side windows and the rear window.",
-    promoTruckTitle: "Pick-up, SUV & Van",
-    promoTruckDesc: "Includes side windows and rear glass.",
-    promoBenefit1: "Blocks 99% of UV rays.",
-    promoBenefit2: "Heat rejection.",
-    promoBenefit3: "Reduced glare.",
-    promoBenefit4: "Helps protect seats and dashboard.",
-    promoBenefit5: "Quality materials and professional installation.",
-    promoBenefit6: "Lifetime warranty.",
-    promoCta: "Message us and book your appointment!",
-    promoNote: "Windshield, visor strip and tint removal cost extra.",
-    servicios: "Services",
-    galeria: "Gallery",
-    videos: "Videos",
-    contacto: "Contact",
-    cotizar: "Get a Quote",
-    llamanos: "Call Us",
-    schedule: "Schedule a meeting",
-    descripcionTitle: "Introducing Berrío Window Tint, a new company in Gainesville, Florida, dedicated to professional window tinting for vehicles, residences, and commercial spaces.",
-    descripcionText: "Our purpose is simple: to help you live and drive with greater comfort, safety, and privacy.",
-    whychooseus: "Why Choose Us",
-    card1title: "Certified Installers",
-    card1desc: "Factory-trained professionals",
-    card2title: "Same-Day Service",
-    card2desc: "Fast response time",
-    card3title: "5-Star Rating",
-    card3desc: "Trusted by thousands",
-    gallerytitle: "Gallery",
-    servicestitle: "Services",
-    servicesdesc: "Professional tinting solutions for every need",
-    chipHeat: "-60% Heat",
-    chipWarranty: "Warranty",
-    locationTitle: "Visit Us",
-    locationDesc: "Find us in Gainesville, Florida",
-    getDirections: "Get Directions",
-    openMaps: "Open in Google Maps",
-    serviceAuto: "Automotive Tinting",
-    auto1: "Blocks UV rays and protects upholstery.",
+    navServices: "Services",
+    navSimulator: "Simulator",
+    navPromo: "Promotion",
+    navGallery: "Gallery",
+    navReviews: "Reviews",
+    navContact: "Contact",
+    navSms: "Send a text message",
+    cotizar: "Get a quote",
+    barCall: "Call",
+
+    heroLead: "Professional window tint for your vehicle, home and business in Gainesville, Florida. Less heat, less glare and more privacy.",
+    heroCta: "Free quote",
+    heroServices: "See services",
+    statUv: "of UV rays blocked",
+    statHeat: "less heat",
+    statLifetime: "Lifetime",
+    statWarranty: "warranty",
+
+    servicesTitle: "Glass to drive, live and work better",
+    servicesLead: "Certified installers and same-day service.",
+    serviceAuto: "Automotive tint",
+    serviceAutoDesc: "Ceramic and nano carbon films, installed at our N Main St shop.",
+    auto1: "Blocks UV rays and protects your upholstery.",
     auto2: "Reduces interior heat and saves fuel.",
-    auto3: "Greater privacy and vehicle security.",
-    serviceRes: "Residential Tinting",
-    res1: "Reduces energy consumption at home.",
+    auto3: "More privacy and security in your vehicle.",
+    ctaVehicle: "Quote my vehicle",
+    svcMoreA: "We also do",
+    svcMoreRemoval: "tint removal",
+    svcMoreAnd: "and",
+    svcMorePpf: "paint protection film",
+    serviceRes: "Residential tint",
+    res1: "Lowers energy use at home.",
     res2: "Protects furniture and floors from fading.",
-    res3: "Enhances security and provides privacy.",
-    serviceCom: "Commercial Tinting",
+    res3: "Adds security and privacy.",
+    ctaHome: "Quote my home",
+    serviceCom: "Commercial tint",
     com1: "Improves energy efficiency in offices.",
     com2: "Protects equipment and furniture.",
-    com3: "Privacy and professional aesthetics.",
-    formtitle: "Request a Quote",
-    formdesc: "Fill out the form below and we will send you a personalized quote for your needs.",
-    tipoCita: "Appointment Type",
-    selectOption: "Select an option",
-    optAuto: "Automotive window tinting",
+    com3: "Privacy and a professional look.",
+    ctaBusiness: "Quote my business",
+
+    simTitle: "Try the shade before you choose",
+    simLead: "VLT is the percentage of light the glass lets through. Lower percentage, darker tint.",
+    simNote: "Illustration over a customer's photo. Not an exact measurement: the real shade changes with light and glass.",
+    simFront: "Front doors",
+    simRear: "Rear doors",
+    simNone: "None",
+    simSedan: "Sedan",
+    simSuv: "SUV or van",
+    simFilm: "Film",
+    filmCeramic: "Ceramic",
+    filmNano: "Nano carbon",
+    filmCeramicDesc: "Maximum heat and UV rejection, no signal interference. The shade looks the same; the difference is the heat you feel.",
+    filmNanoDesc: "Great durability and deep, high-quality shades at a more affordable price.",
+    simCta: "Quote this combination",
+    legalOk: "Within Florida limits for the film. Factory glass can lower the final reading.",
+    legalFront: "In Florida, front doors must let at least 28% of light through. Choose 30% or lighter.",
+    legalRearSedan: "On a sedan, rear doors must let at least 15% of light through in Florida.",
+    legalRearSuv: "On SUVs and vans, rear doors must let at least 6% of light through in Florida.",
+
+    cmpTitle: "Slide to see the difference",
+    cmpLead: "On the left, the original glass. On the right, the same photo with simulated tint.",
+    cmpReal: "The real result on this Nissan Frontier.",
+    cmpBefore: "Before",
+    cmpAfter: "After, simulated",
+
+    promoTitle: "New vehicles with factory glass, Delivery, Uber and DoorDash: special prices",
+    promoCta: "Message us to book",
+    promoSedanTitle: "Full sedan",
+    promoSedanDesc: "All four side windows and the rear glass.",
+    promoTruckTitle: "Pickup, SUV and van",
+    promoTruckDesc: "Side windows and rear glass.",
+    promoNote: "Windshield, sun strip and removal cost extra.",
+
+    galTitle: "Fresh out of our shop",
+    galAll: "All",
+    galSedan: "Sedans",
+    galSuv: "SUVs",
+    galTruck: "Trucks",
+    galBa: "Before and after",
+    galMore: "See",
+    galMoreSuffix: "more",
+    galBefore: "Before",
+    galAfter: "After",
+
+    vidTitle: "See how we work",
+    vcapHeat: "Which one blocks more heat?",
+    vcapShrink: "Heat-shrinking the rear glass",
+    vcapDarker: "Darker doesn't mean more protection",
+    vcapSilverado: "Chevrolet Silverado: 30% front, 15% rest, 100% legal",
+    vcapSierra: "2026 GMC Sierra, ceramic",
+    vcapAccord: "2011 Honda Accord, ceramic",
+    vcapBronco: "2026 Ford Bronco, full tint",
+    vcapYukon: "GMC Yukon Denali",
+    vcapCamry26: "2026 Toyota Camry, full tint",
+    vcapBmw: "2016 BMW 340i, 5%",
+    vcapLincoln: "Lincoln MKX: 5% and 30% windshield",
+    vcapBefore: "Before and after",
+    vcapRemoval: "Removal and install: 5% and 20% windshield",
+    vcapSpark: "2014 Chevrolet Spark, 15%",
+    vcapSonata: "2012 Hyundai Sonata, nano carbon",
+    vcapRam: "RAM 2500",
+    vcapFrontier: "Nissan Frontier",
+    vcapCamry05: "2005 Toyota Camry, nano ceramic",
+    vcapKia: "Kia Optima, full tint",
+    vcapKia2: "Kia Optima at the shop",
+    vcapRecent: "Recent work",
+    vcapStory: "Our story",
+    vcapThanks: "Thank you for your support, Gainesville",
+    vcapShop: "Our shop at 2625 N Main St",
+
+    revCount: "Google reviews",
+    revTitle: "Hear it from those who chose us",
+    revProfile: "See our Google profile",
+    revNote: "Some reviews were translated from their original language.",
+    leerMas: "Read more",
+
+    formTitle: "Your quote, in a couple of minutes",
+    formLead: "Tell us what you want tinted and we'll reply with a price for your case. Estimated response time: 24 hours.",
+    formTalk: "Rather talk?",
+    wzStep: "Step",
+    wzOf: "of",
+    wzT1: "Vehicle information",
+    wzT1b: "Service type",
+    wzT2: "Windows",
+    wzT3: "Film and shade",
+    wzT4: "Your details",
+    wzT5: "Contact",
+    wzT6: "Confirm",
+    wzQ1: "What are we working on?",
+    wzQ2: "Which windows?",
+    wzQ3: "Film and shade",
+    wzQ4: "Who should we send the quote to?",
+    wzQ5: "How would you like us to contact you?",
+    wzQ6: "Review and send",
+    wzHelp2: "Choose all that apply.",
+    wzHelp3: "Not sure? Leave it blank and we'll recommend the right shade.",
+    wzBack: "Back",
+    wzNext: "Continue",
+    sendBtn: "Send request",
+    optAuto: "Automotive tint",
     optElim: "Tint removal",
-    optProt: "Paint protection film",
-    optRes: "Residential window film",
-    optCom: "Commercial window film",
-    personalInfo: "Personal Information",
-    nombre: "First Name",
-    apellido: "Last Name",
-    email: "Email",
-    telefono: "Phone",
-    vehInfo: "Vehicle Information",
-    anio: "Vehicle Year",
-    selectYear: "Select year",
-    marca: "Vehicle Make",
-    modelo: "Vehicle Model",
-    ventanasTitle: "Service Type",
+    optProt: "Paint protection",
+    optRes: "Home windows",
+    optCom: "Business windows",
+    vehType: "Vehicle type",
+    vehSedan: "Sedan or coupe",
+    vehSuv: "SUV",
+    vehTruck: "Pickup",
+    vehVan: "Van",
+    anio: "Year",
+    selectYear: "Select the year",
+    marca: "Make",
+    modelo: "Model",
     ventElimSin: "Removal without windshield",
     ventElimCon: "Removal with windshield",
-    ventCompSin: "Full installation without windshield",
-    ventCompCon: "Full installation with windshield",
-    tipoLaminaTitle: "Film Type & Tint Level",
-    tipoLaminaNote: "The percentage indicates how much light passes through the glass (VLT). Lower percentage = darker tint.",
-    tipoLaminaLabel: "Film Technology",
-    ceramicoTitle: "Ceramic",
-    ceramicoDesc: "Maximum heat and UV rejection. No signal interference.",
-    nanocarbonTitle: "Nanocarbon",
-    nanocarbonDesc: "Excellent durability and deep, premium-quality shades.",
-    porcentajeLabel: "Darkness Level (% VLT)",
-    pct5: "Very dark",
-    pct15: "Dark",
-    pct20: "Semi-dark",
-    pct30: "Medium",
-    pct35: "Moderate",
-    pct50: "Light",
+    ventCompSin: "Full install without windshield",
+    ventCompCon: "Full install with windshield",
     ventDelanteras: "Front windows (2 front doors)",
-    ventTrLaterales: "Rear side windows (2 rear doors)",
-    ventCuatro: "Four door windows (front + rear)",
+    ventTrLaterales: "Rear windows (2 rear doors)",
+    ventCuatro: "All four door windows",
     ventParabrisas: "Windshield only",
     ventTrasera: "Rear window only",
     ventTecho: "Sunroof",
     ventTechoPan: "Panoramic sunroof",
-    ventUna: "Single window",
-    ventSunstrip: "Sunstrip (visor, windshield strip)",
-    contactPref: "Preferred contact method *",
+    ventUna: "Just one window",
+    ventSunstrip: "Sun strip (windshield brow)",
+    porcentajeLabel: "Darkness level (% VLT)",
+    ceramicoDesc: "Maximum heat and UV rejection. No signal interference.",
+    nanocarbonDesc: "Great durability and deep, high-quality shades.",
+    nombre: "First name",
+    apellido: "Last name",
+    email: "Email",
+    telefono: "Phone",
+    emailPH: "example@email.com",
     contactText: "Text message",
     contactCall: "Phone call",
     contactEmail: "Email",
     notesTitle: "Additional notes",
-    terms: "I accept the Terms of Service and Privacy Policy. I consent to receive communications regarding my request.",
-    sendBtn: "Submit quote request",
+    notasPH: "Any special requirements or questions?",
+    terms: "I accept the Terms of Service and Privacy Policy, and I consent to receive communications about my request.",
+    errService: "Choose the type of service.",
+    errVehicleType: "Choose the vehicle type.",
+    errVehicle: "Fill in the year, make and model.",
+    errWindows: "Choose at least one option.",
+    errPerson: "Fill in your first name, last name, email and phone.",
+    errEmail: "Please check the email address.",
+    errContact: "Choose how you'd like us to contact you.",
+    sumService: "Service",
+    sumVehicle: "Vehicle",
+    sumWindows: "Windows",
+    sumFilm: "Film",
+    sumTone: "Shade",
+    sumName: "Name",
+    sumEmail: "Email",
+    sumPhone: "Phone",
+    sumContact: "Contact",
+    sumNotes: "Notes",
+    comboText: "From the simulator: front {front}, rear {rear}, {film} film, {body}.",
+    toneNone: "No tint",
+
+    locationTitle: "Visit us",
+    getDirections: "Get directions",
+    openMaps: "Open in Google Maps",
+    footerDesc: "Berrio Window Tint is a Gainesville, Florida company dedicated to professional window tinting for vehicles, homes and commercial spaces.",
+    quicklinks: "Quick links",
+    schedule: "Book an appointment",
+    footerServices: "Services",
+    footerAuto: "Automotive tint",
+    footerPaint: "Paint protection film",
+    footerCom: "Commercial tint",
+    footerRes: "Residential tint",
+    contactInfo: "Contact information",
+    footerRights: "© 2026 Berrio Window Tint - All rights reserved.",
     whatsappTooltip: "Chat with us!",
     smsTooltip: "Send us a text!",
-    quicklinks: "Quick Links",
-    footerServices: "Services",
-    footerAuto: "Automotive tinting",
-    footerPaint: "Paint protection film",
-    footerCom: "Commercial tinting",
-    footerRes: "Residential tinting",
-    contactInfo: "Contact Information",
-    footerPhone: "Berrio Window Tint: (352) 214-4948",
-    footerLocation: "Gainesville, Florida",
-    footerHours: "Available afternoons and weekends",
-    footerRights: "© 2026 Berrio Window Tint - All rights reserved.",
-    footerDesc: "Berrío Window Tint is a company in Gainesville, Florida, dedicated to professional window tinting for vehicles, residences, and commercial spaces.",
-    nombrePH: "Your first name",
-    apellidoPH: "Your last name",
-    emailPH: "example@email.com",
-    telefonoPH: "Your contact number",
-    marcaPH: "Example: BMW",
-    modeloPH: "Example: M3",
-    notasPH: "Any special requirement or question?",
-    videosTitle: "Our Work in Action",
-    videosSubtitle: "See how we transform vehicles with our professional service",
-    gallerySubtitle: "Some of our recent work",
-    featuresEyebrow: "The Berrío Difference",
-    featuresH1: "More Than Just Shade.",
-    featuresH2: "Engineered Performance.",
-    featuresDesc: "We don't just tint windows — we upgrade them. Our premium films transform ordinary glass into high-performance barriers against heat, glare, and damage.",
-    feat1Title: "UV Protection",
-    feat1Desc: "Block 99% of harmful UV rays, protecting your skin and preventing interior fading.",
-    feat2Title: "Heat Rejection",
-    feat2Desc: "Advanced ceramic tech keeps your space significantly cooler, reducing AC strain.",
-    feat3Title: "Enhanced Privacy",
-    feat3Desc: "See out clearly while keeping prying eyes from seeing in.",
-    statLabel: "UV REJECTION",
-    miniStat1: "Rating",
-    miniStat2: "Clients",
-    miniStat3: "Yrs Exp.",
+
     quoteSuccessTitle: "Quote Sent!",
     quoteSuccessDesc: "We have successfully received your request. We will contact you shortly.",
     quoteSuccessTimeLabel: "Estimated response time:",
@@ -606,17 +489,7 @@ const translations = {
     quoteSuccessBtn: "Got it",
     quoteErrorTerms: "You must accept the terms and conditions.",
     quoteErrorSubmit: "There was an error sending your request. Please try again.",
-    testimonios: "Testimonials",
-    testimonialsBadgeReviews: "Google reviews",
-    testimonialsTitle: "What Our Clients Say",
-    testimonialsSubtitle: "5.0 rating based on 50 verified Google reviews",
-    testimonialsKicker: "Real clients · Real results",
-    testimonialsLead: "Every car that leaves our shop tells a story of trust. Don't take our word for it: hear it from the people who already chose us.",
-    statRating: "Google rating",
-    statReviews: "Verified reviews",
-    statFiveStar: "Five stars",
-    leerMas: "Read more",
-    leerMenos: "Read less",
+
     testimonial1Text: "I had an excellent experience with this company. From the start they were very professional, punctual, and attentive. They explained the whole process clearly.",
     testimonial2Text: "I was very impressed with your professionalism and the efficiency with which the work was completed. The quality of the installation is excellent.",
     testimonial3Text: "Excellent service and the quality of the work is 100/100 — as a very satisfied customer, Mr. Franklin is definitely the best.",
@@ -652,378 +525,705 @@ const translations = {
   }
 };
 
-// // Lógica de cambio de idioma
-// let currentLang = "es";
+function t(key) {
+  return (translations[currentLang] && translations[currentLang][key]) || translations.es[key] || '';
+}
 
-// document.getElementById("lang-btn").addEventListener("click", () => {
-//   currentLang = currentLang === "es" ? "en" : "es";
-//   changeLanguage(currentLang);
-// });
-
-// function changeLanguage(lang) {
-//   document.querySelectorAll("[data-i18n]").forEach(el => {
-//     const key = el.getAttribute("data-i18n");
-//     if (translations[lang][key]) {
-//       el.textContent = translations[lang][key];
-//     }
-//   });
-
-//   // Cambiar el texto del botón
-//   document.getElementById("lang-btn").textContent = lang === "es" ? "🌐EN" : "🌐ES";
-// }
-
-
-
-let currentLang = "en";
-
-document.querySelector(".idioma button").addEventListener("click", () => {
-  currentLang = currentLang === "es" ? "en" : "es";
-  changeLanguage(currentLang);
-});
+// ── Idioma ──
+let currentLang = 'en';
+try {
+  const saved = localStorage.getItem('berrio-lang');
+  if (saved === 'es' || saved === 'en') currentLang = saved;
+} catch (e) { /* almacenamiento no disponible */ }
 
 function changeLanguage(lang) {
-  // Cambiar textos normales
-  document.querySelectorAll("[data-i18n]").forEach(el => {
-    const key = el.getAttribute("data-i18n");
-    if (translations[lang][key]) {
-      el.textContent = translations[lang][key];
-    }
+  currentLang = lang;
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const value = translations[lang][el.getAttribute('data-i18n')];
+    if (value) el.textContent = value;
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const value = translations[lang][el.getAttribute('data-i18n-placeholder')];
+    if (value) el.setAttribute('placeholder', value);
+  });
+  document.querySelectorAll('.lang-switch button').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
   });
 
-  // Cambiar placeholders
-  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
-    const key = el.getAttribute("data-i18n-placeholder");
-    if (translations[lang][key]) {
-      el.setAttribute("placeholder", translations[lang][key]);
-    }
-  });
-
-  // Cambiar el texto del botón
-  document.querySelector(".idioma button").textContent = lang === "es" ? "🌐EN" : "🌐ES";
-
+  try { localStorage.setItem('berrio-lang', lang); } catch (e) { /* sin almacenamiento */ }
   document.dispatchEvent(new CustomEvent('languagechange'));
 }
 
-// Cargar idioma inglés por defecto al iniciar
-changeLanguage("en");
+document.querySelectorAll('.lang-switch button').forEach(btn => {
+  btn.addEventListener('click', () => changeLanguage(btn.dataset.lang));
+});
 
-// ==========================================
-// MODERN DYNAMIC ENHANCEMENTS
-// ==========================================
+// Deslizar con el dedo (visor de fotos)
+function addSwipe(el, onPrev, onNext) {
+  let x0 = null, y0 = null;
+  el.addEventListener('touchstart', (e) => {
+    x0 = e.touches[0].clientX;
+    y0 = e.touches[0].clientY;
+  }, { passive: true });
+  el.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    const dy = e.changedTouches[0].clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    if (dx > 0) onPrev(); else onNext();
+  }, { passive: true });
+}
 
-// Navbar scroll effect
-window.addEventListener('scroll', () => {
-  document.querySelector('header').classList.toggle('scrolled', window.scrollY > 60);
-}, { passive: true });
-
-// Menú móvil — botón hamburguesa con animación a X, panel deslizante y backdrop
+// ── Menú móvil ──
 (function () {
   const toggle = document.getElementById('nav-toggle');
   const nav = document.getElementById('main-nav');
   const backdrop = document.getElementById('nav-backdrop');
   if (!toggle || !nav || !backdrop) return;
 
-  function openMenu() {
-    toggle.classList.add('open');
-    nav.classList.add('open');
-    backdrop.classList.add('open');
-    toggle.setAttribute('aria-expanded', 'true');
-    document.body.style.overflow = 'hidden';
+  function setOpen(open) {
+    toggle.classList.toggle('open', open);
+    nav.classList.toggle('open', open);
+    backdrop.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
   }
 
-  function closeMenu() {
-    toggle.classList.remove('open');
-    nav.classList.remove('open');
-    backdrop.classList.remove('open');
-    toggle.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
-  }
-
-  toggle.addEventListener('click', () => {
-    nav.classList.contains('open') ? closeMenu() : openMenu();
-  });
-
-  backdrop.addEventListener('click', closeMenu);
-
-  // Cerrar al elegir una sección o el CTA, para no tapar el contenido al navegar
-  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-
+  toggle.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+  backdrop.addEventListener('click', () => setOpen(false));
+  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setOpen(false)));
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && nav.classList.contains('open')) closeMenu();
+    if (e.key === 'Escape' && nav.classList.contains('open')) setOpen(false);
   });
-
-  // Si la ventana vuelve a tamaño de escritorio con el menú abierto, lo cerramos
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 768 && nav.classList.contains('open')) closeMenu();
+    if (window.innerWidth > 960 && nav.classList.contains('open')) setOpen(false);
   });
 })();
 
-// Particle canvas
+// Resalta en el menú la sección visible
 (function () {
-  const canvas = document.getElementById('particles-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  let particles = [];
-
-  function resize() {
-    canvas.width = canvas.offsetWidth;
-    canvas.height = canvas.offsetHeight;
-  }
-
-  class Particle {
-    constructor() { this.reset(true); }
-    reset(init) {
-      this.x = Math.random() * canvas.width;
-      this.y = init ? Math.random() * canvas.height : (Math.random() < 0.5 ? -4 : canvas.height + 4);
-      this.r = Math.random() * 1.6 + 0.4;
-      this.alpha = Math.random() * 0.55 + 0.08;
-      this.vx = (Math.random() - 0.5) * 0.22;
-      this.vy = (Math.random() - 0.5) * 0.22;
-      this.green = Math.random() > 0.55;
-    }
-    update() {
-      this.x += this.vx;
-      this.y += this.vy;
-      if (this.x < -5 || this.x > canvas.width + 5 || this.y < -5 || this.y > canvas.height + 5) this.reset(false);
-    }
-    draw() {
-      ctx.globalAlpha = this.alpha;
-      ctx.fillStyle = this.green ? '#38B000' : '#70E000';
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  function init() {
-    particles = Array.from({ length: 90 }, () => new Particle());
-  }
-
-  function frame() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.globalAlpha = 1;
-
-    for (let i = 0; i < particles.length; i++) {
-      for (let j = i + 1; j < particles.length; j++) {
-        const dx = particles[i].x - particles[j].x;
-        const dy = particles[i].y - particles[j].y;
-        const d = Math.sqrt(dx * dx + dy * dy);
-        if (d < 90) {
-          ctx.globalAlpha = (1 - d / 90) * 0.1;
-          ctx.strokeStyle = '#38B000';
-          ctx.lineWidth = 0.5;
-          ctx.beginPath();
-          ctx.moveTo(particles[i].x, particles[i].y);
-          ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.stroke();
-        }
-      }
-    }
-
-    particles.forEach(p => { p.update(); p.draw(); });
-    ctx.globalAlpha = 1;
-    requestAnimationFrame(frame);
-  }
-
-  const ro = new ResizeObserver(() => { resize(); init(); });
-  ro.observe(canvas.parentElement);
-  resize(); init(); frame();
-})();
-
-// Hero 3D: toda la escena (nombre, textos y carro) gira siguiendo el mouse
-// (o el giroscopio en celulares); cada capa está a distinta profundidad.
-(function () {
-  const scene = document.getElementById('hero3d');
-  const section = scene?.closest('.description');
-  if (!scene || !section) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  // Movimiento calmado, igual que en los testimonios: inclinación pequeña,
-  // espera un momento antes de reaccionar y sigue al cursor de forma suavizada.
-  const MAX = 4;             // grados máximos de inclinación (antes 9)
-  const EASE = 0.035;        // qué tan rápido alcanza al cursor (más bajo = más calmado)
-  const HOVER_DELAY = 450;   // ms antes de empezar a inclinarse
-  const card = scene.querySelector('.hero3d-card');
-  const target = { x: 0, y: 0, mx: 50, my: 50 };
-  const current = { x: 0, y: 0, mx: 50, my: 50 };
-  let rafId = null, tiltEnabled = false, hoverTimer = null;
-
-  function animate() {
-    let moving = false;
-    for (const k of ['x', 'y', 'mx', 'my']) {
-      current[k] += (target[k] - current[k]) * EASE;
-      if (Math.abs(target[k] - current[k]) > 0.01) moving = true;
-    }
-    scene.style.setProperty('--ry', (current.x * MAX).toFixed(2) + 'deg');
-    scene.style.setProperty('--rx', (-current.y * MAX).toFixed(2) + 'deg');
-    scene.style.setProperty('--mx', current.mx.toFixed(1) + '%');
-    scene.style.setProperty('--my', current.my.toFixed(1) + '%');
-    rafId = moving ? requestAnimationFrame(animate) : null;
-  }
-
-  function setTilt(x, y, mx, my) {
-    // x, y en rango -1..1; mx, my = posición del brillo sobre la imagen en %
-    target.x = x;
-    target.y = y;
-    target.mx = mx ?? (x + 1) * 50;
-    target.my = my ?? (y + 1) * 50;
-    if (!rafId) rafId = requestAnimationFrame(animate);
-  }
-
-  function reset() {
-    clearTimeout(hoverTimer);
-    hoverTimer = null;
-    tiltEnabled = false;
-    scene.classList.remove('is-active');
-    setTilt(0, 0);
-  }
-
-  const clamp = (v) => Math.max(-1, Math.min(1, v));
-
-  section.addEventListener('pointermove', (e) => {
-    if (e.pointerType === 'touch') return;
-    if (!tiltEnabled) {
-      if (!hoverTimer) hoverTimer = setTimeout(() => { tiltEnabled = true; }, HOVER_DELAY);
-      return;
-    }
-    const r = section.getBoundingClientRect();
-    const c = card.getBoundingClientRect();
-    const x = ((e.clientX - r.left) / r.width) * 2 - 1;
-    const y = ((e.clientY - r.top) / r.height) * 2 - 1;
-    scene.classList.add('is-active');
-    setTilt(clamp(x), clamp(y),
-      ((e.clientX - c.left) / c.width) * 100,
-      ((e.clientY - c.top) / c.height) * 100);
-  });
-  section.addEventListener('pointerleave', reset);
-
-  // En pantallas táctiles usamos la inclinación del teléfono
-  if (window.matchMedia('(hover: none)').matches && 'DeviceOrientationEvent' in window) {
-    function onOrientation(e) {
-      if (e.gamma == null || e.beta == null) return;
-      const x = Math.max(-1, Math.min(1, e.gamma / 30));
-      const y = Math.max(-1, Math.min(1, (e.beta - 45) / 30));
-      scene.classList.add('is-active');
-      setTilt(x, y);
-    }
-    // iOS pide permiso explícito, que solo se puede solicitar tras un toque
-    if (typeof DeviceOrientationEvent.requestPermission === 'function') {
-      scene.addEventListener('click', () => {
-        DeviceOrientationEvent.requestPermission()
-          .then(state => { if (state === 'granted') window.addEventListener('deviceorientation', onOrientation); })
-          .catch(() => {});
-      }, { once: true });
-    } else {
-      window.addEventListener('deviceorientation', onOrientation);
-    }
-  }
-})();
-
-// Scroll reveal with Intersection Observer
-(function () {
-  const sels = [
-    '.whychoosetitle', '.media-head',
-    '.services h1', '.services .section-sub', '.services-carousel', '.location-container',
-    '.form-section h1', '.form-section > p'
-  ];
-  sels.forEach(s => document.querySelectorAll(s).forEach(el => el.classList.add('reveal')));
-
-
-  document.querySelectorAll('.card').forEach((el, i) => {
-    el.classList.add('reveal');
-    el.style.transitionDelay = (i * 0.1) + 's';
-  });
-
-  document.querySelectorAll('.media-panel').forEach((el, i) => {
-    el.classList.add('reveal');
-    el.style.transitionDelay = (i * 0.12) + 's';
-  });
-
-  document.querySelector('.testimonials-intro')?.classList.add('reveal-left');
-  document.querySelector('.testimonials-stage')?.classList.add('reveal-right');
-
+  const links = Array.from(document.querySelectorAll('.main-nav ul a'));
+  const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if (!sections.length || !('IntersectionObserver' in window)) return;
   const obs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        obs.unobserve(e.target);
-      }
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      links.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + entry.target.id));
     });
-  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
-
-  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => obs.observe(el));
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(s => obs.observe(s));
 })();
 
-// Features section: in-view class + ring + counters
+// ── Inicio: arrastrar la línea diagonal para comparar con y sin polarizado ──
 (function () {
-  const section = document.querySelector('.features-section');
-  if (!section) return;
+  const media = document.getElementById('hero-compare');
+  const handle = media?.querySelector('.hero-handle');
+  if (!media || !handle) return;
 
-  const ringArc  = section.querySelector('.ring-arc');
-  const ringCount = section.querySelector('.ring-count');
-  const miniCounts = section.querySelectorAll('.mini-count');
-  const CIRC = 534; // 2π × 85
+  const MIN = 34, MAX = 92;
+  let pos = 64;
+  const set = (p) => {
+    pos = Math.max(MIN, Math.min(MAX, p));
+    media.style.setProperty('--pos', pos.toFixed(2) + '%');
+  };
 
-  function countUp(el, target, duration) {
-    const start = performance.now();
-    const isFloat = target % 1 !== 0;
-    function tick(now) {
-      const t = Math.min((now - start) / duration, 1);
-      const ease = 1 - Math.pow(1 - t, 3);
-      const val = Math.round(ease * target);
-      el.textContent = val;
-      if (t < 1) requestAnimationFrame(tick);
-      else el.textContent = target;
-    }
-    requestAnimationFrame(tick);
+  let dragging = false;
+  handle.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    handle.setPointerCapture(e.pointerId);
+  });
+  handle.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const r = media.getBoundingClientRect();
+    // El centro de la manija está 3% a la izquierda de --pos
+    set(((e.clientX - r.left) / r.width) * 100 + 3);
+  });
+  const stop = () => { dragging = false; };
+  handle.addEventListener('pointerup', stop);
+  handle.addEventListener('pointercancel', stop);
+  handle.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { set(pos - 3); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { set(pos + 3); e.preventDefault(); }
+  });
+})();
+
+// ── Comparador antes / después ──
+(function () {
+  const box = document.getElementById('compare');
+  const range = box?.querySelector('.compare-range');
+  if (!box || !range) return;
+  const update = () => box.style.setProperty('--pos', range.value + '%');
+  range.addEventListener('input', update);
+  update();
+})();
+
+// ── Simulador de tono ──
+const simState = { front: 35, rear: 15, body: 'sedan', film: 'Ceramico' };
+
+(function () {
+  const front = document.getElementById('glass-front');
+  const rear = document.getElementById('glass-rear');
+  const legal = document.getElementById('sim-legal');
+  const legalMsg = document.getElementById('sim-legal-msg');
+  const filmDesc = document.getElementById('film-desc');
+  if (!front || !rear) return;
+
+  // Qué tan oscuro se ve cada VLT sobre la foto (aproximado)
+  const OPACITY = { 0: 0, 50: 0.38, 35: 0.52, 30: 0.58, 20: 0.7, 15: 0.78, 5: 0.9 };
+
+  function legalKey() {
+    if (simState.front && simState.front < 28) return 'legalFront';
+    if (simState.body === 'sedan' && simState.rear && simState.rear < 15) return 'legalRearSedan';
+    if (simState.body === 'suv' && simState.rear && simState.rear < 6) return 'legalRearSuv';
+    return 'legalOk';
   }
 
-  let fired = false;
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting && !fired) {
-        fired = true;
-        section.classList.add('in-view');
+  function render() {
+    front.style.opacity = OPACITY[simState.front];
+    rear.style.opacity = OPACITY[simState.rear];
+    document.querySelectorAll('.sim-controls .vlt-seg').forEach(seg => {
+      const value = simState[seg.dataset.target];
+      seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(Number(b.dataset.vlt) === value)));
+    });
+    document.querySelectorAll('.film-toggle button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.film === simState.film)));
+    const key = legalKey();
+    legal.classList.toggle('is-warning', key !== 'legalOk');
+    legalMsg.textContent = t(key);
+    filmDesc.setAttribute('data-i18n', simState.film === 'Ceramico' ? 'filmCeramicDesc' : 'filmNanoDesc');
+    filmDesc.textContent = t(filmDesc.getAttribute('data-i18n'));
+  }
 
-        // Animate SVG ring (99% filled → dashoffset = 534 × 0.01 ≈ 5.3)
-        if (ringArc) {
-          setTimeout(() => { ringArc.style.strokeDashoffset = (CIRC * 0.01).toFixed(2); }, 300);
-        }
+  document.querySelectorAll('.sim-controls .vlt-seg').forEach(seg => {
+    seg.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-vlt]');
+      if (!btn) return;
+      simState[seg.dataset.target] = Number(btn.dataset.vlt);
+      render();
+    });
+  });
+  document.querySelectorAll('input[name="sim-body"]').forEach(r => r.addEventListener('change', () => {
+    simState.body = r.value;
+    render();
+  }));
+  document.querySelectorAll('.film-toggle button').forEach(b => b.addEventListener('click', () => {
+    simState.film = b.dataset.film;
+    render();
+  }));
 
-        // Count up main number
-        if (ringCount) countUp(ringCount, parseInt(ringCount.dataset.target), 2000);
+  // Lleva la combinación elegida al formulario de cotización
+  document.getElementById('sim-quote')?.addEventListener('click', () => {
+    if (typeof quoteFromSimulator === 'function') quoteFromSimulator();
+  });
 
-        // Count up mini stats
-        miniCounts.forEach(el => {
-          const target = parseInt(el.dataset.target);
-          countUp(el, target, 1800);
+  document.addEventListener('languagechange', render);
+  render();
+})();
+
+// ── Galería: filtros, "ver más" y visor ──
+(function () {
+  const grid = document.getElementById('g-grid');
+  if (!grid) return;
+  const items = Array.from(grid.querySelectorAll('.g-item'));
+  const tabs = Array.from(document.querySelectorAll('.g-filters button'));
+  const moreBtn = document.getElementById('g-more');
+  const moreN = document.getElementById('g-more-n');
+  let filter = 'all';
+  let expanded = false;
+
+  function matches(item) {
+    if (filter === 'all') return true;
+    if (filter === 'ba') return item.hasAttribute('data-ba');
+    return item.dataset.cat === filter;
+  }
+
+  function render() {
+    let hiddenExtras = 0;
+    items.forEach(item => {
+      let show = matches(item);
+      if (show && filter === 'all' && !expanded && item.classList.contains('is-extra')) {
+        show = false;
+        hiddenExtras++;
+      }
+      item.classList.toggle('is-hidden', !show);
+    });
+    moreN.textContent = hiddenExtras;
+    moreBtn.parentElement.hidden = hiddenExtras === 0;
+    tabs.forEach(tab => tab.setAttribute('aria-selected', String(tab.dataset.filter === filter)));
+  }
+
+  tabs.forEach(tab => tab.addEventListener('click', () => {
+    filter = tab.dataset.filter;
+    render();
+  }));
+  moreBtn.addEventListener('click', () => {
+    expanded = true;
+    render();
+  });
+  render();
+
+  // Visor de fotos con anterior / siguiente
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightbox-img');
+  const lbCap = document.getElementById('lightbox-cap');
+  let visible = [];
+  let index = 0;
+  let lastFocus = null;
+
+  function show(i) {
+    index = (i + visible.length) % visible.length;
+    const item = visible[index];
+    const img = item.querySelector('img');
+    lbImg.src = img.getAttribute('src');
+    lbImg.alt = img.alt;
+    lbCap.textContent = item.querySelector('figcaption')?.textContent.trim() || '';
+  }
+
+  function open(item) {
+    visible = items.filter(it => !it.classList.contains('is-hidden'));
+    lastFocus = document.activeElement;
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+    show(visible.indexOf(item));
+    lightbox.querySelector('.lightbox-close').focus();
+  }
+
+  function close() {
+    lightbox.hidden = true;
+    document.body.style.overflow = '';
+    lbImg.src = '';
+    lastFocus?.focus();
+  }
+
+  items.forEach(item => item.querySelector('.g-open').addEventListener('click', () => open(item)));
+  lightbox.querySelector('.lightbox-close').addEventListener('click', close);
+  lightbox.querySelector('.lb-prev').addEventListener('click', () => show(index - 1));
+  lightbox.querySelector('.lb-next').addEventListener('click', () => show(index + 1));
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) close(); });
+  addSwipe(lightbox, () => show(index - 1), () => show(index + 1));
+  document.addEventListener('keydown', (e) => {
+    if (lightbox.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(index - 1);
+    if (e.key === 'ArrowRight') show(index + 1);
+  });
+})();
+
+// ── Carruseles horizontales: flechas ──
+document.querySelectorAll('.arrow[data-scroll]').forEach(btn => {
+  const track = document.querySelector(btn.dataset.scroll);
+  if (!track) return;
+  btn.addEventListener('click', () => {
+    track.scrollBy({ left: Number(btn.dataset.dir) * track.clientWidth * 0.8, behavior: 'smooth' });
+  });
+});
+
+(function () {
+  document.querySelectorAll('.track').forEach(track => {
+    const arrows = document.querySelectorAll(`.arrow[data-scroll="#${track.id}"]`);
+    function update() {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      arrows.forEach(a => {
+        a.disabled = Number(a.dataset.dir) < 0 ? track.scrollLeft <= 2 : track.scrollLeft >= max;
+      });
+    }
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+})();
+
+// ── Videos: se cargan solo al reproducirlos ──
+(function () {
+  const cards = Array.from(document.querySelectorAll('.v-card'));
+  if (!cards.length) return;
+
+  function stop(card) {
+    const video = card.querySelector('video');
+    video.pause();
+    card.classList.add('is-paused');
+  }
+
+  cards.forEach(card => {
+    const video = card.querySelector('video');
+    const button = card.querySelector('.v-play');
+
+    button.addEventListener('click', () => {
+      if (video.dataset.src) {
+        video.src = video.dataset.src;
+        video.removeAttribute('data-src');
+      }
+      if (video.paused) {
+        cards.forEach(c => { if (c !== card) stop(c); });
+        video.muted = false;
+        card.classList.add('is-playing');
+        card.classList.remove('is-paused');
+        button.setAttribute('aria-label', 'Pausar video');
+        video.play().catch(() => {
+          // Si el navegador no permite sonido, se reproduce en silencio
+          video.muted = true;
+          video.play().catch(() => {});
         });
-
-        obs.disconnect();
+      } else {
+        stop(card);
+        button.setAttribute('aria-label', 'Reproducir video');
       }
     });
-  }, { threshold: 0.25 });
 
-  obs.observe(section);
+    video.addEventListener('ended', () => {
+      card.classList.remove('is-playing', 'is-paused');
+      video.currentTime = 0;
+      button.setAttribute('aria-label', 'Reproducir video');
+    });
+  });
+
+  // Pausa el video si sale de la pantalla
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting && !entry.target.querySelector('video').paused) stop(entry.target);
+      });
+    }, { threshold: 0.2 });
+    cards.forEach(c => obs.observe(c));
+  }
 })();
 
-// Botón flotante de contacto: en móvil (sin hover real) se hace una vista previa
-// automática que muestra WhatsApp + SMS un momento y luego colapsa a un solo botón.
-// Después, el primer toque solo revela las dos opciones (sin redirigir); el usuario
-// debe tocar de nuevo una de ellas para abrir WhatsApp o SMS.
+// ── Reseñas: "Leer más" abre la reseña completa al frente ──
+(function () {
+  const cards = Array.from(document.querySelectorAll('.r-card'));
+  const modal = document.getElementById('r-modal');
+  if (!cards.length || !modal) return;
+  const modalText = document.getElementById('r-modal-text');
+  const modalName = document.getElementById('r-modal-name');
+  let lastFocus = null;
+
+  function checkOverflow() {
+    cards.forEach(card => {
+      const text = card.querySelector('.r-text');
+      card.querySelector('.r-more').classList.toggle('visible', text.scrollHeight > text.clientHeight + 2);
+    });
+  }
+
+  function open(card) {
+    lastFocus = document.activeElement;
+    modalText.textContent = card.querySelector('.r-text').textContent;
+    modalName.textContent = card.querySelector('.r-name').textContent;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    modal.querySelector('.r-modal-close').focus();
+  }
+
+  function close() {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    lastFocus?.focus();
+  }
+
+  cards.forEach(card => {
+    card.querySelector('.r-more').addEventListener('click', () => open(card));
+    // Un clic en cualquier parte de una reseña recortada también la abre
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('.r-more')) return;
+      if (card.querySelector('.r-more').classList.contains('visible')) open(card);
+    });
+  });
+  modal.querySelector('.r-modal-close').addEventListener('click', close);
+  modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) close(); });
+
+  window.addEventListener('load', checkOverflow);
+  let timer;
+  window.addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(checkOverflow, 200); });
+  document.addEventListener('languagechange', () => setTimeout(checkOverflow, 0));
+  if (document.fonts?.ready) document.fonts.ready.then(checkOverflow);
+})();
+
+// ── Cotización por pasos ──
+const quoteWizard = (function () {
+  const form = document.getElementById('quote-form');
+  if (!form) return null;
+
+  const steps = Array.from(form.querySelectorAll('.wz-step'));
+  const byName = Object.fromEntries(steps.map(s => [s.dataset.step, s]));
+  const tipoCita = document.getElementById('tipo-cita');
+  const vehicleBox = document.getElementById('wz-vehicle');
+  const vehicleFields = ['anio', 'marca', 'modelo'].map(id => document.getElementById(id));
+  const btnBack = document.getElementById('wz-back');
+  const btnNext = document.getElementById('wz-next');
+  const btnSubmit = document.getElementById('wz-submit');
+  const errorBox = document.getElementById('wz-error');
+  const combo = document.getElementById('wz-combo');
+  let current = 0;
+  let comboKey = null; // combinación del simulador
+
+  const SERVICE_KEYS = { 'Automotriz': 'optAuto', 'Remoción': 'optElim', 'Proteccion': 'optProt', 'Residencial': 'optRes', 'Comercial': 'optCom' };
+  const VEHICLE_KEYS = { 'Sedán o cupé': 'vehSedan', 'SUV': 'vehSuv', 'Camioneta': 'vehTruck', 'Van': 'vehVan' };
+  const CONTACT_KEYS = { texto: 'contactText', llamada: 'contactCall', email: 'contactEmail' };
+  const FILM_KEYS = { Ceramico: 'filmCeramic', Nanocarbon: 'filmNano' };
+
+  const service = () => tipoCita.value;
+  const needsVehicle = () => !['Residencial', 'Comercial'].includes(service());
+
+  // Pasos que aplican según el servicio elegido
+  function activeSteps() {
+    const s = service();
+    return steps.filter(step => {
+      if (step.dataset.step === 'windows') return s === 'Automotriz' || s === 'Remoción';
+      if (step.dataset.step === 'film') return s === 'Automotriz';
+      return true;
+    });
+  }
+
+  function syncService() {
+    const checked = form.querySelector('input[name="servicio-tipo"]:checked');
+    tipoCita.value = checked ? checked.value : 'Automotriz';
+    const vehicle = needsVehicle();
+    vehicleBox.hidden = !vehicle;
+    vehicleFields.forEach(f => { f.required = vehicle; });
+    updateHeader();
+  }
+
+  function updateHeader() {
+    const active = activeSteps();
+    const pos = active.indexOf(steps[current]);
+    document.getElementById('wz-num').textContent = pos + 1;
+    document.getElementById('wz-total').textContent = active.length;
+    let titleKey = steps[current].dataset.title;
+    if (titleKey === 'wzT1' && !needsVehicle()) titleKey = 'wzT1b';
+    document.getElementById('wz-title').textContent = t(titleKey);
+    document.getElementById('wz-bar').style.width = ((pos + 1) / active.length * 100) + '%';
+    btnBack.hidden = pos === 0;
+    const last = pos === active.length - 1;
+    btnNext.hidden = last;
+    btnSubmit.hidden = !last;
+  }
+
+  function showError(key, fields) {
+    errorBox.textContent = t(key);
+    errorBox.hidden = false;
+    (fields || []).forEach(f => f.classList.add('is-invalid'));
+    (fields && fields[0])?.focus();
+  }
+
+  function clearError() {
+    errorBox.hidden = true;
+    form.querySelectorAll('.is-invalid').forEach(f => f.classList.remove('is-invalid'));
+  }
+
+  function validate(step) {
+    clearError();
+    const name = step.dataset.step;
+    if (name === 'vehicle' && needsVehicle()) {
+      if (!form.querySelector('input[name="tipo-vehiculo"]:checked')) { showError('errVehicleType'); return false; }
+      const empty = vehicleFields.filter(f => !f.value.trim());
+      if (empty.length) { showError('errVehicle', empty); return false; }
+    }
+    if (name === 'windows' && !form.querySelector('input[name="servicios"]:checked')) {
+      showError('errWindows');
+      return false;
+    }
+    if (name === 'person') {
+      const fields = ['nombre', 'apellido', 'email', 'telefono'].map(id => document.getElementById(id));
+      const empty = fields.filter(f => !f.value.trim());
+      if (empty.length) { showError('errPerson', empty); return false; }
+      const email = document.getElementById('email');
+      if (!email.checkValidity()) { showError('errEmail', [email]); return false; }
+    }
+    if (name === 'contact' && !form.querySelector('input[name="contacto"]:checked')) {
+      showError('errContact');
+      return false;
+    }
+    return true;
+  }
+
+  // Limpia lo que quedó en pasos que ya no aplican, para no enviarlo
+  function clearSkipped() {
+    const active = activeSteps();
+    steps.forEach(step => {
+      if (active.includes(step)) return;
+      step.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach(i => { i.checked = false; });
+    });
+    if (!needsVehicle()) {
+      vehicleFields.forEach(f => { f.value = ''; });
+      form.querySelectorAll('input[name="tipo-vehiculo"]').forEach(i => { i.checked = false; });
+      syncVehicleCards();
+    }
+  }
+
+  function go(index) {
+    steps.forEach((s, i) => { s.hidden = i !== index; });
+    current = index;
+    if (steps[index].dataset.step === 'confirm') buildSummary();
+    updateHeader();
+  }
+
+  function move(delta) {
+    const active = activeSteps();
+    const pos = active.indexOf(steps[current]);
+    if (delta > 0) {
+      if (!validate(steps[current])) return;
+      if (steps[current].dataset.step === 'vehicle') clearSkipped();
+    } else {
+      clearError();
+    }
+    const next = active[Math.max(0, Math.min(active.length - 1, pos + delta))];
+    go(steps.indexOf(next));
+    // Mantiene el formulario a la vista al cambiar de paso
+    const top = form.getBoundingClientRect().top;
+    if (top < 0 || top > window.innerHeight * 0.6) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function checkedLabel(name) {
+    const input = form.querySelector(`input[name="${name}"]:checked`);
+    return input ? input.parentElement.textContent.trim() : '';
+  }
+
+  function buildSummary() {
+    const rows = [];
+    const add = (key, value) => { if (value) rows.push([t(key), value]); };
+    add('sumService', t(SERVICE_KEYS[service()]));
+    if (needsVehicle()) {
+      const vt = form.querySelector('input[name="tipo-vehiculo"]:checked');
+      add('sumVehicle', [vt ? t(VEHICLE_KEYS[vt.value]) : '', vehicleFields.map(f => f.value.trim()).join(' ')].filter(Boolean).join(' · '));
+    }
+    add('sumWindows', Array.from(form.querySelectorAll('input[name="servicios"]:checked')).map(i => i.parentElement.textContent.trim()).join(', '));
+    add('sumFilm', checkedLabel('tipo-lamina'));
+    add('sumTone', comboKey ? comboText() : checkedLabel('porcentaje'));
+    add('sumName', `${document.getElementById('nombre').value.trim()} ${document.getElementById('apellido').value.trim()}`.trim());
+    add('sumEmail', document.getElementById('email').value.trim());
+    add('sumPhone', document.getElementById('telefono').value.trim());
+    const ct = form.querySelector('input[name="contacto"]:checked');
+    add('sumContact', ct ? t(CONTACT_KEYS[ct.value]) : '');
+    add('sumNotes', document.getElementById('notas').value.trim());
+
+    const dl = document.getElementById('wz-summary');
+    dl.replaceChildren();
+    rows.forEach(([label, value]) => {
+      const dt = document.createElement('dt');
+      dt.textContent = label;
+      const dd = document.createElement('dd');
+      dd.textContent = value;
+      dl.append(dt, dd);
+    });
+  }
+
+  function toneLabel(v) { return v ? v + '%' : t('toneNone'); }
+
+  function comboText(lang) {
+    const dict = translations[lang || currentLang];
+    return dict.comboText
+      .replace('{front}', toneLabel(comboKey.front))
+      .replace('{rear}', toneLabel(comboKey.rear))
+      .replace('{film}', dict[FILM_KEYS[comboKey.film]].toLowerCase())
+      .replace('{body}', dict[comboKey.body === 'suv' ? 'simSuv' : 'simSedan'].toLowerCase());
+  }
+
+  function renderCombo() {
+    combo.hidden = !comboKey;
+    if (comboKey) combo.textContent = comboText();
+  }
+
+  // Tarjetas de tipo de vehículo (respaldo para navegadores sin :has)
+  function syncVehicleCards() {
+    form.querySelectorAll('.choice--icon').forEach(label => {
+      label.classList.toggle('is-checked', label.querySelector('input').checked);
+    });
+  }
+
+  function selectService(value) {
+    const radio = form.querySelector(`input[name="servicio-tipo"][value="${value}"]`);
+    if (radio) radio.checked = true;
+    syncService();
+    go(0);
+  }
+
+  form.querySelectorAll('input[name="servicio-tipo"]').forEach(r => r.addEventListener('change', syncService));
+  form.querySelectorAll('input[name="tipo-vehiculo"]').forEach(r => r.addEventListener('change', syncVehicleCards));
+  form.addEventListener('input', (e) => e.target.classList.remove('is-invalid'));
+  btnNext.addEventListener('click', () => move(1));
+  btnBack.addEventListener('click', () => move(-1));
+
+  // Enter en un campo avanza de paso en lugar de enviar
+  form.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'BUTTON') return;
+    if (!btnNext.hidden) { e.preventDefault(); move(1); }
+  });
+
+  // Antes de enviar, revisa todos los pasos que aplican
+  form.addEventListener('submit', (e) => {
+    for (const step of activeSteps()) {
+      if (!validate(step)) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        go(steps.indexOf(step));
+        return;
+      }
+    }
+  }, true);
+
+  // Botones "Cotizar mi..." de la página
+  document.querySelectorAll('[data-quote]').forEach(link => {
+    link.addEventListener('click', () => selectService(link.dataset.quote));
+  });
+
+  document.addEventListener('languagechange', () => {
+    updateHeader();
+    renderCombo();
+    if (steps[current].dataset.step === 'confirm') buildSummary();
+    if (!errorBox.hidden) errorBox.hidden = true;
+  });
+
+  syncService();
+  go(0);
+
+  return {
+    fromSimulator(state) {
+      comboKey = { ...state };
+      selectService('Automotriz');
+      const vehicle = form.querySelector(`input[name="tipo-vehiculo"][value="${state.body === 'suv' ? 'SUV' : 'Sedán o cupé'}"]`);
+      if (vehicle) vehicle.checked = true;
+      syncVehicleCards();
+      const film = form.querySelector(`input[name="tipo-lamina"][value="${state.film}"]`);
+      if (film) film.checked = true;
+      const tone = state.front || state.rear;
+      form.querySelectorAll('input[name="porcentaje"]').forEach(i => { i.checked = i.value === tone + '%'; });
+      renderCombo();
+    },
+    notes() {
+      const parts = [];
+      const vt = form.querySelector('input[name="tipo-vehiculo"]:checked');
+      if (vt) parts.push('Tipo de vehículo: ' + vt.value);
+      if (comboKey && service() === 'Automotriz') parts.push(comboText('es'));
+      const notes = document.getElementById('notas').value.trim();
+      if (notes) parts.push(notes);
+      return parts.join(' | ');
+    },
+    reset() {
+      comboKey = null;
+      renderCombo();
+      form.querySelector('input[name="servicio-tipo"][value="Automotriz"]').checked = true;
+      syncVehicleCards();
+      syncService();
+      clearError();
+      go(0);
+    }
+  };
+})();
+
+// Funciones que usa el envío a Supabase (en index.html)
+function quoteFromSimulator() { quoteWizard?.fromSimulator(simState); }
+function quoteNotes() { return quoteWizard ? quoteWizard.notes() : document.getElementById('notas').value; }
+function resetQuoteWizard() { quoteWizard?.reset(); }
+
+// ── Botón flotante de contacto en pantallas táctiles grandes ──
+// El primer toque muestra WhatsApp y SMS; el segundo abre la opción elegida.
 (function () {
   const wrapper = document.getElementById('contact-float');
-  if (!wrapper) return;
-  const mainBtn = wrapper.querySelector('.whatsapp-float');
-  if (!mainBtn) return;
-
-  const isTouch = window.matchMedia('(hover: none)').matches;
-  if (!isTouch) return;
-
-  setTimeout(() => {
-    wrapper.classList.add('expanded');
-    setTimeout(() => wrapper.classList.remove('expanded'), 2200);
-  }, 1200);
+  const mainBtn = wrapper?.querySelector('.whatsapp-float');
+  if (!wrapper || !mainBtn) return;
+  if (!window.matchMedia('(hover: none)').matches) return;
 
   mainBtn.addEventListener('click', (e) => {
     if (!wrapper.classList.contains('expanded')) {
@@ -1031,168 +1231,30 @@ window.addEventListener('scroll', () => {
       wrapper.classList.add('expanded');
     }
   });
-
   document.addEventListener('click', (e) => {
-    if (!wrapper.contains(e.target)) {
-      wrapper.classList.remove('expanded');
-    }
+    if (!wrapper.contains(e.target)) wrapper.classList.remove('expanded');
   });
 })();
 
-// Testimonios: mostrar "Leer más" solo si el texto se trunca, y alternar expandido
+// ── Aparición suave al hacer scroll ──
 (function () {
-  const cards = document.querySelectorAll('.testimonial-card');
-  if (!cards.length) return;
-
-  function checkOverflow() {
-    cards.forEach(card => {
-      const text = card.querySelector('.testimonial-text');
-      const toggle = card.querySelector('.testimonial-toggle');
-      if (!text || !toggle || card.classList.contains('expanded')) return;
-      toggle.classList.toggle('visible', text.scrollHeight > text.clientHeight + 1);
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const els = document.querySelectorAll('.section-head, .svc-auto-body, .svc-card, .sim-grid, .compare-grid, .promo-grid, .gallery .h-display, .row-head, .reviews-head, .quote-grid, .visit-grid');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        obs.unobserve(entry.target);
+      }
     });
-  }
-
-  cards.forEach(card => {
-    const toggle = card.querySelector('.testimonial-toggle');
-    if (!toggle) return;
-    toggle.addEventListener('click', () => {
-      const expanded = card.classList.toggle('expanded');
-      const key = expanded ? 'leerMenos' : 'leerMas';
-      toggle.setAttribute('data-i18n', key);
-      toggle.textContent = translations[currentLang][key];
-    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(el => {
+    // Lo que ya está en pantalla al cargar no se anima
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    el.classList.add('reveal');
+    obs.observe(el);
   });
-
-  window.addEventListener('load', checkOverflow);
-  let resizeTimer;
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(checkOverflow, 200);
-  }, { passive: true });
-  document.addEventListener('languagechange', () => setTimeout(checkOverflow, 0));
 })();
 
-// Testimonios: carrusel de 3 reseñas a la vez, apiladas en columna (diseño plano)
-(function () {
-  const stage = document.querySelector('.testimonials-stage');
-  const cards = stage ? Array.from(stage.querySelectorAll('.testimonial-card')) : [];
-  if (!cards.length) return;
-
-  const PER_PAGE = 3;
-  const pages = Math.ceil(cards.length / PER_PAGE);
-
-  let page = 0;
-  let timer;
-
-  function collapse(card) {
-    if (!card.classList.contains('expanded')) return;
-    card.classList.remove('expanded');
-    const toggle = card.querySelector('.testimonial-toggle');
-    if (toggle) {
-      toggle.setAttribute('data-i18n', 'leerMas');
-      toggle.textContent = translations[currentLang].leerMas;
-    }
-  }
-
-  function pageCards(p) {
-    return cards.slice(p * PER_PAGE, p * PER_PAGE + PER_PAGE);
-  }
-
-  function show(next, first) {
-    next = (next + pages) % pages;
-
-    if (!first) {
-      // Las tarjetas actuales salen girando; al terminar vuelven (sin animación) al estado oculto
-      pageCards(page).forEach(card => {
-        collapse(card);
-        card.style.transitionDelay = '';
-        card.classList.remove('petal-0', 'petal-1', 'petal-2');
-        card.classList.add('is-leaving');
-        fan.classList.remove('has-expanded');
-        setTimeout(() => {
-          if (card.classList.contains('is-leaving')) {
-            card.classList.add('no-anim');
-            card.classList.remove('is-leaving');
-            void card.offsetWidth;
-            card.classList.remove('no-anim');
-          }
-        }, 800);
-      });
-    }
-
-    page = next;
-    pageCards(page).forEach((card, i) => {
-      card.classList.remove('is-leaving', 'no-anim');
-      card.style.transitionDelay = first ? '' : (0.12 + i * 0.09) + 's';
-      card.classList.add('petal-' + i);
-    });
-  }
-
-  function restart() {
-    clearInterval(timer);
-    timer = setInterval(() => show(page + 1), 7000);
-  }
-
-  function step(delta) {
-    show(page + delta);
-    restart();
-  }
-
-  stage.querySelector('.t-prev')?.addEventListener('click', () => step(-1));
-  stage.querySelector('.t-next')?.addEventListener('click', () => step(1));
-  addSwipe(stage.querySelector('.testimonials-fan'), () => step(-1), () => step(1));
-
-  // Pausa mientras el usuario lee
-  const fan = stage.querySelector('.testimonials-fan');
-  stage.addEventListener('mouseenter', () => clearInterval(timer));
-  stage.addEventListener('mouseleave', restart);
-
-  // Atenúa las demás reseñas mientras una está abierta
-  function syncExpanded() {
-    fan.classList.toggle('has-expanded', cards.some(c => c.classList.contains('expanded')));
-  }
-
-  // Al expandir una reseña, las demás de la página se cierran
-  cards.forEach(card => {
-    card.querySelector('.testimonial-toggle')?.addEventListener('click', () => {
-      clearInterval(timer);
-      pageCards(page).forEach(c => { if (c !== card) collapse(c); });
-      syncExpanded();
-    });
-  });
-
-  // Clic en cualquier reseña: se abre al frente y centrada (igual que "Leer más").
-  // Otro clic en ella, o un clic fuera de las tarjetas, la cierra.
-  cards.forEach(card => {
-    card.addEventListener('click', (e) => {
-      if (e.target.closest('.testimonial-toggle')) return;
-      card.querySelector('.testimonial-toggle')?.click();
-    });
-  });
-
-  fan.addEventListener('click', (e) => {
-    if (!e.target.closest('.testimonial-card')) pageCards(page).forEach(collapse);
-    syncExpanded();
-  });
-
-  show(0, true);
-  restart();
-})();
-
-// 3D tilt on cards
-document.querySelectorAll('.card, .scard').forEach(card => {
-  card.addEventListener('mousemove', (e) => {
-    const r = card.getBoundingClientRect();
-    const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
-    const dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
-    card.style.transform = `perspective(700px) rotateX(${-dy * 6}deg) rotateY(${dx * 6}deg) translateY(-6px)`;
-  });
-  card.addEventListener('mouseleave', () => {
-    card.style.transition = 'transform 0.5s ease, box-shadow 0.4s ease, border-color 0.4s ease';
-    card.style.transform = '';
-    setTimeout(() => { card.style.transition = ''; }, 500);
-  });
-});
-
-
+changeLanguage(currentLang);
